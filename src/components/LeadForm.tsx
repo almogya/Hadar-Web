@@ -35,7 +35,7 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
   const lastSubmit = useRef(0);
 
   const t = {
-    heading: isHe ? (headingHe ?? "נקלעתם לסכסוך לשון הרע? השאירו פרטים ונחזור אליכם בתוך שעה.") : (heading ?? "Caught in a defamation dispute? Leave your details and we'll get back to you within an hour."),
+    heading: isHe ? (headingHe ?? "זקוקים לסיוע משפטי? השאירו פרטים") : (heading ?? "Need legal assistance? Leave your details"),
     sub: isHe ? (subHe ?? "") : (sub ?? ""),
     name: isHe ? "שם מלא" : "Full name",
     phone: isHe ? "טלפון" : "Phone",
