@@ -402,3 +402,28 @@ h4.text-foreground {
   .pe-2 { padding-inline-end: 0.5rem; }
   .pe-4 { padding-inline-end: 1rem; }
 }
+
+/* ── Reviews ticker (home page) ───────────────────────────── */
+@keyframes reviews-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes reviews-marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+.reviews-marquee-track {
+  animation: reviews-marquee 55s linear infinite;
+}
+[dir="rtl"] .reviews-marquee-track {
+  animation-name: reviews-marquee-rtl;
+}
+.reviews-marquee:hover .reviews-marquee-track,
+.reviews-marquee:focus-within .reviews-marquee-track,
+.reviews-marquee[data-paused="true"] .reviews-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee { overflow-x: auto; }
+  .reviews-marquee-track { animation: none !important; }
+}

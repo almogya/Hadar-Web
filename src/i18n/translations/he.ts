@@ -98,6 +98,11 @@ export const he = {
   testimonials: {
     badge: "מה אומרים לקוחות",
     heading: "לקוחות שעבדו איתנו",
+    tickerHeading: "לקוחות מספרים",
+    tickerReadFull: "לביקורת המלאה",
+    tickerAll: "לכל הביקורות",
+    tickerPause: "עצירת הגלילה",
+    tickerPlay: "הפעלת הגלילה",
     items: [
       {
         quote: "עורך דין נהדר, מקצוען שירות מעולה עונה במהירות ומלווה בכל התהליך שזה חשוב מאוד! תודה רבה!",

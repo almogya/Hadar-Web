@@ -96,6 +96,11 @@ export const en = {
   testimonials: {
     badge: "Client Feedback",
     heading: "Clients Who Worked With Us",
+    tickerHeading: "What Clients Say",
+    tickerReadFull: "Read full review",
+    tickerAll: "All reviews",
+    tickerPause: "Pause scrolling",
+    tickerPlay: "Resume scrolling",
     items: [
       {
         quote: "A great lawyer, a true professional, excellent service, responds quickly and stays with you through the whole process, which is very important! Thank you so much!",

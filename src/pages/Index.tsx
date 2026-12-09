@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Shield, Scale, Brain, Globe, Briefcase, Gavel, CheckCircle, MessageSquare, FileSearch, FileText, Cpu, Handshake, AlertTriangle, BarChart2, MessageSquareX, ScrollText, Eye, UserX, Camera, User, Users, Award, Shapes, Phone, MessageCircle, Mail } from "lucide-react";
 import heroNightImg from "@/assets/hero-office-skyline.jpg";
@@ -53,6 +54,7 @@ const HOW_HELP_ICONS = [Scale, Handshake, Cpu, AlertTriangle] as const;
 
 const Index = () => {
   const { t, localePath, lang } = useLanguage();
+  const [tickerPaused, setTickerPaused] = useState(false);
 
   // FAQPage JSON-LD
   const faqSchema = {
@@ -221,6 +223,62 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ── Client reviews ticker (full reviews in #testimonials) ── */}
+      <section className="py-10 bg-primary border-b border-primary-foreground/10" aria-labelledby="reviews-ticker-heading">
+        <div className="container">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-6">
+            <h2 id="reviews-ticker-heading" className="text-base font-bold text-primary-foreground tracking-wide">
+              {t.testimonials.tickerHeading}
+            </h2>
+            <div className="flex items-center gap-5 text-xs">
+              <button
+                type="button"
+                onClick={() => setTickerPaused((p) => !p)}
+                aria-pressed={tickerPaused}
+                className="text-primary-foreground/70 hover:text-primary-foreground underline-offset-4 hover:underline"
+              >
+                {tickerPaused ? t.testimonials.tickerPlay : t.testimonials.tickerPause}
+              </button>
+              <a href="#testimonials" className="font-semibold underline-offset-4 hover:underline" style={{ color: "#C9A227" }}>
+                {t.testimonials.tickerAll}
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="reviews-marquee overflow-hidden" data-paused={tickerPaused ? "true" : "false"}>
+          <ul className="reviews-marquee-track flex w-max">
+            {[...t.testimonials.items, ...t.testimonials.items].map((item, i) => {
+              const clone = i >= t.testimonials.items.length;
+              return (
+                <li key={i} className="w-72 sm:w-80 shrink-0 px-2" aria-hidden={clone ? true : undefined}>
+                  <a
+                    href="#testimonials"
+                    tabIndex={clone ? -1 : undefined}
+                    className="flex flex-col h-full p-5 border border-primary-foreground/10 hover:border-primary-foreground/30 transition-colors"
+                    style={{ backgroundColor: "rgba(255,255,255,0.03)" }}
+                  >
+                    <span className="flex gap-0.5 mb-3 text-xs" aria-hidden="true">
+                      {Array.from({ length: 5 }).map((_, s) => (
+                        <span key={s} style={{ color: "#C9A227" }}>★</span>
+                      ))}
+                    </span>
+                    <span className="text-sm font-bold text-primary-foreground/90 leading-relaxed line-clamp-3 flex-1">
+                      &ldquo;{item.quote}&rdquo;
+                    </span>
+                    <span className="mt-4 flex items-end justify-between gap-3 text-xs">
+                      <span>
+                        <span className="block font-semibold text-primary-foreground">{item.name}</span>
+                        <span className="block text-primary-foreground/60 mt-0.5">{item.role.replace(/⭐/g, "").replace(/\s+/g, " ").trim()}</span>
+                      </span>
+                      <span className="shrink-0 font-semibold" style={{ color: "#C9A227" }}>{t.testimonials.tickerReadFull}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
 
       {/* ── Practice Areas ── */}
@@ -474,7 +532,7 @@ const Index = () => {
       </section>
 
       {/* ── Testimonials ── */}
-      <section className="py-24 md:py-32 bg-section-alt" aria-labelledby="testimonials-heading">
+      <section id="testimonials" className="py-24 md:py-32 bg-section-alt scroll-mt-24" aria-labelledby="testimonials-heading">
         <div className="container">
           <div className="max-w-xl mb-14 mx-auto text-center">
             <h2 id="testimonials-heading" className="font-display font-bold text-foreground tracking-tight" style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}>
