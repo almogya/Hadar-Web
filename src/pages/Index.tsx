@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Shield, Scale, Brain, Globe, Briefcase, Gavel, CheckCircle, MessageSquare, FileSearch, FileText, Cpu, Handshake, AlertTriangle, BarChart2, MessageSquareX, ScrollText, Eye, UserX, Camera, User, Users, Award, Shapes, Phone, MessageCircle, Mail } from "lucide-react";
+import { Shield, Scale, Brain, Globe, Briefcase, Gavel, CheckCircle, MessageSquare, FileSearch, FileText, Cpu, Handshake, AlertTriangle, BarChart2, MessageSquareX, ScrollText, Eye, UserX, Camera, User, Users, Award, Shapes, Phone, MessageCircle, Mail, Pause, Play } from "lucide-react";
 import heroNightImg from "@/assets/hero-office-skyline.jpg";
 import editorialImg from "@/assets/hero-editorial.jpg";
 import Layout from "@/components/Layout";
@@ -230,16 +230,17 @@ const Index = () => {
             <h2 id="reviews-ticker-heading" className="text-base font-bold text-primary-foreground tracking-wide">
               {t.testimonials.tickerHeading}
             </h2>
-            <div className="flex items-center gap-5 text-xs">
+            <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => setTickerPaused((p) => !p)}
-                aria-pressed={tickerPaused}
-                className="text-primary-foreground/70 hover:text-primary-foreground underline-offset-4 hover:underline"
+                aria-label={tickerPaused ? t.testimonials.tickerPlay : t.testimonials.tickerPause}
+                title={tickerPaused ? t.testimonials.tickerPlay : t.testimonials.tickerPause}
+                className="w-7 h-7 rounded-full flex items-center justify-center border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/50 transition-colors"
               >
-                {tickerPaused ? t.testimonials.tickerPlay : t.testimonials.tickerPause}
+                {tickerPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
               </button>
-              <a href="#testimonials" className="font-semibold underline-offset-4 hover:underline" style={{ color: "#C9A227" }}>
+              <a href="#testimonials" className="text-xs font-semibold underline-offset-4 hover:underline" style={{ color: "#C9A227" }}>
                 {t.testimonials.tickerAll}
               </a>
             </div>
