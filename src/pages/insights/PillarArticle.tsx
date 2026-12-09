@@ -62,7 +62,11 @@ type ArticleKey =
   | "platformAdminLiability"
   | "aiDefamation"
   | "deepfakeDefamation"
-  | "aiTrademarkFiling";
+  | "aiTrademarkFiling"
+  | "copyrightDemandLetterPhoto"
+  | "suedForDefamation"
+  | "googleBusinessProfileSuspended"
+  | "copiedContentRemoval";
 
 const SLUG_MAP: Record<string, ArticleKey> = {
   "ai-copyright-israel": "aiCopyright",
@@ -121,6 +125,10 @@ const SLUG_MAP: Record<string, ArticleKey> = {
   "ai-defamation": "aiDefamation",
   "deepfake-defamation": "deepfakeDefamation",
   "ai-trademark-registration": "aiTrademarkFiling",
+  "copyright-demand-letter-photo": "copyrightDemandLetterPhoto",
+  "sued-for-defamation": "suedForDefamation",
+  "google-business-profile-suspended": "googleBusinessProfileSuspended",
+  "copied-content-removal": "copiedContentRemoval",
 };
 
 const PillarArticle = () => {
@@ -261,12 +269,28 @@ const PillarArticle = () => {
             </div>
           )}
 
-          {/* Useful links */}
-          {"links" in article && article.links.length > 0 && (
+          {/* Further reading: links to other pages on this site */}
+          {"links" in article && article.links.some((link) => link.url.startsWith("/")) && (
+            <div className="mt-12">
+              <h2 className="section-h2 font-display font-semibold text-foreground mb-6">{isHe ? "לקריאה נוספת" : "Further Reading"}</h2>
+              <ul className="space-y-3">
+                {article.links.filter((link) => link.url.startsWith("/")).map((link) => (
+                  <li key={link.url}>
+                    <Link to={localePath(link.url)} className="text-accent hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Useful links: external sites */}
+          {"links" in article && article.links.some((link) => !link.url.startsWith("/")) && (
             <div className="mt-12">
               <h2 className="section-h2 font-display font-semibold text-foreground mb-6">{isHe ? "קישורים שימושיים" : "Useful Links"}</h2>
               <ul className="space-y-3">
-                {article.links.map((link) => (
+                {article.links.filter((link) => !link.url.startsWith("/")).map((link) => (
                   <li key={link.url}>
                     <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-accent hover:underline">
                       <ExternalLink size={14} className="shrink-0" />

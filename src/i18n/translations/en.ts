@@ -770,6 +770,38 @@ export const en = {
         pillar: true,
         slug: "ai-trademark-registration",
       },
+      {
+        title: "You Received a Demand Letter for Using a Photo: What to Do Now",
+        excerpt: "Received a demand letter over a photo? Who can sue, what counts as infringement, how much it could cost, when the law rules out compensation without proof of damage and how to respond by the deadline.",
+        date: "December 2026",
+        category: "copyright",
+        pillar: true,
+        slug: "copyright-demand-letter-photo",
+      },
+      {
+        title: "A Defamation Claim Has Been Filed Against You: What to Do Now",
+        excerpt: "Has a defamation claim been filed against you? The deadlines for filing a statement of defense, what happens if you don't, the defenses in the law, your exposure to compensation and the first steps.",
+        date: "December 2026",
+        category: "defamation",
+        pillar: true,
+        slug: "sued-for-defamation",
+      },
+      {
+        title: "Google Business Profile Suspended: What to Do",
+        excerpt: "Google Business Profile suspended or disabled? What to check in the decision, which documents to prepare, how to appeal and request an additional review, and when to consider legal action.",
+        date: "December 2026",
+        category: "techLaw",
+        pillar: true,
+        slug: "google-business-profile-suspended",
+      },
+      {
+        title: "My Content Was Copied: How to Get It Removed and When to Sue",
+        excerpt: "Texts, photos, videos or code copied? What is protected, who owns the rights, how to document and request removal, and when you can sue under the Copyright Act, even if the infringer is anonymous.",
+        date: "December 2026",
+        category: "copyright",
+        pillar: true,
+        slug: "copied-content-removal",
+      },
     ],
   },
 
@@ -3099,6 +3131,326 @@ export const en = {
         { label: "WIPO goods and services tool (MGS)", url: "https://webaccess.wipo.int/mgs/" },
       ],
       authorNote: "Edited by Adv. Hadar Yatzkan. Nothing in this article constitutes legal advice or a substitute for case-specific review.",
+    },
+    copyrightDemandLetterPhoto: {
+      title: "You Received a Demand Letter for Using a Photo: What to Do Now",
+      metaTitle: "Photo Demand Letter: What to Check Before You Pay | HY Law",
+      metaDesc: "Got a demand letter over a photo on your site or online? Who can sue, the statutory compensation, when it won't be awarded and what to do by the deadline.",
+      intro: "Not necessarily. A demand letter is not a judgment, and not every demand is well founded. On the other hand, using a photo without the rights holder's permission may be an infringement, even if you credited the photographer, and the court may award compensation without proof of damage of up to NIS 100,000 per infringement. That is a ceiling, not a fixed amount, and in some situations the law rules out such compensation. So, before the deadline in the letter, check who is making the demand and on what basis, whether you had a license and whether one of the exceptions applies. Only then decide whether to pay, negotiate or refuse.",
+      sections: [
+        {
+          heading: "Who Can Sue",
+          body: "A claim for copyright infringement may be filed by the copyright owner, and also by an exclusive licensee, if an exclusive license was granted (section 54(a) of the Copyright Act, 2007). A contract to transfer copyright or to grant an exclusive license requires a written document (section 37(c)). A claim for infringement of the moral right may be filed by the author, meaning the photographer, and, if the infringement took place after the photographer's death, by their family members (section 55). Practical recommendation: if the demand comes on behalf of an agency or a company, ask who took the photo and how the rights or the license passed to them.",
+        },
+        {
+          heading: "Who Owns the Rights in the Photo",
+          body: "As a rule, the photographer is the first owner of the copyright in a photo (section 33). A photo that an employee took for the purpose of their employment and in the course of it belongs to the employer, unless otherwise agreed (section 34). In a commissioned photo, for example product photos for a business, the rights stay with the photographer, unless otherwise agreed, expressly or implicitly (section 35(a)). A portrait, or a photograph of a family event or another private event, taken on commission, belongs to the person who commissioned it, unless otherwise agreed (section 35(b)).",
+        },
+        {
+          heading: "What Counts as Infringement, and Why Credit Is Not Permission",
+          body: "Copying and making a work available to the public are acts reserved to the copyright owner, and uploading a photo to a website or a social network is usually such an act (sections 11, 12 and 15). Anyone who does so without the copyright owner's permission infringes the copyright, unless the law permits the use (section 47). That is why crediting the photographer is not permission. Separately, the photographer has a moral right to have their name identified with their work, to the extent and in the manner appropriate in the circumstances (section 46(1)). This right is personal, and it stays with the photographer even if they transferred the copyright to someone else (section 45(b)). The Supreme Court, in a decision on an application for leave to appeal, adopted the finding that publishing a photo without the photographer's name infringed the photographer's moral right, even though the right to use the photo had been purchased from a photo agency (LCA 12/17 Sharir v. Nirit Zeraim Ltd., 28.3.2017).",
+        },
+        {
+          heading: "Fair Use",
+          body: "The law permits fair use of a work for purposes such as private study, research, criticism, review, journalistic reporting, quotation, or teaching and examination by an educational institution (section 19(a)). The list is open. Whether a use is fair is assessed by, among other things, the purpose and character of the use, the character of the work, the extent of the use, and the effect of the use on the value of the work and on its potential market (section 19(b)). A photo meant only to decorate a sales page or a marketing post is further from the purposes listed in the law than a photo that is being criticized or reported on, but the outcome is a matter of interpretation and circumstances.",
+        },
+        {
+          heading: "How Much It Could Cost",
+          body: "At the claimant's request, the court may award compensation without proof of damage, in an amount not exceeding NIS 100,000 per infringement (section 56(a)). That is a ceiling. In setting the amount, the court may consider, among other things, the scope, duration and severity of the infringement, the actual damage and the defendant's profit, the characteristics of the defendant's activity, the relationship between the parties and the defendant's good faith (section 56(b)). Infringements that are part of a single series of acts are treated as one infringement (section 56(c)), and whether several photos or publications are a single series depends on the circumstances. Infringement is a civil wrong (section 52), so a claim can also be based on damage that is proven. In a copyright infringement claim, the claimant is also entitled to an injunction, unless the court finds reasons not to grant one (section 53).",
+        },
+        {
+          heading: "When the Law Rules Out Compensation Without Proof of Damage",
+          body: "Compensation without proof of damage will not be awarded against someone who made available to the public on the internet an artistic work, including a photograph, that had already been made available to the public before, if all of these conditions are met: they stopped the infringement within a reasonable time after receiving notice from the rights holder or someone acting on the rights holder's behalf; the photo was not copied from an online catalog whose purpose is to sell the works in it or to license their use; and the infringement was not for a commercial purpose, or the infringer is a nonprofit association or a similar body of the types listed in the law, whose turnover does not exceed the ceiling set in it (section 56A(a), which also contains further exceptions). By its wording, the section does not rule out a claim based on proven damage or an injunction. Even when it does not apply, the duration of the infringement is one of the factors in setting compensation (section 56(b)(2)). Practical recommendation: document the use, and then consider removing the photo without waiting until the matter is fully clarified.",
+        },
+        {
+          heading: "Innocent Infringer",
+          body: "A person who infringed copyright or a moral right, but did not know, and should not have known, at the time of the infringement, that the work was protected by copyright, will not be ordered to pay compensation for the infringement (section 58). The wording of the section deals with compensation only, so it can be read as not exempting you from removal or from an injunction. The question is also what you should have known. For a photo taken from the internet, such an argument may be difficult, and this is a matter of interpretation and circumstances.",
+        },
+        {
+          heading: "Is the Demand Time-Barred?",
+          body: "The Torts Ordinance applies to copyright infringement, with the necessary changes (section 52). The limitation period for such a claim is seven years (Prescription Law, 5718-1958, section 5(1)), from the day the cause of action arose (ibid., section 6). For torts, that is the day the act occurred, and if the act is continuing, the day it stopped (Torts Ordinance (New Version), section 89(1)). Whether a photo that stayed on a website is a continuing act is a question of interpretation. If the facts were unknown to the claimant for reasons beyond their control, the period may start only when they learned of them (Prescription Law, section 8). Note: a written acknowledgment of the claimant's right starts the period over again, even after the period has passed, and an act that partly fulfills the right, for example a partial payment, counts as an acknowledgment (ibid., section 9).",
+        },
+        {
+          heading: "How to Respond: Your Options",
+          body: "These are practical recommendations, not rules of law. The amount and the deadline in the letter were set by the sender, but a demand that goes unanswered may turn into a lawsuit. Write down the deadline, and if you need time to look into the matter, ask for an extension in writing before it passes. Do not admit infringement and do not pay before you have checked. You can ask the sender to specify what their right is based on, which photo is involved, at which web address and from what date. If you bought the photo on a stock photo site, or received it from a designer, a website builder or a supplier, check whether the license covers the use and its scope, and whether it requires credit. If the demand has a basis, you can negotiate license fees or a settlement, in a written agreement with a full waiver of claims. If the person making the demand is not the photographer, remember that a claim for the moral right is reserved to the photographer (section 55), and check whether the settlement covers it too. If the demand has no basis, you can reply with a reasoned refusal. What you write in your reply may be used as evidence.",
+        },
+        {
+          heading: "Illustrative Examples",
+          body: "These examples are for illustration only. They are not client cases. A small business uploaded a photo it found online to its blog a few years ago, and received a letter on behalf of an agency. Check whether the agency is the rights holder or an exclusive licensee, when the post went up and when it was removed, and whether the use is commercial. A private individual uploaded to their profile a landscape photo that had already been published online. Check whether all the conditions of section 56A are met, including that the photo was not copied from a catalog for sale or licensing and that it was removed within a reasonable time after the notice. A company bought a license for a photo on a stock photo site and published it in an ad without the photographer's name. Check what the license permits and whether it requires credit, and remember that the moral right stays with the photographer.",
+        },
+      ],
+      checklist: [
+        "Note the deadline in the letter and, if needed, ask for an extension in writing before it passes",
+        "Take a screenshot of the use, with the web address and the date, before making any change",
+        "Check where the photo came from, and locate a license, invoice or correspondence",
+        "Ask the sender to specify what their right is based on",
+        "Check when the photo went up, when it was removed, and whether the use is commercial",
+        "Check whether the conditions of section 56A are met",
+      ],
+      pitfalls: [
+        "Paying right away, without checking who is making the demand and on what basis",
+        "Ignoring the letter until a lawsuit arrives",
+        "Thinking that crediting the photographer is permission",
+        "Assuming NIS 100,000 is the amount that will be awarded. It is a ceiling per infringement",
+        "Deleting the photo without first documenting what was published, where and when",
+        "Writing a sweeping admission, or paying part of the amount, without a written settlement with a full waiver",
+      ],
+      faq: [
+        { q: "I found the photo in an online search. Doesn't that mean I'm allowed to use it?", a: "No. Use without the copyright owner's permission is an infringement, unless the law permits it (section 47). The fact that the photo is accessible online is not permission." },
+        { q: "I removed the photo right away. Does that close the matter?", a: "Not necessarily. Removal does not erase use that already took place, but the duration of the infringement is a factor in setting compensation (section 56(b)(2)). If all the conditions of section 56A are met, stopping the infringement within a reasonable time after the notice rules out compensation without proof of damage." },
+        { q: "I bought the photo on a stock photo site. Can I still be asked to pay?", a: "It depends on the terms of the license: what use it permits, to what extent, and whether credit is required. Use beyond the license may be an infringement, and the moral right stays with the photographer (section 45(b))." },
+        { q: "I'm being asked to pay for several photos. Is each photo a separate infringement?", a: "Not necessarily. Infringements that are part of a single series of acts are treated as one infringement (section 56(c)). Whether several photos are a single series depends on the circumstances." },
+      ],
+      links: [
+        { label: "Copyright & Digital Content", url: "/practice-areas/copyright-digital-content" },
+        { label: "My Content Was Copied: How to Get It Removed and When to Sue", url: "/insights/copied-content-removal" },
+        { label: "Copyright Infringement and ACUM — What You Need to Know", url: "/insights/acum-copyright-infringement" },
+        { label: "IP Ownership in Startups: Founders, Employees, Contractors", url: "/insights/ip-ownership-startups" },
+      ],
+    },
+    suedForDefamation: {
+      title: "A Defamation Claim Has Been Filed Against You: What to Do Now",
+      metaTitle: "Defamation Claim Filed Against Me? What to Do Now | HY Law",
+      metaDesc: "Served with a defamation claim? How long you have to file a statement of defense, what happens if you don't, the defenses in the law and what to do now.",
+      intro: "You have limited time to file a statement of defense: as a rule, 60 days from the day the statement of claim was served on you, usually 45 days in a claim of up to NIS 75,000, and 30 days in a small claim. If you do not file a defense on time, the court can give judgment against you based on the statement of claim alone. The law gives the defendant defenses, including truth where there is a public interest, and good faith in certain circumstances. In the meantime, write down the date of service, keep a copy of the publication, and do not publish anything more about the claimant.",
+      sections: [
+        {
+          heading: "How Long You Have to File a Statement of Defense",
+          body: "The time runs from the date of service (Civil Procedure Regulations, 5779-2018, reg. 179(a)). The date of service depends on how the documents were delivered. For example, by registered mail it is the date that appears on the delivery confirmation (reg. 161(3)). The regular deadline for filing a statement of defense is 60 days, and the court may extend it if it is satisfied that there are reasons that justify doing so (reg. 9(b)). A claim of up to NIS 75,000 is, as a rule, conducted under the \"expedited procedure\" track, and there the deadline is 45 days (regs. 78(a)(1) and 80(a)). In small claims court the deadline is 30 days from service of the summons (reg. 4(b) of the Small Claims Adjudication (Procedure) Regulations, 5737-1976). The courts' recess period is not counted (reg. 179(b)), but in a small claim filed on or after 11.4.2025 it is counted (reg. 16A(b)). In both cases the court may order otherwise. Practical recommendation: if it is unclear which track the claim is on, plan according to the shorter deadline, and if you need an extension, request it before the deadline passes.",
+        },
+        {
+          heading: "What Happens If You Do Not File a Statement of Defense",
+          body: "In the Magistrates' Court and the District Court, if no statement of defense was filed on time, the court may require the claimant to provide sufficient proof of the claim, or give judgment based on the statement of claim alone (reg. 130). In small claims, the regulation is worded as an obligation: the court will give judgment based on the statement of claim alone, unless it considers that justice requires inviting the parties to present their arguments and evidence (reg. 10). There, a defendant who does not appear at the hearing may also have judgment given against them based on the statement of claim (reg. 11). You can apply to set aside a decision given in your absence within 30 days from the day it was served on you. The court may, but does not have to, set it aside, and on such terms as it sees fit (reg. 131; in small claims, reg. 12).",
+        },
+        {
+          heading: "If the Claim Was Filed in Small Claims Court",
+          body: "Small claims court hears only claims filed by an individual (Courts Law [Consolidated Version], 5744-1984, section 60(a)). So if the claimant is a company, that is a first point to check. The court may transfer a claim to the Magistrates' Court if it finds that small claims proceedings are not suitable for it (section 60(b)). Representation by a lawyer is allowed there only with the court's permission and for special reasons (section 63(a)). Attach to your statement of defense the documents you rely on, if they are in your possession (reg. 5 of the Small Claims Regulations).",
+        },
+        {
+          heading: "First Steps: Practical Recommendations",
+          body: "These are practical recommendations, not rules of law. Write down when and how you received the statement of claim, and keep the envelope, the delivery confirmation or the notice. Read the statement of claim and check who is suing, in which court, for what amount, over which publications, and what else is being requested, for example removal or a correction. Keep a full copy of the publication, with the date, the link and the comments, and also what came before it: correspondence, receipts and documents you relied on. Do not publish anything more about the claimant or about the claim. A new publication may be treated as separate defamation and increase your exposure. Consider removing or correcting the publication only after you have documented it. The court may take into account in your favor an apology or a correction made under the conditions in section 19(4) of the Defamation Act, which are explained below.",
+        },
+        {
+          heading: "Is the Claim Time-Barred?",
+          body: "A civil claim for defamation becomes time-barred after seven years (Prescription Law, 5718-1958, section 5(1)). The period starts on the day the cause of action arose (section 6), which means, as a rule, the day of publication (Torts Ordinance (New Version), section 89(1)). If the facts were unknown to the claimant for reasons beyond their control, which they could not have prevented even with reasonable care, the period starts on the day they learned of them (section 8). The court will not hear a time-barred claim if the defendant raised a limitation defense (section 2). Practical recommendation: set out the argument in full already in the statement of defense. An argument that could get the claim dismissed at the outset, and that was not set out in the statement of defense, cannot be raised later without the court's permission (regs. 6 and 28). A publication that remains available online raises questions of interpretation, which are explained in the guide on limitation in defamation claims.",
+        },
+        {
+          heading: "Permitted Publications and the Truth Defense",
+          body: "Section 13 of the Defamation Act, 5725-1965, lists publications that cannot serve as grounds for criminal or civil proceedings. Among them: a publication made in the course of a hearing before a judge, an arbitrator or another person with judicial or quasi-judicial authority, including by a party, their lawyer or a witness, and in the course of a hearing before a commission of inquiry; a correct and fair report of a public session of such hearings, if its publication was not prohibited; a publication that must be made by law or by an instruction of a competent authority, or that is permitted under that authority's permit; a correct and fair copy or summary of a register or document open to public inspection under legislation; and certain publications by the Government, by a Government minister and by the State Comptroller, and publications protected under Basic Law: The Knesset or under the Knesset Members Immunity Law. Section 14 protects a publication that was true and in which there was a public interest. Both conditions are needed. The defense will not be denied only because the truth of an incidental detail that involves no real harm was not proven.",
+        },
+        {
+          heading: "The Good Faith Defense and the Presumptions in the Law",
+          body: "Section 15 protects someone who published in good faith in one of the circumstances it lists, including: the relationship with the person who received the publication imposed a legal, moral or social duty to publish; protecting a legitimate personal interest; expressing an opinion on the claimant's conduct in an official or public role, or in connection with a public matter; criticism of a work the claimant published or presented in public, or of an act the claimant did in public; a complaint to the claimant's superior or to the competent authority, but not any other publication of the complaint; and a publication intended only to condemn or deny earlier defamation. Section 16 sets presumptions. If you proved that you published in one of these circumstances and did not go beyond what was reasonable, you are presumed to have acted in good faith. On the other hand, you are presumed not to have acted in good faith if what you published was not true, and you did not believe it or did not take reasonable steps before publication to check it, or if you intended to cause more harm than was reasonable to protect the values in section 15. Practical recommendation: start collecting now whatever shows what you knew and what you checked before the publication.",
+        },
+        {
+          heading: "Your Exposure: Compensation, Orders and Costs",
+          body: "The court may award compensation of up to NIS 50,000 without the claimant proving damage, and up to double that amount if it is proven that the publication was made with intent to harm. The amounts are index-linked, and such compensation will not be awarded more than once for the same defamation (section 7A). The Supreme Court held, by a majority, that several publications on the same matter are not necessarily \"the same defamation\", so separate compensation may be possible for each of them. The court looks at the content of the publications and what each one added, how much time passed between them and who was exposed to each of them (LCA 2855/20 Plonit v. Ploni, 6.10.2022). Even then, NIS 50,000 is a ceiling, not a fixed amount. The claimant can also try to prove actual damage, for example loss of income, and claim compensation based on it. The court may also order publication of a correction, a denial or the judgment at the defendant's expense, and prohibit further distribution (section 9). At the end of the case, legal costs are also generally awarded, taking into account, among other things, the outcome (Civil Procedure Regulations, regs. 151(a) and 152).",
+        },
+        {
+          heading: "Apology, Correction and Settlement",
+          body: "In setting compensation, the court may take into account in the defendant's favor that the defendant apologized, corrected or denied the publication, or took steps to stop its distribution. The condition is that the apology, correction or denial was published \"in the place, to the extent and in the manner\" in which the defamation was published, and was not qualified (section 19(4)). The court may also take into account that the defendant was convinced the statements were true, or did not intend to refer to the claimant (section 19(2)-(3)). You can try to end the proceedings by agreement at any stage, for example through removal, an apology in agreed wording or an agreed payment. Practical recommendation: check the wording of an apology or of an agreement before you publish or sign.",
+        },
+        {
+          heading: "Illustrative Examples",
+          body: "These examples are for illustration only. They are not client cases. A tenant wrote in her building's WhatsApp group that a neighbor \"is stealing electricity\", and was sued in the Magistrates' Court for NIS 60,000. Such a claim is generally conducted under the expedited procedure, so the deadline for a defense is usually 45 days. Check what she knew and what she checked before the publication. An employee complained about a colleague to the manager they both report to, and then also posted the complaint on Facebook. The complaint itself may be protected under section 15(8), but that defense does not apply to the Facebook post.",
+        },
+      ],
+      checklist: [
+        "Note the date of service and how the documents were delivered",
+        "Calculate the deadline according to the track: 60, 45 or 30 days",
+        "Check who the claimant is, in which court, and over which publications",
+        "Keep a full copy of the publication and of what came before it",
+        "Check the publication date against the limitation period",
+        "Collect documents that show what you knew and what you checked before the publication",
+        "Stop publishing about the claimant and about the claim",
+      ],
+      pitfalls: [
+        "Assuming you have 60 days in every claim. In the expedited procedure and in small claims the deadline is shorter",
+        "Counting the days from the day you read the documents, and not from the date of service",
+        "Publishing a post about the claim or about the claimant",
+        "Deleting the publication before you have documented it",
+        "Relying on truth without public interest and without evidence",
+        "Publishing a qualified apology, or one in a different place from the original publication",
+      ],
+      faq: [
+        { q: "I was sued for NIS 150,000. Is that what I will have to pay?", a: "Not necessarily. That is the amount the claimant is demanding. The court sets compensation according to the circumstances and to what was proven, and compensation without proof of damage is limited by the ceiling in section 7A." },
+        { q: "I deleted the post. Does that close the matter?", a: "Not necessarily. Deleting does not cancel a claim that has already been filed. An apology, a correction or steps to stop the distribution may count in your favor when compensation is set, under the conditions in section 19(4)." },
+        { q: "The claimant also published hurtful things about me. What can I do?", a: "You can file a counterclaim together with the statement of defense (reg. 21(a)). In the expedited procedure there are conditions for this (reg. 80(h)). In small claims, you add it to the statement of defense, against the claimant (reg. 5(e) of the Small Claims Regulations). A publication intended only to condemn or deny earlier defamation may be protected, if it was made in good faith (section 15(10))." },
+        { q: "Can I defend a small claim without a lawyer?", a: "Yes. Representation by a lawyer is allowed there only with the court's permission (section 63(a)), but you can get advice before you file the statement of defense." },
+      ],
+      links: [
+        { label: "Internet Defamation Law", url: "/practice-areas/internet-defamation" },
+        { label: "You Received a Defamation Warning Letter — How to Respond and What Not to Do", url: "/insights/received-defamation-warning" },
+        { label: "Defenses Under the Defamation Act: Truth, Good Faith and Opinion", url: "/insights/defamation-defenses" },
+        { label: "Limitation in a Defamation Claim — How Long Do You Have to Sue?", url: "/insights/defamation-limitation" },
+        { label: "How to Collect Evidence of Online Defamation — Screenshots, Documentation and Verification", url: "/insights/defamation-evidence" },
+      ],
+    },
+    googleBusinessProfileSuspended: {
+      title: "Google Business Profile Suspended: What to Do",
+      metaTitle: "Business Profile Suspended? Appeal and Legal Steps | HY Law",
+      metaDesc: "Google Business Profile suspended or disabled? Finding the reason, documents for the appeal, what to do if it's denied, and when legal action makes sense.",
+      intro: "Google may suspend or disable a Business Profile that doesn't comply with its guidelines, and the main way to get it back is an appeal through Google's appeals tool. Before you appeal, read the reason for the decision, check the profile against the guidelines, and prepare documents in which the name and address match the profile, because according to Google you can appeal only once. If the appeal is denied, you can request an additional review. Legal action comes into play mainly after these routes have been exhausted, and there is no way to guarantee that the profile will be reinstated.",
+      sections: [
+        {
+          heading: "1. What Exactly Was Restricted",
+          body: "Not every restriction is a suspension of the profile. If Google has restricted your Google Account, all the profiles you manage are suspended, and you cannot create other profiles or claim ownership of them. In that case, you first appeal the account restriction, on Google's \"My accounts\" page, and only after the restriction has been lifted do you appeal the profile. If only content was rejected, such as a change to the business name or a photo, a business operating outside the UK and the European Economic Area appeals through Google's contact form, not the appeals tool. The description here is based on Google's official help pages in Hebrew and English, as read in December 2026. Google changes its procedures, so check the current page before each step.",
+        },
+        {
+          heading: "2. Why Google Suspends Profiles",
+          body: "Under Google's guidelines, a profile is meant for a business that customers come to, or that goes to its customers, and it must represent the business accurately. The guidelines provide, among other things, that the business name on the profile should be the name the business is actually known by, and that unnecessary details in the name may lead to a suspension. They also provide that a virtual office is not eligible for a profile, and that you must not create more than one profile for each location of the business. You can find the reason in your case in the appeals tool: it shows the date of the decision, the reason for it, a link to the policy that was violated, and whether you can appeal it.",
+        },
+        {
+          heading: "3. Before the Appeal: Check and Prepare",
+          body: "Google asks you to make sure, before appealing, that the profile complies with all the guidelines, and recommends preparing the documents in advance. According to Google, attaching evidence is not mandatory, but evidence that can strengthen an appeal includes official business registration documents, a business license, tax certificates, and business bills for electricity, phone, water or internet. In each document, the business name and address must match those on the profile. Practical recommendation: for an Israeli business, these could be, for example, a certificate of incorporation or a VAT dealer certificate, a business license if one is required, and a bill in the business's name. If there is a discrepancy in the name or address, clear it up before you submit.",
+        },
+        {
+          heading: "4. Submitting the Appeal",
+          body: "You submit the appeal in the Google Business Profile appeals tool, while signed in to the Google Account associated with the profile. You select the decision, attach files, and explain in the text box why the profile should be reinstated. According to Google, you can submit an appeal only once. Practical recommendation: submit only when the documents and the explanation are ready. Google sends the decision by email, and you can see the status in the tool. Google also asks you not to create a new profile for the same business.",
+        },
+        {
+          heading: "5. Appeal Denied: Requesting an Additional Review",
+          body: "If the appeal is denied, you can ask Google for an additional review, using a separate form. Google does not commit to such a review: it writes that only if the request was denied may it be able to conduct an additional review. According to Google, the request is possible only after an appeal submitted through the appeals tool has been denied, and you can attach evidence that was not attached to the appeal. Practical recommendation: keep a copy or screenshot of every appeal, request and response, with the dates. If legal action is considered, this is the documentation that will be needed.",
+        },
+        {
+          heading: "6. The Legal Side: Google's Terms Are a Contract",
+          body: "The law and the terms: a business that uses a profile accepts the Google Terms of Service and the additional terms for Business Profile. The additional terms reserve to Google the right to restrict, suspend or terminate access to the service, among other things if the terms, policies or law have been violated, and refer to the appeal process. The Standard Contracts Law provides that a court that finds, in a proceeding between a supplier and a customer, that a term in a standard contract is unduly disadvantageous will void it or modify it (sections 3 and 19). There is a presumption that a term giving the supplier \"an unreasonable right to cancel, suspend or delay performance of the contract\" is unduly disadvantageous (section 4(2)). Interpretation: terms drafted in advance for all users appear to fit the definition of a \"standard contract\" in section 2, and the definition of \"customer\" there is not limited to consumers. But Google's terms choose California law (see the FAQ), so a preliminary question is which law applies. Even then, whether the suspension right is unreasonable, and whether Google acted in accordance with the terms in your case, are questions that depend on the circumstances. The legal route here is uncertain.",
+        },
+        {
+          heading: "7. When a Competitor Is Behind the Suspension",
+          body: "The law: the Commercial Torts Law prohibits a trader from publishing, or causing the publication of, information about another trader's business or service when the trader knows, or should have known, that the information is untrue (section 2). It also prohibits unfairly preventing or hindering customers' access to another trader's business (section 3). The law applies only when the act is done in the course of business or in connection with it, against another trader (section 4). Under the Defamation Act, defamation includes a matter whose publication may harm a person, including a corporation, in their business or profession (section 1). Interpretation: whether a false report to Google counts as a publication under these laws, and whether you can prove who is behind it, depends on the circumstances and the evidence. Practical recommendation: keep any threat or message that links the competitor to the suspension. Fake reviews are a separate issue, with a route of their own.",
+        },
+        {
+          heading: "8. When Legal Action Makes Sense",
+          body: "Practical recommendation: start with Google's process. A legal review is suitable mainly when the appeal and the additional review have been denied and the profile matters to the business, or when there is evidence that a competitor is behind the suspension. You can also get advice before the appeal, for example when several branches were affected or when the reason is unclear. In such a review, the firm examines the decision against the guidelines and the terms, and whether it is worth approaching Google or the competitor. There is no way to guarantee that the profile will be reinstated: the decision is Google's, and if proceedings are filed, the court's. In the meantime, keep other channels to your customers open, such as your website, phone and social media.",
+        },
+        {
+          heading: "9. Three Examples",
+          body: "These examples are for illustration only. They are not client cases. In the first example, a clinic added the type of treatment and the name of the city to the business name on its profile, and the profile was suspended. First check the name against the guidelines, and prepare documents showing the name the clinic is actually known by. In the second example, the Google Account of the owners of a chain of branches was restricted, and all the profiles were suspended. First appeal the account restriction and then the profiles, and in an appeal covering more than 10 profiles, attach a spreadsheet with the Business Profile ID of each branch. In the third example, a profile was suspended shortly after a competitor threatened \"to make sure it gets shut down\". First exhaust the appeal and the additional review, and keep the competitor's messages as possible evidence.",
+        },
+      ],
+      checklist: [
+        "A screenshot of the suspension notice and of the decision details in the appeals tool: date, reason and the policy violated.",
+        "Checking whether the restriction applies to the profile, the Google Account or only content.",
+        "A review of the profile against Google's guidelines, especially on the issue named in the decision.",
+        "Documents in which the business name and address match the profile: business registration, a business license if you have one, tax certificates, and an electricity, phone, water or internet bill.",
+        "A short, factual explanation for the text box in the appeal.",
+        "The Business Profile ID, especially if the business has several branches.",
+        "A copy of every appeal, request and Google response, with the dates.",
+      ],
+      pitfalls: [
+        "Creating a new profile for the same business during the suspension. Google asks you not to do this.",
+        "Submitting an appeal in a hurry, without documents and without checking the reason. According to Google, you can appeal only once.",
+        "Submitting several appeals on the same issue before a decision has been made.",
+        "Attaching documents in which the name or address differs from the details on the profile.",
+        "Starting legal proceedings before Google's routes have been exhausted, and without documentation of what was submitted.",
+      ],
+      faq: [
+        { q: "How long does it take to get a decision on an appeal?", a: "Google's help page on appeals says that the review and decision can take up to 5 business days. This is Google's estimate, not a commitment. In the meantime, Google asks you not to submit another appeal on the same issue." },
+        { q: "Can I open a new profile until the matter is resolved?", a: "According to Google, no. On its appeal pages, Google says not to create a new profile for the same business, and its guidelines prohibit more than one profile per location, even in different accounts." },
+        { q: "My appeal was denied. Is that the end of the road?", a: "Not necessarily. If the appeal was submitted through the appeals tool and denied, you can ask Google for an additional review and attach new evidence, although Google does not commit to conducting one. After that, you can consider legal action, but its outcome is uncertain." },
+        { q: "Do I have to sue Google in California?", a: "The Israeli version of the Google Terms of Service provides that California law applies and that disputes will be resolved exclusively in the courts of Santa Clara County. Under the same terms, if the applicable local law prohibits a particular dispute from being resolved in California, it can be brought before a local court. In a case involving Facebook rather than Google, the Supreme Court held that the exclusive California jurisdiction clause in Facebook's terms of use was unduly disadvantageous and had rightly been voided, and that it had not been proven that the California choice-of-law clause was unduly disadvantageous (LCA 5860/16 Facebook Inc v. Ben Hamo, 31.5.2018). How these questions would be decided with respect to Google is uncertain." },
+        { q: "Can a lawyer get the profile back?", a: "There is no way to guarantee it. The decision is Google's, and if proceedings are filed, the court's. A legal review can help you understand the reason, prepare the request for an additional review, and assess whether there is a basis for action against Google or a competitor." },
+      ],
+      links: [
+        { label: "Online Harm to a Business Profile", url: "/practice-areas/user-blocking" },
+        { label: "A Customer Threatens to Post a Negative Review Unless Refunded — Extortion or a Right?", url: "/insights/review-blackmail" },
+        { label: "Protecting Business Reputation Online: Available Legal Tools", url: "/insights/reputation-protection" },
+        { label: "Defamation Between Business Competitors: Comparative Advertising, Posts and Rumors", url: "/insights/competitor-defamation" },
+        { label: "Fix suspended or disabled profiles", url: "https://support.google.com/business/answer/4569145" },
+        { label: "Appeal Business Profile content & profile restrictions", url: "https://support.google.com/business/answer/13597551" },
+        { label: "Guidelines for representing your business on Google", url: "https://support.google.com/business/answer/3038177" },
+        { label: "Request additional review of a denied appeal", url: "https://support.google.com/business/contact/local_appeals" },
+      ],
+    },
+    copiedContentRemoval: {
+      title: "My Content Was Copied: How to Get It Removed and When to Sue",
+      metaTitle: "Content Copied? Removal, Demand Letter and Lawsuit | HY Law",
+      metaDesc: "Text, photo, video or code copied? What's protected, how to document and seek removal, when to sue: injunction, statutory damages, unmasking an infringer.",
+      intro: "If someone copied your text, photo, video, design or code, you can usually demand that it be removed: through a report to the platform, a demand letter and, if there is no response, a lawsuit. In a copyright infringement claim, you can seek an injunction and compensation, and the court may award compensation even without proof of damage, up to NIS 100,000 per infringement, subject to the exceptions in the law. If the infringer is anonymous, you can ask the District Court to reveal their identity, under the conditions set out in the law. Before taking any step, document the copying.",
+      sections: [
+        {
+          heading: "Is Your Content Protected?",
+          body: "The Copyright Act protects an original literary, artistic, dramatic or musical work that has been fixed in any form (section 4). Text and computer software are literary works, and a photograph is an artistic work (section 1). A video is usually a cinematographic work, which the law includes in dramatic works. Protection does not apply to an idea, process, method of operation, mathematical concept, fact, data or news of the day, but only to the way they are expressed (section 5). A design, as defined in the Designs Law, that is used or intended for industrial production is also not protected by copyright (section 7).",
+        },
+        {
+          heading: "When Copying Is Infringement",
+          body: "The copyright owner has the exclusive right to copy the work or a substantial part of it, and to make it available to the public, for example on a website or a social network (sections 11, 12 and 15). Anyone who does so without the owner's permission infringes the right, unless the law permits the use (section 47), for example fair use for purposes such as criticism, review, journalistic reporting or quotation (section 19). What counts as a substantial part, and when a use is fair, depends on the circumstances. Credit alone is not permission.",
+        },
+        {
+          heading: "Who Owns the Rights",
+          body: "The creator is the first owner of the copyright (section 33). A work that an employee created for and in the course of their employment belongs to the employer, unless otherwise agreed (section 34). In a commissioned work, for example from a photographer, a designer or a freelance writer, the rights belong to the creator, unless otherwise agreed, expressly or implicitly (section 35(a)). In a commissioned portrait or photograph of a family or private event, the rights belong to the person who commissioned it, unless otherwise agreed (section 35(b)). A claim for infringement may be filed by the copyright owner and, if an exclusive license was granted, also by the exclusive licensee (section 54). Practical recommendation: before you contact the infringer, check who created the content and what was signed with them.",
+        },
+        {
+          heading: "The First Step: Documentation",
+          body: "Online content changes and gets deleted, sometimes after the infringer is contacted. Practical recommendation: before taking any step, take a screenshot of every page, post or video so that the address (URL) and the date are visible, and save the links. Also keep whatever shows that the work is yours: source files, drafts and the date of first publication. Under the law, a person whose name appears on the work in the usual manner as its creator is presumed to be the creator, unless proven otherwise (section 64).",
+        },
+        {
+          heading: "Reporting to the Platform, Google or the Hosting Company",
+          body: "You can report to the platform on which the content was published, following its reporting procedure, and the decision whether to remove it is the platform's. On YouTube, the copyright owner or an authorized representative, such as a lawyer, submits a copyright removal request, for example through YouTube Studio, with direct links to the content. The requester's full name may be shared with the person who uploaded the video. On Google, you report content for legal reasons according to the product in which it appears. Google can restrict access to content in its own products, but the content may remain elsewhere on the web. On Facebook, Instagram and hosting companies, you report according to each one's procedure. Report only content whose rights belong to you, or to someone who has authorized you: YouTube warns that misuse of its processes may result in the termination of your account.",
+        },
+        {
+          heading: "Demand Letter",
+          body: "If you know who the infringer is, for example a business or a website owner, you can send them a demand letter: to remove the content and stop using it, and sometimes also to pay compensation or arrange a license. The letter should specify what was copied, where and when, and what your right is based on. Note the exception in the law. Compensation without proof of damage will not be awarded against someone who made an artistic work, such as a photograph, available on the internet after it had already been made available to the public, if all the conditions are met: they stopped the infringement within a reasonable time after receiving notice from the rights owner or someone on their behalf; the work was not copied from an online catalog intended for sale or licensing; and the infringement was not for a commercial purpose, or the infringer is a nonprofit association or a similar body of the types listed in the law, whose turnover does not exceed the ceiling set in it (section 56A, which also contains further exceptions). Practical recommendation: check the case before you send the letter.",
+        },
+        {
+          heading: "Lawsuit: Injunction and Compensation",
+          body: "Copyright infringement is a civil wrong (section 52). In a lawsuit, the plaintiff is entitled to an injunction, unless the court finds reasons not to grant it (section 53). At the plaintiff's request, the court may award compensation without proof of damage, up to NIS 100,000 per infringement (section 56(a)). It may consider, among other things, the scope, duration and severity of the infringement, the actual damage, the defendant's profit, the characteristics of the defendant's activity, the relationship between the parties and the defendant's good faith (section 56(b)). Infringements in a single series of acts are treated as one infringement (section 56(c)). You can also sue for the damage you prove, and the court may order the defendant to account for the details of the infringement (section 57). An infringer who did not know, and should not have known, at the time of the infringement, that the work was protected by copyright will not be ordered to pay damages (section 58).",
+        },
+        {
+          heading: "Moral Right: Your Name and the Integrity of the Work",
+          body: "The creator also has a moral right: to have their name credited on their work to the extent and in the manner appropriate in the circumstances, and that no distortion, mutilation or other modification be made to the work that would harm their honor or reputation (section 46). The right is personal, remains with the creator even if they transferred the copyright, and does not apply to computer software (section 45). A claim for its infringement may be filed by the creator (section 55), and here too you can seek compensation without proof of damage (section 56(a)). So copying without the photographer's or writer's name may also infringe this right.",
+        },
+        {
+          heading: "When the Infringer Is Anonymous: An Application to Reveal Their Identity",
+          body: "In copyright, the law provides a route for revealing an anonymous online infringer (sections 60A-60E). You file an application with the District Court against whoever holds information about the infringer, such as a platform or a service provider. The process is staged. If the application discloses a cause of action, is not vexatious or frivolous, and was filed in order to take proceedings against the infringer, the court may order the respondent to provide, to the court only, details that may identify the infringer. It may appoint a professional to assist in the inquiry, and the applicant bears the professional's fees and expenses, unless the court orders otherwise. Sometimes the application is also served on the infringer, without revealing their identity, so that they can present their position. The court may order the details to be given to the applicant if it has been shown, on prima facie evidence, that there is a real concern of infringement and a reasonable possibility that the claim will succeed. The details may be used only for legal proceedings against the infringer over the infringement (section 60G). In defamation, by contrast, it has been held that, absent legislation, there is no general civil route for revealing an anonymous publisher (LCA 4447/07 Mor v. Barak ITC, 25.3.2010).",
+        },
+        {
+          heading: "A Website Whose Content Is Mostly Infringing",
+          body: "When most of the content on a website infringes copyright, the copyright owner or an exclusive licensee may ask the District Court for an order instructing an internet access provider to restrict access to the website (section 53A). The court considers, among other things, the effect on the public, the severity of the infringement and the effectiveness of other remedies, such as contacting the infringer. If the server is located in Israel, or is controlled by a person located in Israel or a company registered in Israel, the court will generally order the content to be removed from the server instead of restricting access. The condition is that most of the content on the website is infringing, so this is usually not the tool for a single publication.",
+        },
+        {
+          heading: "How Long You Have to Sue",
+          body: "Copyright infringement is governed by the provisions of the Torts Ordinance, with the necessary changes (section 52). The limitation period for a claim that does not concern land is seven years (Prescription Law, section 5(1)), and it begins on the day the cause of action arose (ibid., section 6). In torts, that is the day the act occurred, and if the act is \"continuing\", the day it ceased (Torts Ordinance, section 89(1)). Whether content that remains on a website is a continuing act is a question of interpretation that depends on the circumstances. Practical recommendation: don't wait, because evidence disappears.",
+        },
+        {
+          heading: "Illustrative Examples",
+          body: "The examples are for illustration only. They are not client cases. A photographer discovers that one of his photos appears without permission and without credit on a business's website. He documents the page and considers a demand letter and, if there is no response, a claim for infringement of the copyright and the moral right. An online store discovers that a competitor has copied its product photos and texts. First check who took the photos and who wrote the texts and what was signed with them, and distinguish between original text and technical data. A content creator discovers that her videos have been re-uploaded on an anonymous account. She reports it to the platform and, if needed, considers an application to reveal the infringer's identity.",
+        },
+      ],
+      checklist: [
+        "An exact link to every page, post or video in which the copied content appears",
+        "Screenshots showing the address (URL) and the date",
+        "The original work, the source files and the drafts",
+        "When and where you first published the work",
+        "Who created the work: you, an employee or a freelancer, and the agreement with them, if any",
+        "Licenses you have granted to others",
+        "What is known about the infringer: the business name, the account or the website",
+        "Records of every report and request, with the responses",
+      ],
+      pitfalls: [
+        "Contacting the infringer or reporting before you have documented. The content may change or disappear.",
+        "Assuming that all copying is infringement. Ideas, facts and data are not protected, and the law permits certain uses, such as fair use.",
+        "Claiming rights in a work that a freelancer created for you without checking what was agreed.",
+        "Reporting content whose rights are not yours, or giving inaccurate details in a report.",
+        "Assuming that restricting access to content on Google deletes it from the website itself.",
+        "Treating NIS 100,000 as an amount you get automatically. It is a ceiling per infringement, and infringements in a single series of acts are treated as one infringement.",
+      ],
+      faq: [
+        { q: "Do I need to register my content for it to be protected?", a: "No. The law protects an original work that has been fixed in any form, and does not make protection conditional on registration (section 4). It is worth keeping source files and records of when the work was created." },
+        { q: "Only part of my text or photo was copied. Is that infringement?", a: "Possibly. The exclusive right also covers a substantial part of the work (section 11), and what counts as substantial depends on the circumstances. Copying an idea or facts, without the way they are expressed, is not infringement (section 5)." },
+        { q: "The infringer gave credit. Is that enough?", a: "No. Infringement is use without the rights owner's permission, unless the law permits it (section 47), and credit is not permission. Where there is no credit at all, the creator's moral right may also have been infringed (section 46(1))." },
+        { q: "The infringer removed the content after I contacted them. Can I still sue?", a: "Possibly. Removal does not erase the infringement that already took place, but under the conditions in section 56A, stopping the infringement within a reasonable time after notice rules out compensation without proof of damage. So it is worth checking the case before you decide." },
+        { q: "Can I find out who is behind an anonymous account that copied my content?", a: "In copyright, yes, through an application to the District Court, in a staged process and under the conditions in the law (sections 60A-60E). In defamation, there is no such general route (LCA 4447/07 Mor v. Barak ITC)." },
+      ],
+      links: [
+        { label: "Copyright & Digital Content", url: "/practice-areas/copyright-digital-content" },
+        { label: "You Received a Demand Letter for Using a Photo: What to Do Now", url: "/insights/copyright-demand-letter-photo" },
+        { label: "IP Ownership in Startups: Founders, Employees, Contractors", url: "/insights/ip-ownership-startups" },
+        { label: "Anonymous Online Defamation: How Do You Unmask an Anonymous User?", url: "/insights/anonymous-defamation-disclosure" },
+        { label: "YouTube: Submit a copyright removal request", url: "https://support.google.com/youtube/answer/2807622" },
+        { label: "Google: Report Content for Legal Reasons", url: "https://support.google.com/legal/answer/3110420" },
+      ],
     },
   },
 
