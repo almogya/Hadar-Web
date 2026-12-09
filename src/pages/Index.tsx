@@ -88,31 +88,10 @@ const Index = () => {
     availableLanguage: ["Hebrew", "English"],
   };
 
-  // Reviews JSON-LD
-  const reviewsSchema = {
-    "@context": "https://schema.org",
-    "@type": "LegalService",
-    name: "HY Law Offices",
-    url: "https://ai-lawyer.co.il",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      reviewCount: t.testimonials.items.length,
-      bestRating: "5",
-    },
-    review: t.testimonials.items.map((item) => ({
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-      author: { "@type": "Person", name: item.name },
-      reviewBody: item.quote,
-    })),
-  };
-
   return (
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsSchema) }} />
 
       <SEOHead
         title="Hadar Yatzkan | IP & Technology Attorney | Israel — Google, Meta & Amazon Experience"
