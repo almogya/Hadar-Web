@@ -74,8 +74,8 @@ const Index = () => {
     url: "https://ai-lawyer.co.il",
     logo: "https://ai-lawyer.co.il/logo.webp",
     description: lang === "he"
-      ? "עורך דין המתמחה בקניין רוחני, דיני טכנולוגיה ובינה מלאכותית בגבעתיים, ישראל."
-      : "Attorney specializing in intellectual property, technology law, and AI in Givatayim, Israel.",
+      ? "עורך דין העוסק בקניין רוחני, דיני טכנולוגיה ובינה מלאכותית בגבעתיים, ישראל."
+      : "Attorney practising in intellectual property, technology law, and AI in Givatayim, Israel.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "46 Weizmann St",
@@ -117,7 +117,7 @@ const Index = () => {
       <SEOHead
         title="Hadar Yatzkan | IP & Technology Attorney | Israel — Google, Meta & Amazon Experience"
         description="IP and Technology Attorney in Israel. Direct experience representing clients against Google, Meta & Amazon. Advising startups, businesses and creators on trademarks, copyright, and AI law."
-        titleHe="עורך הדין הדר יצקן | מומחה לדיני קניין רוחני ולשון הרע"
+        titleHe="עו״ד הדר יצקן | קניין רוחני, אינטרנט ולשון הרע"
         descriptionHe="עורך דין לקניין רוחני וטכנולוגיה בישראל. ניסיון ישיר מול גוגל, מטא ואמזון. ליווי סטארטאפים, עסקים ויוצרים בסימני מסחר, זכויות יוצרים ודיני AI."
       />
 

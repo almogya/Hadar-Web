@@ -9,7 +9,7 @@ import emailjs from "@emailjs/browser";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE } from "@/lib/emailConfig";
 import { trackLead } from "@/lib/analytics";
 
-const MATTER_KEYS = ["ip", "trademarks", "copyright", "ai", "tech", "litigation", "general"] as const;
+const MATTER_KEYS = ["defamation", "profiles", "ip", "trademarks", "copyright", "privacy", "ai", "tech", "litigation", "general"] as const;
 
 const Contact = () => {
   const { t, localePath, lang } = useLanguage();

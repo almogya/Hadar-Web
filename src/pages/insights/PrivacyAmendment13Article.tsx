@@ -73,7 +73,7 @@ const he = {
 **מה מגביר סיכון:**
 - אי-מינוי DPO כשחובה
 - אי-ביצוע DPIA לתהליכים בסיכון גבוה
-- אי-דיווח על פרצת מידע (data breach) לרשות תוך 72 שעות
+- אי-דיווח מיידי לרשות על "אירוע אבטחה חמור" (תקנה 11(ד) לתקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017)
 - שמירת מידע מעבר לתקופה הנדרשת`,
     },
     {
@@ -95,7 +95,7 @@ const he = {
     "זהה תהליכים בסיכון גבוה הדורשים DPIA ובצע את ההערכות",
     "עדכן מדיניות פרטיות לשפה ברורה ולדרישות תיקון 13",
     "חתום על Data Processing Agreements (DPA) עם כל ספקי AI",
-    "בנה תהליך לדיווח על פרצת מידע תוך 72 שעות",
+    "בנה תהליך לדיווח מיידי לרשות על אירוע אבטחה חמור (תקנה 11(ד) לתקנות אבטחת מידע)",
     "יישם עקרון מינימום נתונים — אסוף רק מה שנחוץ",
     "הטמע מנגנון לזכות עיון, תיקון ומחיקה של נתוני משתמשים",
     "בדוק אפשרות ליישם PETs בתהליכי האימון",
@@ -112,7 +112,7 @@ const he = {
     { q: "האם כל חברת AI חייבת למנות DPO?", a: "לא כולן, אך חברות שמעבדות מידע אישי בהיקף נרחב או מידע רגיש — סביר שכן. הבדיקה היא עניין של פרטי הפעילות הספציפית." },
     { q: "מה ההבדל בין DPO ישראלי ל-DPO אירופי?", a: "הדרישות דומות מאוד. DPO ישראלי לפי תיקון 13 נדרש לאותן כישורים ותפקידים כמו DPO אירופי לפי GDPR. אם חברתך כבר מינתה DPO לצורכי GDPR — ייתכן שהוא עונה גם לדרישות ישראליות, בכפוף לבדיקה." },
     { q: "האם כלי AI שמשתמש בנתוני לקוחות דורש DPIA?", a: "לא בהכרח — הבדיקה תלויה באופי העיבוד, בהיקפו ובמידת הסיכון לפרטיות. שימוש ב-AI לפרופיילינג, המלצות מותאמות אישית, ניתוח התנהגות בהיקף נרחב, או עיבוד מידע רגיש — מגדיל מאוד את הסבירות שיידרש DPIA. מומלץ לבחון את הסיכון לפי הנסיבות הספציפיות עם ייעוץ משפטי." },
-    { q: "מה קורה אם מתגלה פרצת מידע?", a: "על-פי תיקון 13, יש חובת דיווח לרשות להגנת הפרטיות תוך 72 שעות מרגע הגילוי. פרצה מהותית עשויה גם לחייב הודעה לנפגעים." },
+    { q: "מה קורה אם מתגלה פרצת מידע?", a: "לפי תקנה 11(ד) לתקנות הגנת הפרטיות (אבטחת מידע), התשע\"ז-2017, כשאירע \"אירוע אבטחה חמור\" כהגדרתו בתקנות, בעל המאגר חייב להודיע על כך לרשות להגנת הפרטיות באופן מיידי. הודעה לנושאי המידע נדרשת אם הרשות מורה על כך. החובה קדמה לתיקון 13, והדין הישראלי אינו קובע מועד של 72 שעות (זה מועד ה-GDPR)." },
     { q: "Synthetic Data — מספיק להחשב כאנונימי?", a: "תלוי באיכות הגנרציה ובמידת 'הזרימה' של מידע מקורי לנתונים הסינתטיים. יש מחקרים שמראים שניתן לשחזר מידע אמיתי מנתונים סינתטיים. ייעוץ טכני-משפטי מומלץ לפני הסתמכות על Synthetic Data כפתרון ציות." },
   ],
   disclaimer: "מאמר זה מספק מידע כללי בלבד ואינו מהווה ייעוץ משפטי. כל מקרה הוא ייחודי — מומלץ להתייעץ עם עורך דין לקבלת הנחיות המותאמות לנסיבות הספציפיות שלך.",
@@ -192,7 +192,7 @@ const en = {
 **What increases risk:**
 - Failure to appoint a DPO when required
 - Failure to conduct DPIA for high-risk processes
-- Failure to notify the authority of a data breach within 72 hours
+- Failure to report a "severe security incident" to the authority immediately (Privacy Protection (Data Security) Regulations, 5777-2017, reg. 11(d))
 - Retaining data beyond the required period`,
     },
     {
@@ -214,7 +214,7 @@ const en = {
     "Identify high-risk processes requiring DPIA and conduct the assessments",
     "Update your privacy policy to clear language meeting Amendment 13 requirements",
     "Sign Data Processing Agreements (DPA) with all AI vendors",
-    "Build a data breach notification process to alert the authority within 72 hours",
+    "Build a process for immediately reporting a severe security incident to the authority (Data Security Regulations, reg. 11(d))",
     "Apply data minimisation — collect only what is necessary",
     "Implement mechanisms for the right of access, correction, and erasure",
     "Explore PET implementation in your training pipelines",
@@ -231,7 +231,7 @@ const en = {
     { q: "Must every AI company appoint a DPO?", a: "Not all of them, but companies that process personal data at significant scale or sensitive data — likely yes. The analysis depends on the specifics of your actual activity." },
     { q: "What is the difference between an Israeli DPO and a European DPO?", a: "The requirements are very similar. An Israeli DPO under Amendment 13 requires the same skills and functions as a European DPO under GDPR. If your company has already appointed a DPO for GDPR purposes — they may also meet Israeli requirements, subject to review." },
     { q: "Does an AI tool that uses customer data require a DPIA?", a: "Not necessarily — the analysis depends on the nature, scale, and risk level of the processing. AI used for profiling, personalised recommendations, large-scale behavioural analysis, or processing of sensitive data significantly increases the likelihood that a DPIA will be required. A case-specific legal assessment is recommended before drawing a blanket conclusion." },
-    { q: "What happens if a data breach is discovered?", a: "Under Amendment 13, there is an obligation to notify the Privacy Protection Authority within 72 hours of discovery. A material breach may also require notifying the affected individuals." },
+    { q: "What happens if a data breach is discovered?", a: "Under regulation 11(d) of the Privacy Protection (Data Security) Regulations, 5777-2017, when a severe security incident (as defined in the regulations) occurs, the database owner must notify the Privacy Protection Authority immediately. Notifying data subjects is required if the Authority so instructs. The duty predates Amendment 13, and Israeli law sets no 72-hour deadline (that is the GDPR's)." },
     { q: "Is Synthetic Data sufficient to be considered anonymous?", a: "It depends on the quality of generation and the degree to which original data 'flows' into the synthetic data. Research shows that real data can sometimes be recovered from synthetic datasets. Technical-legal advice is recommended before relying on synthetic data as a compliance solution." },
   ],
   disclaimer: "This article provides general information only and does not constitute legal advice. Each situation is unique — consult with a qualified attorney for guidance specific to your circumstances.",

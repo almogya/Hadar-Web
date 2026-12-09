@@ -17,12 +17,12 @@ export const en = {
     badge: "Boutique Law Firm · IP · Internet · Defamation",
     h1: "Leading in law. Fluent in tech.",
     h1Accent: "Internet Law Firm — with proven experience against Google, Meta & Amazon",
-    sub: "We believe in fair-priced legal service — without compromising on personal, professional attention.",
+    sub: "We believe in personal, professional legal service.",
     subDesc: "",
     bullets: [],
     cta1: "Contact Us",
     cta2: "Send Inquiry",
-    microcopy: "Reply within 24 hours · First call free · Full confidentiality",
+    microcopy: "Prompt reply · Full confidentiality",
     statement: "Managing rights, agreements, and legal risks in the AI era.",
   },
 
@@ -35,9 +35,9 @@ export const en = {
   },
 
   partners: {
-    heading: "Specializing in Every Commercial Field",
+    heading: "Legal Support in the Firm's Practice Areas",
     sub: "And we'll be glad to assist you across a wide range of matters.",
-    items: ["Strategy", "IP Asset Protection", "Case Management", "Expertise Across Fields", "Immediate Counsel", "Agreements & Contracts"],
+    items: ["Strategy", "IP Asset Protection", "Case Management", "Ongoing Support", "Immediate Counsel", "Agreements & Contracts"],
   },
 
   audiences: {
@@ -130,7 +130,7 @@ export const en = {
   },
 
   practiceSection: {
-    badge: "תחומי התמחות",
+    badge: "Practice Areas",
     heading: "Practice Areas",
     sub: "Representation and counsel across intellectual property, technology, and AI — with a focus on business outcomes.",
     viewAll: "View All Practice Areas",
@@ -255,7 +255,7 @@ export const en = {
       },
       {
         q: "How much does an intellectual property attorney cost?",
-        a: "Cost depends on the type of service: trademark registration is typically a fixed fee; advisory retainers are monthly; litigation is billed by the hour or on a case basis. We are transparent about fees from the first call. Contact us for a no-obligation quote tailored to your specific situation.",
+        a: "Cost depends on the type of service — trademark registration, one-off advice, contract drafting or representation in proceedings. Fee details are provided personally after reviewing your inquiry.",
       },
       {
         q: "Can a trademark be registered in Israel?",
@@ -283,7 +283,7 @@ export const en = {
     h1: "Focused Legal Counsel in IP, Technology & AI",
     sub: "Hadar Yatzkan, Attorney-at-Law — advising businesses, technology companies, and digital creators on the legal dimensions of innovation.",
     bio: [
-      "Hadar Yatzkan is an attorney specialising in intellectual property, technology, and AI law. His practice sits at the intersection of legal rights and technological change — a field that requires both legal precision and a practical understanding of how digital markets operate.",
+      "Hadar Yatzkan is an attorney practising in intellectual property, technology, and AI law. His practice sits at the intersection of legal rights and technological change — a field that requires both legal precision and a practical understanding of how digital markets operate.",
       "Before establishing his own practice, Hadar developed hands-on litigation and advisory experience across three firms: complex proceedings in defamation, copyright infringement, and privacy at Guy Ophir Law Office; IP, contracts, and digital media work at Tony Greenman & Co.; and patent, trademark, and copyright litigation as an intern at Gilat Bareket.",
       "His casework has included negotiations and legal proceedings involving global technology platforms — among them Google, Meta, and Amazon — giving him direct insight into how international companies approach intellectual property disputes and content-related legal demands.",
       "Hadar holds an LL.B from the Academic Center of Law and Business and an LL.M in Law & Technology from the University of Haifa, a research-focused programme examining the legal implications of emerging technology.",
@@ -334,9 +334,12 @@ export const en = {
     privacyLabel: "Privacy notice:",
     sensitiveInfoNotice: "Please do not include confidential or privileged information in this form. No attorney-client relationship is created until a formal engagement letter has been signed.",
     matterTypes: {
+      defamation: "Online Defamation",
+      profiles: "Business Profile Harm / Account Blocking",
       ip: "Intellectual Property",
       trademarks: "Trademark Registration & Protection",
       copyright: "Copyright & Digital Content",
+      privacy: "Privacy & Data Protection",
       ai: "AI & Technology Law",
       tech: "Technology & Internet Law",
       litigation: "Commercial Litigation",
@@ -346,7 +349,7 @@ export const en = {
 
   footer: {
     firmName: "HY Law Offices",
-    firmDesc: "A boutique law firm specializing in intellectual property, trademarks, copyright, internet defamation, commercial litigation, technology law, and AI. Direct experience with Google, Meta, and Amazon. Givatayim, Israel.",
+    firmDesc: "A boutique law firm practising in intellectual property, trademarks, copyright, internet defamation, commercial litigation, technology law, and AI. Direct experience with Google, Meta, and Amazon. Givatayim, Israel.",
     barNumber: "Israel Bar No. [UNSPECIFIED]",
     practiceAreasTitle: "Practice Areas",
     quickLinksTitle: "Quick Links",
@@ -569,7 +572,7 @@ export const en = {
       },
       {
         title: "Limitation in a Defamation Claim — How Long Do You Have to Sue?",
-        excerpt: "The short limitation period (one year), when the clock starts, a continuing publication that remains online, and how to avoid missing the costly deadline.",
+        excerpt: "The limitation period for a civil claim (seven years from publication), when the clock starts, late discovery and content that stays online — and why it still pays to act early.",
         date: "July 2026",
         category: "defamation",
         pillar: true,
@@ -780,14 +783,14 @@ export const en = {
 
   privacyPolicy: {
     h1: "Privacy Policy",
-    lastUpdated: "Last updated: April 2026",
+    lastUpdated: "Last updated: December 2026",
     sections: [
       { heading: "1. Data Controller", body: "The data controller for this website is HY Law Offices, operated by Hadar Yatzkan, Attorney-at-Law. Address: 46 Weizmann St., Givatayim, Israel. Contact: Hadar@ai-lawyer.co.il | 054-223-4726." },
       { heading: "2. Information We Collect", body: "We collect information you voluntarily submit via the contact form: full name, email address, phone number (optional), company name (optional), matter type, and message content. We also collect standard web analytics data automatically (page views, browser type, device type, referral source) via analytics services." },
       { heading: "3. Voluntary vs. Mandatory Submission", body: "Providing your name and email address is necessary to respond to your inquiry. All other fields (phone, company, matter type) are optional. You are not legally required to provide any information, but without a name and email we cannot process your request." },
       { heading: "4. Purposes of Processing", body: "We process your information for the following purposes: (a) responding to your contact inquiry; (b) evaluating whether a legal engagement is appropriate; (c) providing legal services where an engagement is established; (d) complying with applicable legal and professional obligations; (e) improving our website through aggregated analytics data." },
-      { heading: "5. Recipients and Data Processors", body: "Contact form submissions are processed by FormSubmit.co, a third-party form-handling service that transmits your submission to our email address. We do not sell or share your personal data with third parties for marketing purposes. We may disclose information where required by law or court order." },
-      { heading: "6. International Data Transfers", body: "FormSubmit.co operates servers outside Israel. By submitting the contact form, your data may be transferred internationally. We take reasonable steps to ensure adequate data protection standards apply. Analytics data is processed by analytics providers who may operate internationally." },
+      { heading: "5. Recipients and Data Processors", body: "Submissions through the website's forms are sent to the firm's mailbox via EmailJS, a third-party email delivery service. Website usage data is processed through Google Analytics (Google); until you consent to cookies, the tool runs in a limited, cookieless mode. We do not sell or share your personal data with third parties for marketing purposes. We may disclose information where required by law or court order." },
+      { heading: "6. International Data Transfers", body: "EmailJS and Google Analytics may process data on servers outside Israel. By submitting a form on the website, your data may be transferred internationally. We take reasonable steps to ensure adequate data protection standards apply. Analytics data is processed by analytics providers who may operate internationally." },
       { heading: "7. Retention Periods", body: "Contact inquiries and correspondence are retained for up to three years from the date of last interaction, unless a longer retention period is required by law or professional rules. Analytics data is retained per the applicable analytics provider's default policy." },
       { heading: "8. Data Security", body: "We implement reasonable technical and organisational measures to protect your personal information from unauthorised access, loss, or disclosure. No method of transmission over the Internet is completely secure, and we cannot guarantee absolute security." },
       { heading: "9. Cookies and Analytics", body: "This website may use cookies and analytics services to understand how visitors use our site. Cookies are small data files stored on your device. You can control cookie preferences through your browser settings. Disabling cookies may affect site functionality." },
@@ -948,7 +951,7 @@ export const en = {
         },
         {
           heading: "Anonymous Posts — Can the Author Be Identified?",
-          body: "Anonymous publication is one of the most common challenges in this field. Social media platforms and digital services protect user data by default, but a court can order disclosure of the poster's identity as part of legal proceedings. It is possible to file an application for a disclosure order against the platform — Facebook, Google, Walla, and others — to obtain identifying details. Technical analysis of writing style, timing, and network activity can also assist in identification. The sooner legal action is initiated, the greater the chance of preserving evidence and tracing the author before data is deleted.",
+          body: "Anonymous publication is one of the most common challenges in this field. Israel currently has no general civil route to compel a platform — Facebook, Google or a news site — to reveal a publisher's identity: in LCA 4447/07 Mor v. Barak ITC (25.3.2010) the Supreme Court held that, absent legislation, such an order cannot be given, and the ruling still stands. A statutory unmasking mechanism exists only for copyright infringement (Copyright Act, sections 60B-60E). The focus is therefore usually on removing the content — reporting it to the platform and approaching the site operator — and on prompt documentation. Sometimes the publisher can be identified from the content itself, and where the conduct amounts to a criminal offence (threats, harassment, extortion) a police complaint may lead to an investigation.",
         },
         {
           heading: "What to Do Immediately When You Discover a Harmful Publication",
@@ -959,8 +962,8 @@ export const en = {
           body: "The law provides several routes. First — a demand letter requesting removal: often sufficient, at relatively low cost. Second — an application for a temporary injunction ordering removal of the content in an expedited hearing. Third — a civil lawsuit for damages, both statutory damages without proving actual loss (up to NIS 50,000 per publication) and damages for concrete harm — lost clients, reputational damage, and distress. The choice of route depends on the severity of the publication, the identity of the poster, and your goal: swift removal or financial compensation.",
         },
         {
-          heading: "Limitation Period — Do Not Delay",
-          body: "Critically, the limitation period for defamation claims in Israel is only one year from the date of discovering the publication — significantly shorter than the standard seven-year limitation period. This means that if harmful content was published about you and you do not act within a year, you may lose the right to claim. This is one of the principal reasons to seek legal advice as early as possible.",
+          heading: "Limitation — and Why You Still Should Not Wait",
+          body: "The limitation period for a civil defamation claim is seven years from the date of publication, as with most civil claims: the Defamation Act sets no special period, so the Prescription Law, 5718-1958 applies (sections 5 and 6). If you did not know of the publication for reasons beyond your control, the period may start on the date you learned of it (section 8). Even so, it pays to act early: online content is deleted or edited, evidence is lost, and anyone seeking interim relief such as an injunction must show they did not delay unduly (Civil Procedure Regulations, 5779-2018, reg. 95(d)(3)).",
         },
       ],
       checklist: [
@@ -971,11 +974,11 @@ export const en = {
         "Consult an attorney within 14 days of discovering the publication",
         "Consider a demand letter before filing a claim — often sufficient",
         "Identify the platform and review its content removal policy",
-        "Remember: the limitation period is one year only",
+        "Document the date of publication and the date you learned of it",
       ],
       pitfalls: [
         "Responding publicly online and escalating the dispute",
-        "Waiting more than a year — the limitation period closes the door",
+        "Waiting too long — content is deleted and evidence is lost",
         "Accidentally deleting evidence before documenting it properly",
         "Requesting removal directly from the platform without a legal letter — rarely effective",
         "Assuming an anonymous publication cannot be traced",
@@ -1294,8 +1297,8 @@ export const en = {
       sections: [
         { heading: "1. What Google Will Remove: Platform Policy on Reviews", body: "Google removes reviews violating its content policies: spam, fake reviews, hate speech, explicit content. Google does not remove negative reviews simply because they are negative. A review that contains provably false statements of fact may qualify as defamation under Israeli law." },
         { heading: "2. Defamation Route: Legal Options for False Reviews", body: "A false review may constitute defamation under the Defamation Prohibition Law 1965. The key distinction is between false statements of fact (potential defamation) and opinion (generally protected speech). The separation of fact from opinion is the critical analysis." },
-        { heading: "3. Identifying Anonymous Authors", body: "Israeli courts can issue disclosure orders against Google to reveal the identity of anonymous reviewers. After identification, a defamation claim can proceed for statutory damages up to NIS 50,000 per publication without proving actual damage." },
-        { heading: "4. Limitation Period: One Year", body: "Defamation claims in Israel have a one-year limitation period from discovery. Early action is critical. A demand letter sent promptly may resolve the matter before litigation." },
+        { heading: "3. Anonymous Reviewers: What Can Be Done", body: "Unmasking an anonymous reviewer is limited: in LCA 4447/07 Mor v. Barak ITC (25.3.2010) the Supreme Court held that, absent legislation, a provider or platform cannot be ordered to reveal an anonymous publisher, and this remains binding. The main route is therefore removal — reporting reviews that violate Google's content policy. Sometimes the author can be identified from the review itself; once identified, a demand letter and a defamation claim are possible, including compensation without proof of damage under section 7A." },
+        { heading: "4. Limitation Period and Timing", body: "The limitation period for a defamation claim is seven years from the date of publication (Prescription Law, sections 5 and 6). Even so, early action matters: reviews are edited or deleted, and a demand letter sent promptly may resolve the matter before litigation." },
         { heading: "5. Responding to Fake Reviews Professionally", body: "Professional, factual public responses to fake reviews protect your reputation and are admissible as evidence of your reasonable conduct if litigation follows." },
       ],
       checklist: [
@@ -1303,22 +1306,22 @@ export const en = {
         "Report the review directly through Google Business Profile",
         "Distinguish between false facts (strong claim) and negative opinion (weak claim)",
         "Contact an attorney if Google refuses to remove a fake review",
-        "Consider applying for a disclosure order to identify the author",
-        "Remember the limitation period is one year from discovery of the publication",
+        "Report reviews that violate Google's policy",
+        "Document the date the review was published (limitation: seven years from publication)",
       ],
       pitfalls: [
         "Filing a complaint with Google about a review simply because it is negative — Google will not remove it",
         "An angry public response that escalates the situation",
         "Deleting other customer responses on your page to hide the issue",
-        "Waiting more than a year — the limitation period will have expired",
+        "Waiting too long — the review is edited or deleted and evidence is lost",
         "Trying to purchase positive reviews to counter fake ones — violates Google's policies",
       ],
       faq: [
         { q: "Can I sue someone for a fake Google review?", a: "Yes, if the review contains provably false statements of fact that damage your reputation or business, it may constitute defamation under the Defamation Prohibition Law 1965. You can sue for statutory damages of up to NIS 50,000 per publication without proving actual damage, or for higher amounts if actual damage can be demonstrated." },
-        { q: "Can I find out who wrote an anonymous fake review?", a: "Israeli courts can issue a disclosure order requiring Google to reveal the identity of an anonymous reviewer. The court will issue such an order if you can show a prima facie defamation claim. Once the author is identified, legal proceedings can proceed against them." },
+        { q: "Can I find out who wrote an anonymous fake review?", a: "Usually not through a court order: under the Mor ruling (LCA 4447/07) there is currently no general civil route to compel Google to unmask an anonymous reviewer. The focus is therefore on removal and documentation. Sometimes the author can be identified from the review itself." },
         { q: "What if Google refuses to remove the fake review?", a: "If Google's administrative process fails, you have two main options: obtain an Israeli court order requiring removal (which Google must comply with), or identify the author and pursue a defamation claim that, if successful, may include an order for removal as part of the judgment." },
         { q: "Is it defamation if a review says the service was terrible even if it's untrue?", a: "It depends on the specific language used. Pure opinion — \"the service was terrible\" — is generally protected speech. But specific false factual claims — \"they stole my money\" when no theft occurred — are likely defamatory. The line between fact and opinion requires careful legal analysis." },
-        { q: "How long do I have to take action against a fake review?", a: "The limitation period for defamation claims in Israel is one year from the date you discovered or should have discovered the publication. After this period, the claim is time-barred. If you discover a harmful review, consult an attorney promptly." },
+        { q: "How long do I have to take action against a fake review?", a: "The limitation period for a defamation claim is seven years from the date of publication (Prescription Law, sections 5 and 6); with late discovery, the period may start when you learned of it (section 8). Still, consult promptly — reviews are edited and deleted." },
       ],
     },
 
@@ -1518,13 +1521,13 @@ export const en = {
         "Document the harmful publication with URL, date, and spread",
         "Distinguish between a false fact (strong claim) and negative opinion (weak claim)",
         "Send a demand letter first — often sufficient for removal without a lawsuit",
-        "Check the limitation period — one year from discovering the publication",
+        "Check the publication date — the limitation period is seven years from publication",
         "Assess the economic value of the lawsuit versus its cost",
         "Consider alternatives such as mediation and out-of-court settlement",
       ],
       pitfalls: [
         "Filing a claim for negative opinion — this is not defamation in itself",
-        "Waiting more than a year — time-barred by the limitation period",
+        "Waiting too long, so that evidence is lost",
         "Public responses that escalate and may give rise to a counter-claim",
         "Expecting US-level damages — Israeli courts award significantly lower amounts",
         "Not retaining evidence to prove actual loss — limits recovery to statutory damages only",
@@ -1533,7 +1536,7 @@ export const en = {
         { q: "How much can I actually get from a defamation lawsuit in Israel?", a: "Under Section 7a of the Defamation Prohibition Law, courts can award up to NIS 50,000 per publication without requiring proof of actual damage, or up to NIS 100,000 where malicious intent is proven. If actual damages can be demonstrated — lost income, documented lost clients, psychological harm with medical evidence — recovery can exceed these statutory amounts." },
         { q: "How long does a defamation lawsuit take in Israel?", a: "In the Magistrate's Court (for claims up to NIS 2.5 million), defamation cases typically take 1-3 years from filing to judgment. Cases can be resolved faster through settlement, which often occurs after the demand letter stage or during early court proceedings." },
         { q: "What is the difference between defamation and a negative review?", a: "A negative review expressing an opinion — \"the service was terrible\" — is generally protected speech and not defamation. A review containing specific false statements of fact — \"they committed fraud\" when no fraud occurred — is potentially defamatory. The line between fact and opinion is the core of defamation analysis." },
-        { q: "Can I sue someone who defamed me anonymously?", a: "Yes. Israeli courts can issue a disclosure order requiring platforms like Google, Facebook, or forum operators to reveal identifying information about anonymous posters. Once identified, the defamer can be sued in the normal way. The application for a disclosure order is typically filed as part of or before the main defamation claim." },
+        { q: "Can I sue someone who defamed me anonymously?", a: "Suing requires knowing whom to sue. Under the Mor ruling (LCA 4447/07) there is currently no general civil route to compel platforms to reveal an anonymous poster, so the focus is usually on removing the content. If the publisher is identified — from the content itself or, in criminal matters, through a police investigation — a claim can be filed in the normal way." },
         { q: "Is there a faster way to deal with defamation than a lawsuit?", a: "Yes. A demand letter from an attorney often achieves removal and sometimes an apology without litigation. A temporary injunction application can be heard within days and may result in an emergency order for content removal. Mediation is another option that can resolve matters in months rather than years." },
       ],
     },
@@ -1625,21 +1628,21 @@ export const en = {
         "Screenshot the full post/comment with URL, date and publisher name",
         "Document the extent of exposure — likes, shares and comments",
         "Do not respond publicly in haste — avoid escalation and the Streisand Effect",
-        "Check the limitation period — one year from discovering the publication",
+        "Check the publication date — the limitation period is seven years from publication",
         "Use a proper demand letter before filing a claim",
         "If you received a demand — do not delete/apologize before legal advice"
       ],
       pitfalls: [
         "Deleting a post or apologizing immediately, which may be construed as an admission",
         "An aggressive public response that increases distribution",
-        "Waiting more than a year from discovery — the claim becomes time-barred",
+        "Waiting too long, so that evidence is lost",
         "Assuming a 'closed' group post is not a publication — it is",
         "Failing to preserve evidence before the content is deleted"
       ],
       faq: [
         { q: "The defamatory post was deleted — can I still sue?", a: "Yes, if you documented it (screenshot with URL and date). A publication already made gives rise to a claim even if later deleted. That's why preserving evidence immediately matters." },
         { q: "Someone wrote about me in a closed Facebook group — does it count?", a: "Yes. A publication in a group, even a closed one, is a 'publication' as long as it reached at least one person other than the person harmed. Group size affects the level of compensation." },
-        { q: "How long do I have to file a claim over a post?", a: "A defamation claim is time-barred one year from discovery of the publication — significantly shorter than usual. Act quickly and document." },
+        { q: "How long do I have to file a claim over a post?", a: "Seven years from the date of publication (Prescription Law, sections 5 and 6); with late discovery, the period may start when you learned of the post (section 8). Still, document and act quickly — posts get deleted and edited." },
         { q: "Can I write a negative review of a business on Facebook?", a: "Yes — genuine opinion and legitimate criticism are protected. The risk arises when false facts (e.g., accusations of theft or fraud) that are untrue are presented." }
       ],
     },
@@ -1661,14 +1664,14 @@ export const en = {
         "Document the group size — it affects the scope of publication and damages",
         "Do not forward the message — forwarding may impose liability on you",
         "Send a demand letter seeking removal and an apology in the group",
-        "Check limitation — one year from discovering the message"
+        "Document when the message was sent (limitation: seven years from publication)"
       ],
       pitfalls: [
         "Forwarding a defamatory message — may impose liability on you",
         "An escalating response inside the group that widens the dispute",
         "Assuming a 'private' group message is not a publication — it is",
         "Deleting your message without keeping a copy for evidence",
-        "Waiting beyond the one-year limitation period"
+        "Waiting too long — messages are deleted and groups closed"
       ],
       faq: [
         { q: "I forwarded someone else's message — am I liable?", a: "Possibly. Under case law, forwarding may be treated as an independent publication, so someone who shared it further may bear liability. Do not forward content that appears defamatory." },
@@ -1721,7 +1724,7 @@ export const en = {
         { heading: "1. Publication on Visual Networks — Even a Story That Disappears Counts", body: "Any content exposed to a third party other than the person harmed constitutes 'publication.' On Instagram and TikTok this includes a post, reel, video, story, comment and tag. A unique challenge: a story disappears after 24 hours — so it is critical to document it immediately (screen recording, screenshot). Even if the content disappears, the publication already made gives rise to a claim. On TikTok, a viral video can reach hundreds of thousands of views, dramatically increasing the extent of harm and likely compensation. Tagging a person or business in defamatory content increases the harm and exposure." },
         { heading: "2. When Does Visual Content Constitute Defamation?", body: "The principle is the same across platforms: content is defamatory if it may degrade, humiliate or harm a person's name, occupation or business. On visual networks this may appear as an accusation video, a false review of a business, exposure of embarrassing details, or a degrading meme. Genuine opinion and legitimate criticism are protected — but presenting false facts ('this business defrauds,' 'this person is a criminal') is not. On networks with a young audience and rapid distribution, even a publication that seems 'lighthearted' can cause real harm and give rise to a claim." },
         { heading: "3. Removing Content from Instagram and TikTok", body: "Both platforms operate reporting mechanisms for harmful content, harassment and impersonation. Reporting a community-guidelines violation may lead to removal, but the platforms tend to leave content that appears to be 'opinion.' Alongside the platform route, a demand letter to the publisher seeking removal and an apology is an effective step. In urgent cases — a viral video harming one's livelihood — a court injunction may be considered. It is important to act quickly: as the content gathers views and shares, the harm grows and the ability to remove it shrinks." },
-        { heading: "4. Documentation and Acting Correctly", body: "Because content on visual networks may disappear or be deleted, immediate documentation is critical: record the story/video, screenshot with the account name, date and view/like count, and save the link. Do not respond in public escalation. Send a proper demand letter, and in serious cases seek an injunction. A defamation claim over online content suits small claims court in simple cases, or magistrate's court for significant claims. Remember the short limitation period — one year from discovery." }
+        { heading: "4. Documentation and Acting Correctly", body: "Because content on visual networks may disappear or be deleted, immediate documentation is critical: record the story/video, screenshot with the account name, date and view/like count, and save the link. Do not respond in public escalation. Send a proper demand letter, and in serious cases seek an injunction. A defamation claim over online content suits small claims court in simple cases, or magistrate's court for significant claims. The limitation period is seven years from publication, but a story disappears within a day — so immediate documentation is what counts." }
       ],
       checklist: [
         "Document immediately — record stories/videos before they disappear",
@@ -1729,14 +1732,14 @@ export const en = {
         "Report to the platform for a community-guidelines violation / harassment / impersonation",
         "Send a demand letter seeking removal and an apology",
         "For a viral video harming livelihood — consider an injunction",
-        "Act within one year of discovery (limitation)"
+        "Document immediately — stories and videos disappear fast"
       ],
       pitfalls: [
         "Failing to document a story before it disappears after 24 hours",
         "An escalating public response that increases views and shares",
         "Assuming 'lighthearted' or humorous content cannot be defamation",
         "Waiting while the video gains virality and harm",
-        "Missing the one-year limitation period"
+        "Waiting until the content disappears before documenting it"
       ],
       faq: [
         { q: "A defamatory story disappeared after a day — can I sue?", a: "Yes, if you documented it (screen recording/screenshot with date). The publication already made gives rise to a claim even if the story disappeared. So you must document immediately." },
@@ -1797,7 +1800,7 @@ export const en = {
         "Avoid criminal accusations ('thief,' 'con') without solid basis",
         "Harmed business — document, approach the group admin, send a demand letter",
         "Group admins — remove unsubstantiated accusations brought to your attention",
-        "Act within one year of discovery (limitation)"
+        "Document the publication date (limitation: seven years from publication)"
       ],
       pitfalls: [
         "Presenting a false fact as a 'warning to members' — crosses the line of permitted opinion",
@@ -1824,27 +1827,27 @@ export const en = {
         { heading: "2. What Is 'Publication' and to Whom the Act Applies", body: "For defamation to exist, 'publication' is required — meaning the content reached at least one person other than the person harmed. Publication includes speech, writing, image, video, post, comment, email, WhatsApp message and more. Online distribution is a clear publication due to reach. The Act also protects corporations — a company or association can sue for harm to its commercial reputation. The deceased are protected to a degree, and family members may act in certain circumstances. The publication can be civil (grounds for a damages claim) and, in serious cases, even criminal." },
         { heading: "3. Legitimate Criticism vs. Defamation — the Dividing Line", body: "The Act balances the right to reputation against freedom of expression, so not every negative statement is prohibited. Genuine opinion ('I was not satisfied with the service'), criticism on a public matter, and satire are protected. The problem begins when false, degrading facts are presented: a claim that a person stole, defrauded, committed an offense or acted dishonestly, without basis. The distinction between 'opinion' and a 'factual assertion' is the heart of the legal analysis. Even framing as a 'question' or 'warning' may cross the line if the factual message is false and harmful." },
         { heading: "4. Defenses Under the Act", body: "Even where a publication is prima facie defamatory, the Act provides defenses. The central one is 'truth of the publication' (Section 14) — the statements are true and there is public interest in them. Another is 'good faith' (Section 15) across a range of situations: a moral/social duty to convey information, expression of opinion, criticism of a work or of someone holding public office, and more. There are also permitted publications (Section 13) — e.g., in legal proceedings and in parliament. The burden of proving the defenses falls on the publisher, so documentation and reliability of information are critical." },
-        { heading: "5. Damages and Remedies", body: "A person harmed by defamation can claim monetary compensation, an injunction to remove the publication, and publication of an apology/correction. Section 7A allows compensation without proof of damage — up to ILS 50,000 per publication, and up to double where the publication was made with intent to harm. These amounts are index-linked and updated, so the actual ceiling is higher than stated — verify the current figure. Where actual financial loss is proven, more may be claimed. Remember the short limitation period — one year from discovery of the publication — and act quickly, usually starting with a proper demand letter." }
+        { heading: "5. Damages and Remedies", body: "A person harmed by defamation can claim monetary compensation, an injunction to remove the publication, and publication of an apology/correction. Section 7A allows compensation without proof of damage — up to ILS 50,000 per publication, and up to double where the publication was made with intent to harm. These amounts are index-linked and updated, so the actual ceiling is higher than stated — verify the current figure. Where actual financial loss is proven, more may be claimed. The limitation period is seven years from publication (Prescription Law, sections 5 and 6), but it is still wise to act early — usually starting with a proper demand letter — to preserve evidence and limit the harm." }
       ],
       checklist: [
         "Check whether the publication presents a false fact (strong claim) or mere opinion (weak claim)",
         "Confirm 'publication' occurred — the content reached a third party besides you",
         "Document the publication immediately — screenshot with URL, date and name",
-        "Check the limitation period — one year from discovery",
+        "Check the publication date — the limitation period is seven years from publication",
         "Consider a demand letter before a claim",
         "Consult a lawyer to assess grounds, possible defenses and remedies"
       ],
       pitfalls: [
         "Confusing permitted negative opinion with a false factual assertion",
         "Assuming the test is the publisher's intent — it is objective (a reasonable person)",
-        "Waiting more than a year from discovery — the claim becomes time-barred",
+        "Waiting too long, so that evidence is lost",
         "Failing to document the publication before it is deleted",
         "Ignoring the possibility that defenses (truth, good faith) apply to the publisher"
       ],
       faq: [
         { q: "Is every negative statement about me defamation?", a: "No. Genuine opinion and legitimate criticism are protected. Defamation mainly exists when false, degrading facts are presented (e.g., an accusation of theft or fraud) that are untrue." },
         { q: "What do I need to prove to sue for defamation?", a: "That publication occurred (the content reached a third party) and that the publication meets the definition of defamation (may humiliate, degrade or harm). For compensation without proof of damage there is no need to prove exact monetary loss." },
-        { q: "How long do I have to file a defamation claim?", a: "One year from discovery of the publication — significantly shorter than the ordinary limitation period. So it is important to document and act quickly." },
+        { q: "How long do I have to file a defamation claim?", a: "The limitation period for a defamation claim is seven years from the date of publication (Prescription Law, 5718-1958, sections 5 and 6). If you did not know of the publication for reasons beyond your control, the period may start on the date you learned of it (section 8). Still, it is wise to act early — online content gets deleted and evidence is lost." },
         { q: "Can I sue over a hint and not only a direct statement?", a: "Yes. The test is how a reasonable person understands the publication. A hint, sarcasm or indirect presentation whose implied meaning is harmful may constitute defamation." }
       ],
     },
@@ -1865,14 +1868,14 @@ export const en = {
         "Consider a demand letter as a first step — effective and inexpensive",
         "Check the appropriate forum (small claims / magistrate's court)",
         "Preserve all original evidence for the evidentiary stage",
-        "Check limitation — one year from discovery",
+        "Check the publication date — the limitation period is seven years from publication",
         "Consider a temporary injunction in urgent cases"
       ],
       pitfalls: [
         "Skipping a demand letter that could have resolved matters cheaply and quickly",
         "Filing a claim without assessing prospects and possible defenses",
         "Failing to preserve original documentation needed at the evidentiary stage",
-        "Missing the one-year limitation period",
+        "Waiting too long, so that evidence is lost",
         "Expecting a fast process — a full claim usually takes one to three years"
       ],
       faq: [
@@ -1923,10 +1926,10 @@ export const en = {
       metaDesc: "What is the difference between 'libel,' 'slander' and 'defamation'? Is there a distinction between written and spoken publication in Israeli law? A full explanation.",
       intro: "Many use the terms 'libel,' 'slander' and 'defamation' interchangeably and wonder whether they are different things or the same matter. In Anglo-American law there is a distinction between libel (written publication) and slander (spoken publication), but in Israel the situation is different. This guide clarifies the relationship between the terms, explains why Israeli law draws no distinction between written and spoken, and the practical meaning for anyone considering a claim or worried they published defamation.",
       sections: [
-        { heading: "1. In Israel It Is One Concept", body: "In Israeli law there is no substantive difference between the colloquial notions of libel/slander — it is one legal concept. The statutory term used by the Defamation Act, 1965, is 'defamation' (lashon hara), which covers all harmful publications that may humiliate a person, degrade them, or harm their business or occupation. There is no need to agonize over the terminology — the law is one, and it applies to all of them in the same way. A 'libel lawyer' and a 'defamation lawyer' are the same field of specialization." },
+        { heading: "1. In Israel It Is One Concept", body: "In Israeli law there is no substantive difference between the colloquial notions of libel/slander — it is one legal concept. The statutory term used by the Defamation Act, 1965, is 'defamation' (lashon hara), which covers all harmful publications that may humiliate a person, degrade them, or harm their business or occupation. There is no need to agonize over the terminology — the law is one, and it applies to all of them in the same way. A 'libel lawyer' and a 'defamation lawyer' are the same practice area." },
         { heading: "2. No Distinction Between Written and Spoken", body: "Unlike English law, where libel (written) and slander (spoken) are treated differently, in Israel the law applies to all forms of publication equally: writing, speech, image, video, post, comment, voice message and more. The Act's definition of 'publication' is deliberately broad and covers any means. The meaning: a defamatory statement made orally in a meeting or a group call may constitute defamation just like a written post — as long as it reached a third party other than the person harmed. Extent and reach affect the level of compensation, but not the existence of the cause of action." },
         { heading: "3. Civil vs. Criminal", body: "A distinction that does exist and matters: defamation can be a civil tort (grounds for a damages claim) and also a criminal offense. Most cases are civil — the person harmed claims compensation and remedies. But the Act also establishes a criminal offense of publishing defamation with intent to harm, handled through the criminal track. This distinction — civil vs. criminal — is the meaningful practical distinction, far more than the question of terminology. In serious cases (systematic defamation, clear intent to harm), a criminal complaint may be considered alongside the civil claim." },
-        { heading: "4. What Really Matters — Not the Name, but the Elements", body: "Instead of focusing on the terminology, it is worth focusing on the legal elements: Did publication occur (the content reached a third party)? Does the content meet the definition of defamation? Is it a false fact (strong claim) or mere opinion (protected)? Does the publisher have a defense (truth, good faith)? And what is the limitation period (one year from discovery)? These are the questions that determine the fate of the case — whether you call it 'libel,' 'slander' or 'defamation.' Early documentation and professional consultation matter in any case." }
+        { heading: "4. What Really Matters — Not the Name, but the Elements", body: "Instead of focusing on the terminology, it is worth focusing on the legal elements: Did publication occur (the content reached a third party)? Does the content meet the definition of defamation? Is it a false fact (strong claim) or mere opinion (protected)? Does the publisher have a defense (truth, good faith)? And when was the content published (limitation: seven years from publication)? These are the questions that determine the fate of the case — whether you call it 'libel,' 'slander' or 'defamation.' Early documentation and professional consultation matter in any case." }
       ],
       checklist: [
         "Don't agonize over terminology — 'libel,' 'slander' and 'defamation' are the same field here",
@@ -1934,20 +1937,20 @@ export const en = {
         "Confirm 'publication' occurred — the content reached a third party",
         "Distinguish a false fact (strong claim) from opinion (protected)",
         "Check whether the criminal track also fits in serious cases",
-        "Document the publication and check limitation (one year from discovery)"
+        "Document the publication and its date (limitation: seven years from publication)"
       ],
       pitfalls: [
         "Unnecessary agonizing over 'libel' vs 'defamation' — it's the same thing",
         "Assuming only written publication counts — oral statements count too",
         "Ignoring the possibility of the criminal track in serious cases",
         "Focusing on the name of the tort instead of its elements",
-        "Missing the one-year limitation period out of terminological confusion"
+        "Delaying action out of terminological confusion — while evidence is lost"
       ],
       faq: [
         { q: "What's the difference between libel, slander and defamation?", a: "In Israeli law there is no substantive difference — it is one concept. 'Defamation' is the statutory term, and libel/slander are colloquial notions for the same thing (Israel does not distinguish written from spoken)." },
         { q: "Does an oral statement count as defamation like a written post?", a: "Yes. In Israel, unlike English law, there is no distinction between written and spoken. The law applies to all forms of publication as long as the content reached a third party." },
         { q: "Is defamation a civil or criminal matter?", a: "Mainly civil (a damages claim), but it is also a criminal offense when the publication was made with intent to harm. In serious cases a criminal complaint may be considered alongside a claim." },
-        { q: "Do I need a 'libel' lawyer or a 'defamation' lawyer?", a: "The same lawyer. Both terms refer to the same field of specialization — defamation litigation." }
+        { q: "Do I need a 'libel' lawyer or a 'defamation' lawyer?", a: "The same lawyer. Both terms refer to the same practice area — defamation litigation." }
       ],
     },
 
@@ -1987,35 +1990,35 @@ export const en = {
 
     defamationLimitation: {
       title: "Limitation in a Defamation Claim — How Long Do You Have to Sue?",
-      metaTitle: "Defamation Claim Limitation | One Year | HY Law",
-      metaDesc: "How long do you have to file a defamation claim? The short limitation period (one year), continuing publication, and when the clock starts — a practical guide.",
-      intro: "One of the costliest mistakes in defamation claims is missing the deadline. Unlike most civil claims, whose limitation period is long, a defamation claim has an especially short limitation period. Those who wait may find that the claim was barred before they even filed it. This guide explains the limitation period in defamation, when the clock starts, how content that remains published is treated, and how to avoid missing the deadline.",
+      metaTitle: "Defamation Claim Limitation | Seven Years | HY Law",
+      metaDesc: "How long do you have to file a defamation claim? Seven years from publication, late discovery, content that stays online — and why it still pays to act early.",
+      intro: "Many people believe a defamation claim must be filed within a short time. In fact, the Defamation Act sets no special limitation period for a civil claim, so the ordinary rule of the Prescription Law applies: seven years. This guide explains when the clock starts, what happens when the publication is discovered late or stays online, and why — despite the long period — there are practical reasons not to wait.",
       sections: [
-        { heading: "1. The Short Limitation Period — One Year", body: "A defamation claim is time-barred one year from the date of publication — significantly shorter than the ordinary civil limitation period (seven years). This is a deliberate exception: the legislature sought to encourage prompt action in reputation matters, where time is critical. The practical meaning: someone harmed by defamation must act quickly — document, and sometimes already send a demand letter or file a claim within a relatively short time. Prolonged waiting, in the hope that 'it will work out' or the publication will disappear on its own, may bar the right to sue." },
-        { heading: "2. When Does the Clock Start?", body: "The starting point is the date of publication. But in cases where the person harmed did not know and could not have known of the publication at the time it was made, the clock may start from a later date — from when they learned of the publication. This depends on circumstances and evidence, so it is important to document not only the publication but also the date of its discovery. In any case, do not rely on 'postponing' the clock — the safe assumption is that the clock starts ticking immediately, so act as early as possible after discovery." },
-        { heading: "3. A Continuing Publication That Remains Online", body: "A common question online: what happens when the publication remains online over time — an old post, article or review that keeps appearing? Here the issue of 'continuing publication' arises: some argue that as long as the content is accessible and continues to be exposed, it is a renewed harm. This is a complex, fact-dependent legal issue, and it should not be relied upon as a substitute for acting in time. The safe approach: act immediately upon discovering the publication and do not rely on the continuity argument. If you discovered an old publication that continues to harm you, consult quickly about the relevant deadlines." },
-        { heading: "4. How to Avoid Missing the Deadline", body: "Practical rules: as soon as you discover a harmful publication, document it and the date of discovery immediately. Do not wait — even if you prefer to try to resolve it amicably, do so in parallel with preserving your legal rights. Send a demand letter early, and if there is no response — file a claim before the year lapses. If you are hesitating, consult a lawyer early and not at the last minute — so there is time to examine evidence, draft a demand, and file on time. Missing the year will lead to dismissal of the claim in limine, regardless of the strength of the cause of action." }
+        { heading: "1. The Limitation Period — Seven Years from Publication", body: "The Defamation Act, 5725-1965, contains no special limitation provision for a civil claim. The Prescription Law, 5718-1958 therefore applies: a claim not concerning land is time-barred after seven years (section 5(1)), and the period starts on the day the cause of action arose (section 6) — in defamation, as a rule, the day of publication (Torts Ordinance, section 89(1)). The Defamation Act has one special time provision: if the injured person dies within six months of the publication without having sued, close family members may sue within six months of the death (section 25)." },
+        { heading: "2. When Does the Clock Start?", body: "The starting point is the date of publication. The Prescription Law allows a delay in one defined case: if the facts constituting the cause of action were hidden from the claimant for reasons beyond their control, which even reasonable care could not have prevented, the period starts on the day the claimant learned of them (section 8). This is an exception that must be proven, not the rule — so document not only the publication but also when and how you learned of it." },
+        { heading: "3. Content That Stays Online", body: "The Torts Ordinance provides that where an act continues, the limitation period starts on the day it ceased (section 89(1)). Whether a post, article or review that remains online is a continuing publication depends on the circumstances and should not be relied on in advance. What is clear: sharing the content by another person is a publication by that person (LCA 1239/19, Supreme Court, 8.1.2020), so each such publication has its own date." },
+        { heading: "4. Why You Still Should Not Wait", body: "Seven years is a long time, but waiting hurts a case in other ways: online content is deleted, edited or disappears (stories, comments, closed groups), and witnesses forget. Anyone seeking interim relief, such as an injunction to remove a publication, must show they did not delay unduly (Civil Procedure Regulations, 5779-2018, reg. 95(d)(3)). On the criminal side, the defamation offence (section 6) is time-barred after five years, and so is a private criminal complaint (Criminal Procedure Law, sections 9(a)(3) and 70). The practical advice: document immediately, consider a platform report and a demand letter early, and take advice before deciding on proceedings." }
       ],
       checklist: [
-        "Document the publication and the date of its discovery immediately",
-        "Remember — only one year's limitation from the date of publication",
-        "Don't wait: act to preserve rights in parallel with amicable attempts",
-        "Send a demand letter early, not at the last minute",
-        "Consult a lawyer early to be able to file on time",
-        "Don't rely on the 'continuing publication' argument as a substitute for timely action"
+        "Document the publication, its date and the date you learned of it",
+        "Remember: the limitation period for a civil claim is seven years from publication",
+        "Discovered the publication late? Document when and how",
+        "Save screenshots and links before the content is deleted",
+        "Consider a platform report and a demand letter early",
+        "Check each publication and share separately — each has its own date"
       ],
       pitfalls: [
-        "Waiting in the hope 'it will work out' — the claim is time-barred within a year",
-        "Assuming defamation limitation is like ordinary claims (seven years)",
-        "Relying on the 'continuing publication' argument instead of acting in time",
-        "Failing to document the date of discovery (relevant to when the clock starts)",
-        "Approaching a lawyer at the last minute without time to prepare"
+        "Assuming the claim is time-barred after one year — and giving up a claim that is still possible",
+        "Waiting so long that the content is deleted and evidence is lost",
+        "Relying in advance on a 'continuing publication' argument instead of checking dates",
+        "Failing to document the date of discovery when relying on late discovery",
+        "Delay that weakens an application for an interim injunction"
       ],
       faq: [
-        { q: "How long do I have to file a defamation claim?", a: "One year from the date of publication — significantly shorter than ordinary limitation (seven years). So it is important to act quickly." },
-        { q: "I discovered an old publication still online — is it too late?", a: "There may be a cause of action based on 'continuing publication' or from the date of discovery, but this is a complex issue. Don't rely on it — consult immediately about the deadlines." },
-        { q: "When does the limitation clock start?", a: "In principle from the date of publication. If you did not and could not have known of it, the clock may start from the date of discovery — so document the discovery date too." },
-        { q: "What happens if I missed the year?", a: "The claim will be dismissed in limine due to limitation, regardless of the strength of the cause of action. So it is critical to act early and not wait." }
+        { q: "How long do I have to file a defamation claim?", a: "Seven years from the date of publication (Prescription Law, 5718-1958, sections 5 and 6). The Defamation Act sets no shorter period for a civil claim." },
+        { q: "I discovered an old publication — is it too late?", a: "Not necessarily. If less than seven years have passed since publication, the claim is not time-barred. If more, the period may start only from discovery — if the publication was hidden from you for reasons beyond your control (section 8). Take advice and check the circumstances." },
+        { q: "When does the limitation clock start?", a: "As a rule, on the date of publication (Prescription Law, section 6; Torts Ordinance, section 89(1)). With late discovery, under the conditions of section 8, on the date you learned of the publication." },
+        { q: "What happens if the period has passed?", a: "If the defendant pleads limitation, the court will not hear the claim (Prescription Law, section 2). So check the dates early, even when it seems there is time." }
       ],
     },
 
@@ -2043,13 +2046,13 @@ export const en = {
         "An aggressive public response that increases distribution",
         "Failing to document financial loss — limits you to statutory compensation only",
         "Waiting while the publication harms revenue every day",
-        "Missing the one-year limitation period"
+        "Waiting too long — while the harm to revenue accumulates"
       ],
       faq: [
         { q: "A customer wrote a negative review — can I sue?", a: "Only if it includes false facts (e.g., 'they defrauded,' 'knowingly sold a defective product') that are untrue. Genuine opinion and legitimate criticism ('the service was poor') are protected." },
         { q: "Can a business get compensation without proving how much it lost?", a: "Yes. A business may claim compensation without proof of damage under Section 7A. If you prove financial loss (a drop in revenue) — you can claim beyond that." },
         { q: "How do I remove a false review from Google?", a: "Report a policy violation to Google, and in parallel send a demand letter to the publisher. If the review is false and harmful, a court injunction may also be considered." },
-        { q: "How long does a business have to sue?", a: "One year from discovery of the publication — a short limitation period. So it is important to document and act quickly, especially when the publication harms revenue on an ongoing basis." }
+        { q: "How long does a business have to sue?", a: "Seven years from the date of publication (Prescription Law, sections 5 and 6). Still, it is important to document and act quickly, especially when the publication keeps harming revenue." }
       ],
     },
 
@@ -2191,7 +2194,7 @@ export const en = {
         "Failing to document the scope of the accusation's distribution",
         "Ignoring the good-faith defense for reporting misconduct to a competent authority",
         "Escalating at work and worsening the dispute",
-        "Missing the one-year limitation period"
+        "Waiting too long, so that evidence and testimony are lost"
       ],
       faq: [
         { q: "The employer wrote in my termination letter that I stole — is that defamation?", a: "If the claim is false and was spread beyond the legitimate recipients — it may be. An objective termination with genuine reasons distributed only to necessary parties enjoys protection." },
@@ -2221,7 +2224,7 @@ export const en = {
         },
         {
           heading: "4. What to Do — and Which Remedies",
-          body: "If a former employer defamed you and cost you a position: document the publication and the harm (the rejection, the lost income). Consider a warning letter to the former employer detailing the claim and demanding correction and apology. In appropriate cases you can sue for defamation — including compensation without proof of damage, and compensation for proven financial loss (the lost job and income). Here the financial loss can be significant. It is important to act quickly — both because of the short limitation period and to document the evidence while it is fresh."
+          body: "If a former employer defamed you and cost you a position: document the publication and the harm (the rejection, the lost income). Consider a warning letter to the former employer detailing the claim and demanding correction and apology. In appropriate cases you can sue for defamation — including compensation without proof of damage, and compensation for proven financial loss (the lost job and income). Here the financial loss can be significant. It is important to act quickly to document the evidence while it is fresh (the limitation period itself is seven years from publication)."
         }
       ],
       checklist: [
@@ -2421,7 +2424,7 @@ export const en = {
         "Defamatory, aggressive wording that exposes you to defamation",
         "Vague demands with no clear response deadline",
         "Failing to keep a copy and proof of delivery",
-        "A warning sent after the one-year limitation has nearly passed"
+        "A warning sent very late, when the evidence has already weakened"
       ],
       faq: [
         { q: "Must I send a warning letter before a defamation claim?", a: "The law does not require it, but in practice it is almost always right — it can obtain removal without a claim, and documents that you gave an opportunity to correct, which strengthens the case." },
@@ -3102,7 +3105,7 @@ export const en = {
   feeCalculator: {
     badge: "Fee Calculator",
     h1: "How Much Does a Lawyer Cost?",
-    sub: "Answer a few quick questions and receive a personalised fee estimate delivered to your inbox — free, with no obligation.",
+    sub: "Answer a few quick questions and we will get back to you personally.",
     seoTitle: "Attorney Fee Calculator Israel | How Much Does a Lawyer Cost | HY Law",
     seoDesc: "How much does an IP, trademark, defamation or account-blocking lawyer cost in Israel? Use our fee calculator and receive a personalised estimate by email.",
     disclaimer: "Under Israeli Bar Association rules, the exact fee is agreed in a personal consultation. The calculator provides a preliminary indication only.",
