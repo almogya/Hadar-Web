@@ -500,7 +500,7 @@ const Index = () => {
                     <span key={s} style={{ color: "#C9A227" }} aria-hidden="true">★</span>
                   ))}
                 </div>
-                <blockquote className="text-sm text-foreground leading-relaxed flex-1 mb-6">
+                <blockquote className="text-sm font-bold text-foreground leading-relaxed flex-1 mb-6">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
                 <figcaption className="border-t border-border pt-5">
