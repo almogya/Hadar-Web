@@ -10,7 +10,7 @@ const he = {
   metaTitle: "קניין רוחני בעידן ה-AI בישראל 2026 | HY Law",
   metaDesc: "מי הבעלים על יצירות AI? מדריך מקיף לזכויות יוצרים, פטנטים וסימני מסחר בישראל 2026 — לסטארטאפים וחברות טכנולוגיה.",
   badge: "קניין רוחני · AI · 2026",
-  title: "קניין רוחני בעידן הבינה המלאכותית: מי הבעלים על יצירות AI בישראל?",
+  title: "מי הבעלים על יצירות AI בישראל? מדריך קניין רוחני 2026",
   intro: "בינה מלאכותית גנרטיבית — ChatGPT, Midjourney, GitHub Copilot — הפכה ממושא עניין אקדמי לכלי עבודה שגרתי עבור מיליוני עסקים. אבל שאלה אחת נשארת פתוחה וצוברת דחיפות: מי הבעלים החוקי על מה ש-AI מייצר? האם הקוד, התמונה, הטקסט — מוגנים? ואם כן, בידי מי? מאמר זה מפרט את מצב הדין בישראל נכון ל-2026 ואת ההשלכות המעשיות לסטארטאפים, יוצרים וחברות טכנולוגיה.",
   sections: [
     {
@@ -112,7 +112,7 @@ const en = {
   metaTitle: "Intellectual Property in the AI Era Israel 2026 | HY Law",
   metaDesc: "Who owns AI-generated content? A comprehensive guide to copyright, patents, and trademarks in Israel 2026 — for startups and tech companies.",
   badge: "IP · AI · 2026",
-  title: "Intellectual Property in the AI Era: Who Owns AI-Generated Works in Israel?",
+  title: "Who Owns AI-Generated Works in Israel? IP Law Guide 2026",
   intro: "Generative AI — ChatGPT, Midjourney, GitHub Copilot — has shifted from academic curiosity to an everyday business tool for millions. But one question remains open and pressing: who is the legal owner of what AI produces? Is the code, image, or text protected by law? And if so, by whom? This article outlines the current state of Israeli law as of 2026 and its practical implications for startups, creators, and technology companies.",
   sections: [
     {

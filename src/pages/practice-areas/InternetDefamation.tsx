@@ -27,11 +27,11 @@ const items = {
 };
 
 const guides = [
-  { path: "/insights/defamation-limitation", titleHe: "התיישנות בתביעת לשון הרע — כמה זמן יש לך להגיש תביעה?" },
-  { path: "/insights/received-defamation-warning", titleHe: "קיבלתם מכתב התראה על לשון הרע — איך להגיב ומה לא לעשות" },
-  { path: "/insights/defamation-warning-letter", titleHe: "מכתב התראה בטרם תביעת לשון הרע — מה חייב להיכלל ואיך לנסח" },
-  { path: "/insights/defamation-injunction", titleHe: "צו מניעה להסרת פרסום לשון הרע — מתי אפשר לקבל ואיך" },
-  { path: "/insights/anonymous-defamation-disclosure", titleHe: "הוצאת דיבה בטוקבקים ובפורומים אנונימיים — איך חושפים גולש אנונימי?" },
+  { path: "/insights/defamation-limitation", titleHe: "התיישנות בתביעת לשון הרע בישראל: כמה זמן יש לך להגיש תביעה?" },
+  { path: "/insights/received-defamation-warning", titleHe: "קיבלתם מכתב התראה על לשון הרע? איך מגיבים ומה לא לעשות" },
+  { path: "/insights/defamation-warning-letter", titleHe: "מכתב התראה לפני תביעת לשון הרע: איך כותבים ומה חייב להיכלל?" },
+  { path: "/insights/defamation-injunction", titleHe: "צו מניעה להסרת פרסום לשון הרע: מתי אפשר לקבל ואיך?" },
+  { path: "/insights/anonymous-defamation-disclosure", titleHe: "איך חושפים גולש אנונימי שפרסם לשון הרע? מדריך מעשי" },
 ];
 
 const InternetDefamation = () => {

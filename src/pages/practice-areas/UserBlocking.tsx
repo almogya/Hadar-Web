@@ -303,11 +303,11 @@ const UserBlocking = () => {
         <div>
           <h2 className="text-2xl font-display font-semibold text-foreground mb-3">מדריכים בנושא</h2>
           <ul className="space-y-3">
-            <li><Link to={localePath("/insights/review-blackmail")} className="text-accent hover:underline">לקוח מאיים לפרסם ביקורת שלילית אם לא יקבל החזר — סחיטה או זכות?</Link></li>
-            <li><Link to={localePath("/insights/competitor-defamation")} className="text-accent hover:underline">לשון הרע בין מתחרים עסקיים: פרסום השוואתי, פוסטים ושמועות</Link></li>
-            <li><Link to={localePath("/insights/corporate-defamation")} className="text-accent hover:underline">תביעת לשון הרע של חברה (תאגיד) — מה ההבדל מתביעה של אדם פרטי?</Link></li>
-            <li><Link to={localePath("/insights/reputation-protection")} className="text-accent hover:underline">הגנה על מוניטין עסקי ברשת: כלים משפטיים זמינים</Link></li>
-            <li><Link to={localePath("/insights/business-defamation")} className="text-accent hover:underline">לשון הרע נגד עסק: כך תתבעו על ביקורת שקרית שפוגעת בהכנסות</Link></li>
+            <li><Link to={localePath("/insights/review-blackmail")} className="text-accent hover:underline">לקוח מאיים בביקורת שלילית אם לא יקבל החזר: סחיטה או זכות לגיטימית?</Link></li>
+            <li><Link to={localePath("/insights/competitor-defamation")} className="text-accent hover:underline">לשון הרע בין מתחרים עסקיים בישראל: פרסום השוואתי, פוסטים ושמועות שקר</Link></li>
+            <li><Link to={localePath("/insights/corporate-defamation")} className="text-accent hover:underline">האם חברה יכולה לתבוע לשון הרע בישראל? ההבדלים מתביעה של אדם פרטי</Link></li>
+            <li><Link to={localePath("/insights/reputation-protection")} className="text-accent hover:underline">איך מגינים על המוניטין של העסק ברשת? הכלים המשפטיים בישראל</Link></li>
+            <li><Link to={localePath("/insights/business-defamation")} className="text-accent hover:underline">לשון הרע נגד עסק בישראל: איך תובעים על ביקורת שקרית שפוגעת בהכנסות?</Link></li>
           </ul>
         </div>
       )}

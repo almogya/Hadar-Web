@@ -267,9 +267,9 @@ const CopyrightDigitalContent = () => {
         <div>
           <h2 className="text-2xl font-display font-semibold text-foreground mb-3">מדריכים בנושא</h2>
           <ul className="space-y-3">
-            <li><Link to={localePath("/insights/acum-copyright-infringement")} className="text-accent hover:underline">הפרת זכויות יוצרים ואקו"ם — מה חשוב לדעת</Link></li>
-            <li><Link to={localePath("/insights/ip-ownership-startups")} className="text-accent hover:underline">בעלות בקניין רוחני בסטארטאפים: מייסדים, עובדים וקבלנים</Link></li>
-            <li><Link to={localePath("/insights/ai-copyright-israel")} className="text-accent hover:underline">בינה מלאכותית וזכויות יוצרים בישראל: מפת סיכונים פרקטית לסטארטאפים</Link></li>
+            <li><Link to={localePath("/insights/acum-copyright-infringement")} className="text-accent hover:underline">אקו״ם והפרת זכויות יוצרים בישראל: מה כל עסק חייב לדעת</Link></li>
+            <li><Link to={localePath("/insights/ip-ownership-startups")} className="text-accent hover:underline">למי שייך ה-IP בסטארטאפ? בעלות של מייסדים, עובדים וקבלנים</Link></li>
+            <li><Link to={localePath("/insights/ai-copyright-israel")} className="text-accent hover:underline">זכויות יוצרים על תוכן AI בישראל 2026: מפת סיכונים לסטארטאפים</Link></li>
           </ul>
         </div>
       )}

@@ -10,7 +10,7 @@ const he = {
   metaTitle: "תיקון 13 לחוק הגנת הפרטיות — חברות AI וטכנולוגיה בישראל | HY Law",
   metaDesc: "מה משמעות תיקון 13 לחוק הגנת הפרטיות לחברות AI וטכנולוגיה בישראל? DPO, DPIA, קנסות, ואימות מודלים — מדריך מעשי 2026.",
   badge: "פרטיות · AI · עדכון 2026",
-  title: "תיקון 13 לחוק הגנת הפרטיות: מה חייבות לעשות חברות AI וטכנולוגיה בישראל?",
+  title: "תיקון 13 לחוק הפרטיות ו-AI: מה חברות טכנולוגיה בישראל חייבות לעשות",
   intro: "בשנת 2023 עברה ישראל שדרוג משמעותי לחוק הגנת הפרטיות — תיקון 13. לאחר תקופת היערכות, החובות החדשות חלות כעת על מגוון רחב של עסקים — ובייחוד על חברות שמפתחות, מפעילות או משתמשות בכלי בינה מלאכותית. מינוי ממונה הגנת מידע (DPO), ביצוע הערכות השפעה על הפרטיות (DPIA), חובות שקיפות ועונשים מוגברים — כל אלה הפכו מציאות רגולטורית. המדריך הזה מסביר מה השתנה, מה אתם חייבים לעשות, ואיך להיערך.",
   sections: [
     {
@@ -129,7 +129,7 @@ const en = {
   metaTitle: "Privacy Amendment 13 — AI & Tech Companies in Israel | HY Law",
   metaDesc: "What does Israel's Privacy Protection Amendment 13 mean for AI and technology companies? DPO, DPIA, fines, and AI model compliance — a practical 2026 guide.",
   badge: "Privacy · AI · 2026 Update",
-  title: "Privacy Protection Amendment 13: What AI and Technology Companies in Israel Must Do",
+  title: "Privacy Amendment 13 & AI: What Israeli Tech Companies Must Do Now",
   intro: "In 2023 Israel passed a significant upgrade to its Privacy Protection Law — Amendment 13. After a transition period, the new obligations now apply to a wide range of businesses — and particularly to companies that develop, operate, or use artificial intelligence tools. Appointing a Data Protection Officer (DPO), conducting Data Protection Impact Assessments (DPIA), enhanced transparency obligations, and significantly increased penalties have all become regulatory reality. This guide explains what changed, what you must do, and how to prepare.",
   sections: [
     {
