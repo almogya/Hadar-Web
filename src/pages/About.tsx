@@ -49,8 +49,8 @@ const About = () => {
     <Layout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(attorneySchema) }} />
       <SEOHead
-        title="About Hadar Yatzkan | IP Attorney with Google, Meta & Amazon Experience | Israel"
-        description="Hadar Yatzkan — IP & Technology Attorney at HY Law Offices. LL.M. in Law & Technology. Direct experience against Google, Meta & Amazon. Based in Givatayim, Israel."
+        title="About Hadar Yatzkan | IP Attorney | Google, Meta & Amazon Experience"
+        description="Hadar Yatzkan — IP & Technology Attorney at HY Law Offices. LL.M. in Law & Technology. Direct experience against Google, Meta & Amazon. Givatayim, Israel."
         titleHe="אודות הדר יצקן | עורך דין IP עם ניסיון מול גוגל, מטא ואמזון | ישראל"
         descriptionHe="הדר יצקן — עורך דין לקניין רוחני וטכנולוגיה ב-HY Law Offices. LL.M בדין וטכנולוגיה. ניסיון ישיר מול גוגל, מטא ואמזון. גבעתיים, ישראל."
       />

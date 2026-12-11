@@ -38,7 +38,7 @@ const AccessibilityCompliance = () => {
       introHe="החוק הישראלי מחייב אתרים ושירותים דיגיטליים לעמוד בתקני נגישות. אנו מלווים עסקים לציות מלא — מניסוח הצהרת הנגישות ועד ייצוג מול רשויות האכיפה — להבטחת גישה שוויונית ולמניעת חשיפה משפטית."
       seoTitle="Accessibility Compliance Lawyer Israel | SI 5568 and WCAG | HY Law"
       seoTitleHe="עורך דין נגישות דיגיטלית ישראל | תקן 5568 ו-WCAG | HY Law"
-      seoDesc="Legal guidance for website accessibility compliance in Israel. Accessibility statements, SI 5568, WCAG 2.1, and representation before the Equal Rights Commissioner."
+      seoDesc="Website accessibility compliance in Israel: accessibility statements, SI 5568, WCAG 2.1, and representation before the Equal Rights Commissioner."
       seoDescHe="ייעוץ משפטי לציות נגישות אתרים בישראל. הצהרות נגישות, תקן 5568, WCAG 2.1 וייצוג מול נציב שוויון זכויות."
       ctaTitle="Ensure Your Platform Is Accessible"
       ctaTitleHe="לבדיקת עמידת הפלטפורמה שלכם בחובות הנגישות"

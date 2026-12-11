@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Globe } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { lang, t, localePath, switchLang } = useLanguage();
+  const { lang, t, localePath, alternatePath } = useLanguage();
   const location = useLocation();
 
   useEffect(() => {
@@ -102,14 +102,15 @@ const Navbar = () => {
           {/* Desktop Right: Theme + Language + CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <ThemeToggle />
-            <button
-              onClick={switchLang}
+            <Link
+              to={alternatePath()}
+              hrefLang={lang === "he" ? "en" : "he"}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground border border-border hover:border-foreground/20 transition-all"
               aria-label={`Switch to ${t.otherLangName}`}
             >
               <Globe size={14} />
               {t.otherLangName}
-            </button>
+            </Link>
             <Link
               to={localePath("/contact")}
               style={{
@@ -172,13 +173,15 @@ const Navbar = () => {
               <div className="border-t border-border my-4" />
               <div className="flex items-center gap-3 px-4">
                 <ThemeToggle />
-                <button
-                  onClick={() => { switchLang(); setOpen(false); }}
+                <Link
+                  to={alternatePath()}
+                  hrefLang={lang === "he" ? "en" : "he"}
+                  onClick={() => setOpen(false)}
                   className="flex items-center gap-2 py-3 text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Globe size={18} />
                   {t.otherLangName}
-                </button>
+                </Link>
               </div>
               <Link
                 to={localePath("/contact")}
