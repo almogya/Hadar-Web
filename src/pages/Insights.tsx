@@ -32,7 +32,7 @@ const Insights = () => {
     <Layout>
       <SEOHead
         title="Legal Insights & Guides | IP, AI & Technology Law | HY Law Offices"
-        description="Practical guides on intellectual property, AI and copyright law, trademark strategy, and technology law in Israel. Written for founders, creators, and technology businesses."
+        description="Practical guides on intellectual property, AI and copyright law, trademark strategy and technology law in Israel, for founders, creators and tech businesses."
         titleHe="מאמרים ומדריכים משפטיים | קניין רוחני, AI וטכנולוגיה | HY Law Offices"
         descriptionHe="מדריכים מעשיים בנושאי קניין רוחני, AI וזכויות יוצרים, אסטרטגיית סימני מסחר ודיני טכנולוגיה בישראל. כתוב ליזמים, יוצרים ועסקים טכנולוגיים."
       />

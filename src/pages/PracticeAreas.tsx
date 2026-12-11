@@ -36,9 +36,9 @@ const PracticeAreas = () => {
   return (
     <Layout>
       <SEOHead
-        title="Practice Areas | Trademarks, Copyright, Internet Defamation, AI Law | HY Law Offices"
-        description="Specialized IP and technology law: trademarks, copyright, internet defamation, AI law, and commercial litigation. Protecting startups, businesses and creators in Israel."
-        titleHe="תחומי עיסוק | סימני מסחר, זכויות יוצרים, לשון הרע באינטרנט, AI | HY Law Offices"
+        title="Practice Areas | Trademarks, Copyright, Defamation, AI | HY Law"
+        description="IP and technology law: trademarks, copyright, internet defamation, AI law and commercial litigation. Protecting startups, businesses and creators in Israel."
+        titleHe="תחומי עיסוק | סימני מסחר, זכויות יוצרים, לשון הרע, AI | HY Law"
         descriptionHe="קניין רוחני וטכנולוגיה: סימני מסחר, זכויות יוצרים, לשון הרע באינטרנט, דיני AI וליטיגציה מסחרית. הגנה על עסקים, יוצרים ולקוחות פרטיים בישראל."
       />
 

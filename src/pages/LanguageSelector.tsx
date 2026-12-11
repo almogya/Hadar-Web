@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Head } from "vite-react-ssg";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 const LanguageSelector = () => {
   const navigate = useNavigate();
