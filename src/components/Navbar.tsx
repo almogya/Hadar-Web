@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { lang, t, localePath, switchLang } = useLanguage();
+  const { lang, t, localePath, switchLang, alternatePath } = useLanguage();
   const location = useLocation();
   const isHe = lang === "he";
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -101,10 +101,7 @@ const Navbar = () => {
               <div className="hidden lg:flex items-center gap-1.5">
                 <ThemeToggle />
                 <Link
-                  to={(() => {
-                    const other = lang === "en" ? "he" : "en";
-                    return `/${other}${location.pathname.replace(/^\/(en|he)/, "")}`;
-                  })()}
+                  to={alternatePath()}
                   onClick={(e) => {
                     e.preventDefault();
                     switchLang();
@@ -192,16 +189,19 @@ const Navbar = () => {
             </div>
 
             <div className="mt-8 flex items-center justify-between gap-4">
-              <button
-                onClick={() => {
+              <Link
+                to={alternatePath()}
+                onClick={(e) => {
+                  e.preventDefault();
                   switchLang();
                   setOpen(false);
                 }}
-                className="btn btn-ghost btn-sm"
+                hrefLang={isHe ? "en" : "he"}
                 lang={isHe ? "en" : "he"}
+                className="btn btn-ghost btn-sm"
               >
                 {t.otherLangName}
-              </button>
+              </Link>
               <ThemeToggle />
             </div>
 

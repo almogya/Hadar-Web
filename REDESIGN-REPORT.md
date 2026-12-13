@@ -69,7 +69,7 @@ New: `src/components/hy/*` (7 files), `src/hooks/use-reveal.ts`, `src/hooks/use-
 |---|---|
 | TypeScript (`tsc -p tsconfig.app.json`) | **0 errors.** Before: 4 errors in PillarArticle, plus 2 latent errors in About. |
 | Production build | Passes, **167 pages** (same set as before). |
-| SEO metadata, all 167 pages vs. the original build | **0 differences** in `<title>`, meta description, canonical, hreflang, robots, og:title and JSON-LD types. Exactly **one H1** per page. |
+| SEO metadata, all 167 pages vs. a build of `main` (after merging main's Dec 11–12 SEO fixes) | **0 differences** in `<title>`, meta description, canonical, hreflang (incl. x-default), robots, og:title, og:description and JSON-LD types. Exactly **one H1** per page. |
 | Internal links in the built HTML | 172 unique links, **0 broken**. URLs and sitemap unchanged. |
 | Hydration (SSG → React) | Clean when URLs have the production shape. Note: locally, `vite preview` serves the root page for `/en/about` without a trailing slash, which causes React errors #418/#423. The **original build shows the same errors** under the same server. Vercel serves the right file (`cleanUrls`), so production is unaffected. |
 | Console (dev server) | No errors. The 404 page intentionally logs `console.error` (pre-existing). |

@@ -717,7 +717,7 @@ export const en = {
       },
       {
         title: "Landmark Israeli Defamation Rulings Every Injured Party Should Know",
-        excerpt: "Which landmark rulings shaped defamation law in Israel? The reasonable-reader test, unmasking anonymous users, the balance against freedom of expression — a review of principles.",
+        excerpt: "Which landmark rulings shaped defamation law in Israel? The reasonable-reader test, unmasking anonymous users, and the balance against freedom of expression.",
         date: "July 2026",
         category: "defamation",
         pillar: true,
@@ -773,7 +773,7 @@ export const en = {
       },
       {
         title: "Deepfake Defamation in Israel: Legal Tools Against Fake AI-Generated Content",
-        excerpt: "A fabricated AI-generated video, image or recording showing you doing something you never did? Which legal tools are available to you — defamation, privacy and more.",
+        excerpt: "A fabricated AI video, image or recording showing you doing something you never did? Which legal tools are available to you — defamation, privacy and more.",
         date: "July 2026",
         category: "defamation",
         pillar: true,
@@ -948,7 +948,7 @@ export const en = {
     trademarkClearance: {
       title: "Trademark Clearance in Israel: What to Check Before Investing in a Brand",
       metaTitle: "Trademark Clearance Checklist | Brand Protection | HY Law",
-      metaDesc: "Comprehensive trademark clearance checklist for Israel and international brands. What to check before investing in a name, common pitfalls, and risk reduction strategies.",
+      metaDesc: "Trademark clearance checklist for Israel and international brands. What to check before investing in a name, common pitfalls, and risk reduction strategies.",
       intro: "Before investing significant resources in a brand name—marketing, packaging, domain registration, product development—thorough trademark clearance can prevent costly disputes and rebrandings. This guide outlines the key steps in evaluating trademark availability and reducing registration risk.",
       sections: [
         {
@@ -991,7 +991,7 @@ export const en = {
     defamationInternet: {
       title: "Internet Defamation in Israel: What to Do When Your Reputation Is Attacked Online",
       metaTitle: "Internet Defamation in Israel | Defamation Attorney | HY Law",
-      metaDesc: "Has someone published false or harmful content about you online? A practical guide to Israeli defamation law — takedowns, damages, identifying anonymous posters, and civil proceedings.",
+      metaDesc: "Has someone published false or harmful content about you online? Israeli defamation law: takedowns, damages, identifying anonymous posters, and lawsuits.",
       intro: "A defamatory post on social media, a false Google review, or an anonymous attack on a news forum can cause serious, lasting harm to personal and professional reputation. The Israeli Defamation Prohibition Law, 1965, provides legal tools to respond — but timing, evidence, and strategic choices matter significantly.",
       sections: [
         {
@@ -1038,7 +1038,7 @@ export const en = {
     ipOwnership: {
       title: "Who Owns IP in Israeli Startups? Founders, Employees & Contractors Guide",
       metaTitle: "IP Ownership in Startups | Founders & Contractors | HY Law",
-      metaDesc: "Guide to IP ownership rules for Israeli startups—covering founder agreements, employee work-for-hire, contractor assignments, and investor due diligence requirements.",
+      metaDesc: "IP ownership rules for Israeli startups—covering founder agreements, employee work-for-hire, contractor assignments, and investor due diligence requirements.",
       intro: "One of the most critical—and frequently overlooked—legal issues for startups is intellectual property ownership. Unclear IP ownership can derail fundraising, create co-founder disputes, and undermine the value of your technology. This guide covers the key rules and practical steps under Israeli law.",
       sections: [
         {
@@ -1085,7 +1085,7 @@ export const en = {
     aiGeneratedCopyright: {
       title: "Who Owns AI-Generated Content in Israel? Copyright Rules Explained",
       metaTitle: "AI-Generated Content Copyright Israel | Who Owns AI Works | HY Law",
-      metaDesc: "Who owns content created by ChatGPT, Midjourney or Claude? Guide to Israeli law on AI-generated works, ownership strategies, and copyright protection for businesses.",
+      metaDesc: "Who owns content created by ChatGPT, Midjourney or Claude? Israeli law on AI-generated works, ownership strategies, and copyright protection for businesses.",
       intro: "Generative AI tools have become integral to commercial content creation. But when a business publishes AI-generated content, who actually owns it? This guide covers the current state of Israeli law and practical protection strategies.",
       sections: [
         { heading: "1. Israeli Copyright Law and the Concept of \"Author\"", body: "Under the Copyright Act 2007, protection requires a human author. Purely AI-generated works with no meaningful human creative contribution may not qualify for copyright protection in Israel." },
@@ -1233,7 +1233,7 @@ export const en = {
     copyrightTechTeams: {
       title: "Who Owns the Code? Copyright Ownership for Employees & Contractors in Israel",
       metaTitle: "Copyright Tech Teams | Employee IP Ownership Israel | HY Law",
-      metaDesc: "Who owns the code your developers wrote? Guide to Israeli law on copyright ownership for employees, contractors, assignment agreements, and protecting company IP.",
+      metaDesc: "Who owns the code your developers wrote? Israeli law on copyright ownership for employees, contractors, assignment agreements, and protecting company IP.",
       intro: "In technology companies, code is the core of the business. Israeli law sets default ownership rules that don't always match employer expectations, and gaps can be costly during fundraising due diligence.",
       sections: [
         { heading: "1. Default Rules: Employees vs. Employer", body: "Section 34 of the Copyright Act 2007 assigns works created by employees in the course and scope of employment to the employer. But the scope of employment definition has limits." },
@@ -1269,7 +1269,7 @@ export const en = {
     acumCopyright: {
       title: "ACUM & Copyright Infringement in Israel: What Every Business Must Know",
       metaTitle: "ACUM Copyright Israel | Music Copyright Infringement | HY Law",
-      metaDesc: "Using music without an ACUM license can lead to lawsuits and payment demands. Guide for businesses: when a license is required, what it costs, and what happens without one.",
+      metaDesc: "Using music without an ACUM license can lead to lawsuits and payment demands. When a license is required, what it costs, and what happens without one.",
       intro: "ACUM — the Society of Authors, Composers, and Music Publishers in Israel — manages performance and broadcast rights for music in Israel. Any business playing music publicly may require an ACUM license. Violations can result in significant financial claims.",
       sections: [
         { heading: "1. What ACUM Is and the Scope of Its Authority", body: "ACUM operates as a collective rights management organization under the Copyright Act 2007, representing thousands of Israeli creators and millions of international ones through reciprocal agreements." },
@@ -1305,7 +1305,7 @@ export const en = {
     googleContentRemoval: {
       title: "How to Remove Content from Google in Israel: When It's Possible and How a Lawyer Can Help",
       metaTitle: "Google Content Removal | Attorney Google Removal Israel | HY Law",
-      metaDesc: "How to remove harmful content, personal information, or defamatory material from Google results? Guide to removal mechanisms, Google's policies, and when legal intervention is needed.",
+      metaDesc: "How to remove harmful content, personal information or defamatory material from Google? Removal mechanisms, Google's policies, and when legal action is needed.",
       intro: "Google search results are often the first impression people have of an individual or business. When a harmful, false, or privacy-violating result appears, action can be taken — but not in every case. This guide explains what Google removes and how an attorney increases the chances of success.",
       sections: [
         { heading: "1. What Google Will Remove and What It Won't", body: "Google removes certain content categories: sensitive personal information, intimate images posted without consent, content violating court orders, and content deleted at source. Google generally does not remove legitimate criticism, news articles, or public interest information." },
@@ -1448,7 +1448,7 @@ export const en = {
 
     ndaAgreement: {
       title: "NDA in Israel: What a Confidentiality Agreement Must Include to Be Enforceable",
-      metaTitle: "NDA Confidentiality Agreement Israel | Enforceable NDA Drafting | HY Law",
+      metaTitle: "NDA Confidentiality Agreement Israel | Enforceable NDA Drafting",
       metaDesc: "How to draft an enforceable NDA in Israel? Guide to confidential information definition, restriction period, breach sanctions, and what makes an NDA worthless.",
       intro: "An NDA (Non-Disclosure Agreement) is one of the most common IP documents in business. Companies sign them before business meetings, with employees, contractors, and partners. But a poorly drafted NDA may be worth less than the paper it is written on. Here is what it must contain.",
       sections: [
@@ -1485,7 +1485,7 @@ export const en = {
     socialMediaCopyright: {
       title: "Copyright in Social Media Photos in Israel: What Are You Allowed to Use?",
       metaTitle: "Social Media Photo Copyright | Legal Image Use Israel | HY Law",
-      metaDesc: "Sharing images from the internet can infringe copyright. Guide to Israeli law: what is protected, fair use, Creative Commons, and how to avoid expensive lawsuits.",
+      metaDesc: "Sharing images from the internet can infringe copyright. Israeli law on what is protected, fair use, Creative Commons, and how to avoid expensive lawsuits.",
       intro: "\"I found it on Google — it must be free to use.\" This is one of the most common and costly mistakes businesses make. Almost every image on the internet is someone's copyrighted property. Using it without permission — even with credit added — is copyright infringement.",
       sections: [
         { heading: "1. What Is Protected and What Is Not", body: "Under the Copyright Act 2007, an original photograph is protected from the moment it is taken. The photographer is the owner unless they are an employee who took it in the course of employment." },
@@ -1521,7 +1521,7 @@ export const en = {
     trademarkRegistrationIsrael: {
       title: "How to Register a Trademark in Israel: Process, Costs & Timeline",
       metaTitle: "Trademark Registration Israel | Process and Costs | HY Law",
-      metaDesc: "How to register a trademark at the Israeli Patent Authority? Practical guide to the registration process, realistic costs, timelines, preliminary searches, and how to avoid rejection.",
+      metaDesc: "How to register a trademark at the Israeli Patent Authority? The process, realistic costs, timelines, preliminary searches, and how to avoid rejection.",
       intro: "Trademark registration grants the owner an exclusive right to use the mark in Israel for a ten-year period (renewable). Without registration, you are exposed to others registering a similar mark ahead of you. This guide explains the process, what it costs, and common pitfalls.",
       sections: [
         { heading: "1. Preliminary Searches and Filing the Application", body: "Before filing, conduct an availability search in the ILPTO database for identical and similar marks in the relevant goods/services classes. A comprehensive search includes phonetic, visual, and conceptual similarity analysis." },
@@ -1557,7 +1557,7 @@ export const en = {
     defamationLawsuitCosts: {
       title: "How Much Does a Defamation Lawsuit Cost in Israel? Costs, Chances & What You Can Recover",
       metaTitle: "Defamation Lawsuit Israel | Costs, Chances, and Damages | HY Law",
-      metaDesc: "How much does a defamation lawsuit in Israel cost? Realistic guide to damages (up to NIS 50,000 without proving loss), representation costs, timelines, and success factors.",
+      metaDesc: "How much does a defamation lawsuit in Israel cost? Damages (up to NIS 50,000 without proving loss), representation costs, timelines, and success factors.",
       intro: "A defamation lawsuit can be an effective tool for protecting your reputation and obtaining compensation for damage suffered. But it is also a process that takes time, costs money, and is not guaranteed. Here is a realistic guide to what to expect.",
       sections: [
         { heading: "1. Damages: What You Can Recover Under the Defamation Prohibition Law", body: "The Defamation Prohibition Law 1965, Section 7a, allows damages without proof of actual loss — up to NIS 50,000 per publication, or NIS 100,000 in cases of malicious intent. Multiple publications may be claimed separately." },
@@ -1593,7 +1593,7 @@ export const en = {
     aiLegalLiability: {
       title: "Who Is Liable When AI Causes Harm? AI Legal Liability in Israel",
       metaTitle: "AI Legal Liability | Artificial Intelligence Tort Liability | HY Law",
-      metaDesc: "Who is liable when an AI product causes harm — the developer, distributor, or user? Overview of AI liability frameworks in Israel and globally, and implications for tech companies.",
+      metaDesc: "Who is liable when an AI product causes harm — the developer, distributor, or user? AI liability frameworks in Israel and globally, and the tech-company impact.",
       intro: "When an autonomous vehicle injures a pedestrian, an AI diagnostic system misdiagnoses a patient, or a legal chatbot gives wrong advice — who bears responsibility? These questions have moved from theoretical to practical, and the law is still catching up.",
       sections: [
         { heading: "1. Existing Liability Frameworks: Tort Ordinance and AI", body: "Israel has no dedicated AI liability legislation yet. Current frameworks rely on the Torts Ordinance (New Version) 1968. The negligence tort requires duty of care, breach, damage, and causation. AI developers may be liable for inadequate testing and safety measures." },
@@ -1629,7 +1629,7 @@ export const en = {
     reputationProtection: {
       title: "How to Protect Your Business Reputation Online in Israel: Legal Tools",
       metaTitle: "Business Reputation Protection | Legal Tools Israel | HY Law",
-      metaDesc: "A good name is a business's most valuable asset. Legal tools for reputation management: injunctions, defamation lawsuits, content removal, and a reputation attorney in Israel.",
+      metaDesc: "A good name is a business's most valuable asset. Legal tools for reputation management in Israel: injunctions, defamation lawsuits and content removal.",
       intro: "Business reputation is built over years and can be destroyed in hours by a single post, a false review, or a one-sided news article. Israeli law offers a range of tools for reputation protection, but effectiveness depends on speed, the type of threat, and the chosen legal strategy.",
       sections: [
         { heading: "1. Mapping the Threat: Before Taking Action", body: "Before any legal action, map the threat: what was published, where, who published it, how widely it spread, whether it is false fact, opinion, or protected commentary. Immediate documentation is critical." },
@@ -1699,7 +1699,7 @@ export const en = {
     whatsappDefamation: {
       title: "WhatsApp Group Defamation: When Does a Message Become a Lawsuit in Israel?",
       metaTitle: "WhatsApp Defamation Lawyer Israel | Online Defamation | HY Law",
-      metaDesc: "A defamatory WhatsApp group message can constitute defamation and give rise to a claim. When a message crosses the line, likely damages, and evidence — a practical guide.",
+      metaDesc: "A defamatory WhatsApp group message can give rise to a defamation claim. When a message crosses the line, likely damages, and the evidence you need.",
       intro: "WhatsApp groups — work, building committees, parents or neighborhood — have become a common arena for disputes that end in defamation claims. A single message sent in anger to a group of dozens can constitute a defamatory publication and expose the sender to compensation. This guide explains when a WhatsApp message crosses the line from criticism to a claim, how evidence is gathered, and the risk even for someone who merely forwarded another's message.",
       sections: [
         { heading: "1. A Group Message = Publication Under the Act", body: "Under the Defamation Act, 1965, 'publication' occurs when harmful content reaches at least one person other than the person harmed. A WhatsApp group message, seen by all group members, is a clear publication — sometimes more serious than a private message, because of the distribution. A private message between two people only usually does not constitute 'publication' (unless the recipient is not the person harmed). The larger and more communal the group (work colleagues, neighbors), the more serious the harm to reputation and the higher the likely compensation." },
@@ -1767,7 +1767,7 @@ export const en = {
     instagramTiktokDefamation: {
       title: "Instagram & TikTok Defamation in Israel: Stories, Reels, Comments & Videos",
       metaTitle: "Instagram & TikTok Defamation Lawyer | Online Defamation | HY Law",
-      metaDesc: "A defamatory story, reel, comment or TikTok video can constitute defamation. What counts as publication on visual platforms, damages, and how to act — a practical guide.",
+      metaDesc: "A defamatory story, reel, comment or TikTok video can constitute defamation. What counts as publication on visual platforms, damages, and how to act.",
       intro: "Instagram and TikTok are fast, visual platforms — and precisely because of this, harmful publications on them spread quickly and can reach a huge audience within hours. A 24-hour story, a reel, a TikTok video, a comment or a tag — all can constitute defamation under the Defamation Act, 1965. This guide explains when content on visual networks crosses the line, how to handle content that disappears (like a story), and what to do to remove it and protect your good name.",
       sections: [
         { heading: "1. Publication on Visual Networks — Even a Story That Disappears Counts", body: "Any content exposed to a third party other than the person harmed constitutes 'publication.' On Instagram and TikTok this includes a post, reel, video, story, comment and tag. A unique challenge: a story disappears after 24 hours — so it is critical to document it immediately (screen recording, screenshot). Even if the content disappears, the publication already made gives rise to a claim. On TikTok, a viral video can reach hundreds of thousands of views, dramatically increasing the extent of harm and likely compensation. Tagging a person or business in defamatory content increases the harm and exposure." },
@@ -1801,7 +1801,7 @@ export const en = {
     shareLikeDefamation: {
       title: "Does Sharing or Liking Count as Defamation in Israel? Nidaily Ruling Explained",
       metaTitle: "Sharing & Liking as Defamation | Nidaily Ruling | HY Law",
-      metaDesc: "Do sharing or liking a defamatory post expose you to a defamation claim? What case law says about sharing vs. liking, and how to avoid liability — a practical guide.",
+      metaDesc: "Do sharing or liking a defamatory post expose you to a defamation claim? What case law says about sharing vs. liking, and how to avoid liability.",
       intro: "A question that concerns everyone active on social networks: if I 'liked' or shared a defamatory post someone else wrote — am I exposed to a defamation claim? This has enormous practical implications, since millions of users share and comment daily. This guide explains the important distinction drawn in case law between a share and a like, and why someone who forwards harmful content may bear independent liability — even if they did not write it.",
       sections: [
         { heading: "1. A Share May Be an Independent Publication", body: "The key principle: sharing a defamatory publication may be considered an independent 'publication' under the Defamation Act, 1965 — so the sharer may bear liability separately from the original author. The reasoning: the share expands the distribution of the harmful content to a new audience (the sharer's friends list), thereby materially contributing to the harm to reputation. The practical meaning is sharp: do not forward or share content that appears defamatory, even if you are merely 'distributing' and not the source. Quoting or adding your own comment may also increase exposure." },
@@ -1835,7 +1835,7 @@ export const en = {
     supplierRatingDefamation: {
       title: "Defamation in “Recommended / Not Recommended” Groups: Legal Risks in Israel",
       metaTitle: "Defamation in Supplier Recommendation Groups | Lawyer | HY Law",
-      metaDesc: "A negative recommendation or a 'not recommended supplier' warning in Facebook groups can constitute defamation. What is permitted, the risk to the business and publisher, and how to act.",
+      metaDesc: "A 'not recommended supplier' warning in Facebook groups can constitute defamation. What is permitted, the risk to the business and publisher, and how to act.",
       intro: "Facebook groups for 'recommended and not recommended,' professional recommendations and supplier warnings have become a central tool in consumer decisions — and a charged legal arena. A 'not recommended supplier' warning post can destroy a business within hours, while a publisher who presented false facts is exposed to a defamation claim. This guide explains the balance between a consumer's right to warn and recommend and a business's right to its good name, and the legal risk to both sides and to group admins.",
       sections: [
         { heading: "1. A Negative Recommendation — Legitimate Criticism or Defamation?", body: "A consumer has a full right to share a genuine experience and express a candid opinion about a service received — even a negative one. This is legitimate, legally protected criticism. The problem begins when the post includes false facts: a claim that the supplier is a 'fraud,' 'thief,' 'dangerous' or a 'con,' without basis. The distinction between opinion ('I was not satisfied with the service') and a false fact ('he stole money from me') is the dividing line between permitted publication and defamation. Even a general good-faith warning may cross the line if it is false and harmful." },
@@ -1938,7 +1938,7 @@ export const en = {
     defamationDefenses: {
       title: "Defenses to Defamation in Israel: Truth, Good Faith & Opinion Explained",
       metaTitle: "Defamation Defenses | Truth & Good Faith | HY Law",
-      metaDesc: "What defenses are available to a defamation defendant? Truth of the publication, good faith, expression of opinion and permitted publications — a full guide and the burden of proof.",
+      metaDesc: "What defenses are available to a defamation defendant? Truth of the publication, good faith, opinion, permitted publications and the burden of proof.",
       intro: "Not every publication that meets the definition of defamation will lead to liability. The Defamation Act, 1965, balances the right to reputation against freedom of expression, and therefore provides a range of defenses to the publisher. Understanding the defenses is essential for both sides: for the defendant — to know whether a defense applies; for the claimant — to assess the prospects. This guide explains the central defenses, the conditions for each, and the burden of proof.",
       sections: [
         { heading: "1. Truth of the Publication (Section 14)", body: "The strongest defense is 'truth.' Section 14 provides a defense if the published matter was true and there was public interest in the publication. Both conditions are required cumulatively: both truth and public interest. 'Public interest' is not mere curiosity — the public must have a legitimate interest in the information. This defense is not defeated by an incidental detail that is untrue, if it does not cause real harm. The burden of proving that the publication is true falls on the defendant — so documentation, evidence and source reliability are critical to establishing the defense." },
@@ -1972,7 +1972,7 @@ export const en = {
     libelVsSlander: {
       title: "Libel vs Slander vs Defamation in Israel: What’s the Real Difference?",
       metaTitle: "Libel vs Slander vs Defamation | Israeli Law | HY Law",
-      metaDesc: "What is the difference between 'libel,' 'slander' and 'defamation'? Is there a distinction between written and spoken publication in Israeli law? A full explanation.",
+      metaDesc: "What is the difference between 'libel,' 'slander' and 'defamation'? Is there a distinction between written and spoken publication in Israeli law?",
       intro: "Many use the terms 'libel,' 'slander' and 'defamation' interchangeably and wonder whether they are different things or the same matter. In Anglo-American law there is a distinction between libel (written publication) and slander (spoken publication), but in Israel the situation is different. This guide clarifies the relationship between the terms, explains why Israeli law draws no distinction between written and spoken, and the practical meaning for anyone considering a claim or worried they published defamation.",
       sections: [
         { heading: "1. In Israel It Is One Concept", body: "In Israeli law there is no substantive difference between the colloquial notions of libel/slander — it is one legal concept. The statutory term used by the Defamation Act, 1965, is 'defamation' (lashon hara), which covers all harmful publications that may humiliate a person, degrade them, or harm their business or occupation. There is no need to agonize over the terminology — the law is one, and it applies to all of them in the same way. A 'libel lawyer' and a 'defamation lawyer' are the same practice area." },
@@ -2006,7 +2006,7 @@ export const en = {
     defamationCompensation: {
       title: "How Much Compensation for Defamation in Israel? (Including No-Proof Damages)",
       metaTitle: "Defamation Compensation Israel | How Much Can You Get | HY Law",
-      metaDesc: "How much compensation is awarded in a defamation claim? Compensation without proof of damage (Section 7A), damages for proven loss, and the factors that set the amount.",
+      metaDesc: "How much compensation is awarded in a defamation claim? Compensation without proof of damage (Section 7A), damages for proven loss, and what sets the amount.",
       intro: "The first question of anyone harmed by defamation is 'how much can I get?' The answer depends on several factors — the type of publication, the extent of distribution, the intent, and the harm caused. This guide explains the two main compensation tracks: compensation without proof of damage under Section 7A, and compensation for proven financial loss, and details the factors a court considers in setting the amount — to enable a realistic assessment before filing a claim.",
       sections: [
         { heading: "1. Compensation Without Proof of Damage (Section 7A)", body: "The great advantage of a defamation claim is the mechanism of compensation without proof of damage. Section 7A allows the court to award compensation even without the person harmed proving exactly how much money they lost — it is enough to prove that defamation was published. The ceiling: up to ILS 50,000 per publication, and where the court is satisfied that the publication was made with intent to harm — up to double. These amounts are index-linked and updated (per Section 7A(e)), so the actual ceiling is higher than stated — in cases of intent to harm it currently reaches a higher figure. Verify the updated amount at the time of claim." },
@@ -2074,7 +2074,7 @@ export const en = {
     businessDefamation: {
       title: "Business Defamation in Israel: How to Sue Over False Reviews That Hurt Revenue",
       metaTitle: "Business Defamation | False Reviews & Lost Revenue | HY Law",
-      metaDesc: "A false review or harmful publication against a business can hurt revenue. When it is defamation, how to sue, and the compensation — a guide for businesses harmed online.",
+      metaDesc: "A false review or harmful publication against a business can hurt revenue. When it is defamation, how to sue, and the compensation available to the business.",
       intro: "For a business, a false review or harmful online publication is not just a matter of pride — it can directly hurt revenue, cause loss of clients and harm the ability to grow. A single post on Google, Facebook or a recommendations group can reach thousands of potential clients within days. This guide explains when a publication against a business constitutes defamation, how to sue, and the legal tools available to a harmed business owner — from content removal to compensation.",
       sections: [
         { heading: "1. When Is a Review Against a Business Defamation?", body: "The Defamation Act, 1965, expressly protects against harm to a business too — a publication that may harm a person in their occupation, business or profession is defamation. But remember: a customer has a full right to share a genuine experience and express a candid, even negative, opinion. The problem begins when the publication includes false facts — a claim that the business defrauded, knowingly sold a defective product, stole, or broke the law — when these are untrue. The distinction between legitimate criticism ('the service was poor') and a false fact ('they defrauded me') is the line between permitted publication and a cause of action." },
@@ -2108,7 +2108,7 @@ export const en = {
     reviewBlackmail: {
       title: "Customer Threatens Negative Review for Refund: Extortion or Legal Right in Israel?",
       metaTitle: "Threat of a Negative Review | Extortion or a Right | HY Law",
-      metaDesc: "A customer threatens to post a negative review unless refunded or compensated? When it is extortion, the business's rights, and how to act correctly — a practical guide.",
+      metaDesc: "A customer threatens to post a negative review unless refunded or compensated? When it is extortion, the business's rights, and how to act correctly.",
       intro: "A common and troubling scenario for businesses: a dissatisfied customer threatens to post a devastating negative review — on Google, Facebook or in groups — unless they receive a refund, discount or compensation. Is this a legitimate consumer right, or extortion? The line is thin and significant. This guide explains when a threat to post a review crosses into extortion, the business's rights, and how to act correctly with a threatening customer — without giving in to extortion and without unnecessary escalation.",
       sections: [
         { heading: "1. The Thin Line Between a Legitimate Complaint and Extortion", body: "A customer has a full right to complain, demand a refund for a defective product or poor service, and even post a genuine review. This is legitimate consumer conduct. The problem begins when the customer uses the threat of publication as leverage to obtain something they are not entitled to, or when the threat involves publishing false facts. The distinction: a legitimate demand ('the product is defective, I'm owed a refund') vs. extortion ('pay me or I'll destroy your reputation in reviews'). The more the threat is framed as pressure to obtain an undeserved benefit, and involves a threat of false publication, the closer it comes to the criminal domain of extortion." },
@@ -2142,7 +2142,7 @@ export const en = {
     competitorDefamation: {
       title: "Competitor Defamation in Israel: Comparative Ads, Posts & False Rumors",
       metaTitle: "Defamation Between Competitors | Comparative Ads | HY Law",
-      metaDesc: "A competitor spreads rumors or a harmful comparative publication about you? When publication between competitors is defamation or a commercial tort, and how to protect the business.",
+      metaDesc: "A competitor spreads rumors or a harmful comparison about you? When it is defamation or a commercial tort, and how to protect the business.",
       intro: "Business competition is legitimate and desirable — but sometimes a competitor crosses the line: spreading false rumors, publishing a misleading and harmful comparison, or writing fake reviews under a false identity. Harm from a competitor is especially dangerous because it is deliberate, targeted and sometimes ongoing. This guide explains when publication between competitors constitutes defamation or a separate commercial tort, the legal tools available to a business harmed by a competitor, and how to act.",
       sections: [
         { heading: "1. Competitor Publication — Defamation and Beyond", body: "When a competitor publishes false, degrading facts about you — that your product is dangerous, that you defraud customers, that you are in financial difficulty — this is defamation under the Defamation Act, 1965. But harm from a competitor may give rise to additional causes of action: the Commercial Torts Law, 1999, prohibits a 'false description' — publishing false information about a competitor's business or product. So a business harmed by a competitor may sue both under defamation and under a commercial tort, broadening the tools and remedies available to it." },
@@ -2176,7 +2176,7 @@ export const en = {
     corporateDefamation: {
       title: "Can a Company Sue for Defamation in Israel? Key Differences Explained",
       metaTitle: "Corporate Defamation Claim | Company vs Individual | HY Law",
-      metaDesc: "Can a company sue for defamation? The difference between a corporate claim and an individual's, which damages can be claimed, and the compensation — a practical guide.",
+      metaDesc: "Can a company sue for defamation? The difference between a corporate claim and an individual's, which damages can be claimed, and the compensation.",
       intro: "When a harmful publication is directed at a company or corporation — rather than an individual — unique questions arise: can a company even sue for defamation? How does it differ from an individual's claim? And which damages can be claimed? This guide explains a corporation's standing in defamation law, the practical differences from an individual's claim, and the considerations in a claim by a company harmed in its commercial reputation.",
       sections: [
         { heading: "1. A Corporation Can Sue for Defamation", body: "The Defamation Act, 1965, applies to corporations too. A company, association or registered partnership can sue for harm to its commercial reputation, just like an individual. A publication that may harm a business, its products, services or credibility — claims that the company defrauds, that its products are dangerous, that it is in financial difficulty or acts unlawfully — may constitute defamation against the corporation. Commercial reputation is a valuable asset, and harm to it is recognized as a cause of action. That said, there are practical differences between a corporate claim and an individual's." },
@@ -2210,7 +2210,7 @@ export const en = {
     workplaceDefamation: {
       title: "Workplace Defamation in Israel: Termination Letters, Hearings & Employee Slander",
       metaTitle: "Workplace Defamation | Employer and Employees | HY Law",
-      metaDesc: "False accusations between employees, a defamatory termination letter or slander at work may constitute defamation. What an employer may do, and when a cause of action exists — a guide.",
+      metaDesc: "False accusations between employees, a defamatory termination letter or slander at work may be defamation. What an employer may do, and when a claim exists.",
       intro: "The workplace is a charged arena for human relations, and at times for disputes that end in false accusations, slander between employees, or harmful publications within disciplinary and termination proceedings. A defamatory publication in an employment context can severely harm an employee's good name and livelihood. This guide explains when statements at work constitute defamation, what an employer is permitted to do within legitimate management, and when an employee has a cause of action.",
       sections: [
         {
@@ -2256,7 +2256,7 @@ export const en = {
     employerReferenceDefamation: {
       title: "Former Employer Gave a Bad Reference? Defamation Rights in Israel",
       metaTitle: "Defamatory Employer Reference | Defamation | HY Law",
-      metaDesc: "A former employer gave false, defamatory information to a new employer and cost you a job? When it is defamation, the employer's defenses, and how to act — a practical guide.",
+      metaDesc: "A former employer gave false, defamatory information to a new employer and cost you a job? When it is defamation, the employer's defenses, and how to act.",
       intro: "One of the most frustrating situations in the job market: you are advancing toward a new position, but the moment the new employer contacts your former employer for a reference — negative, sometimes false, information is given about you, costing you the job. Is a former employer allowed to say whatever they want? This guide explains when a negative reference from an employer constitutes defamation, the defenses that may be available to the employer, and how to act if defamation cost you a position.",
       sections: [
         {
@@ -2302,7 +2302,7 @@ export const en = {
     neighborsDefamation: {
       title: "Neighbor & Building Committee Defamation in Israel: What You Can Do",
       metaTitle: "Defamation Between Neighbors | Committee Groups | HY Law",
-      metaDesc: "False accusations in the building committee group or a neighbor dispute that escalated into slander? When it is defamation, and how to act without escalating tensions — a practical guide.",
+      metaDesc: "False accusations in the building committee group or a neighbor dispute that escalated into slander? When it is defamation, and how to act without escalating.",
       intro: "Neighbor disputes are among the most tense — partly because the parties keep living side by side. The WhatsApp groups of the building committee have become an arena where a dispute over parking, noise or payments quickly escalates into personal accusations and slander. A defamatory publication in a neighbors' group may constitute defamation — but it also demands special sensitivity, because the parties remain neighbors. This guide explains when a statement in a neighbor dispute crosses into defamation, and how to act without setting the building ablaze.",
       sections: [
         {
@@ -2348,7 +2348,7 @@ export const en = {
     divorceDefamation: {
       title: "Defamation During Divorce in Israel: Can You Sue Over False Accusations?",
       metaTitle: "Defamation in Divorce | False Accusations | HY Law",
-      metaDesc: "A spouse spreads false accusations online or to family during a divorce? When it is defamation, the protection for statements in the legal proceeding, and how to act — a guide.",
+      metaDesc: "A spouse spreads false accusations online or to family during a divorce? When it is defamation, the protection for statements in court, and how to act.",
       intro: "Divorce proceedings are among the most emotionally charged, and are sometimes accompanied by harsh accusations — some true, some exaggerated and some entirely false. When a spouse spreads false accusations — on social media, to extended family, or to mutual friends — the question arises whether one can sue for defamation alongside the divorce proceedings. This guide explains the balance between the right to a good name and freedom of expression in a family dispute, and when statements in divorce proceedings cross into defamation.",
       sections: [
         {
@@ -2394,7 +2394,7 @@ export const en = {
     falsePoliceComplaint: {
       title: "False Police Complaint in Israel: Is It Defamation or a Criminal Offense?",
       metaTitle: "False Police Complaint | Defamation and Liability | HY Law",
-      metaDesc: "Someone filed a false police complaint against you? When a complaint is protected and when it is defamation or a criminal offense, and how to act if harmed by a false report — a guide.",
+      metaDesc: "Someone filed a false police complaint against you? When a complaint is protected, when it is defamation or a criminal offense, and how to act if harmed.",
       intro: "Discovering that someone filed a false complaint against you with the police is a jarring experience — both because of the investigation itself and because of the harm to your good name. The question arises immediately: can you sue the complainant for defamation? The answer is complex and balances two interests: encouraging citizens to report offenses on one hand, and protecting someone harmed by a malicious false complaint on the other. This guide explains when a police complaint is protected, when it crosses into defamation or a criminal offense, and how to act.",
       sections: [
         {
@@ -2440,7 +2440,7 @@ export const en = {
     warningLetter: {
       title: "How to Write a Defamation Demand Letter in Israel (What to Include)",
       metaTitle: "Defamation Warning Letter | Proper Drafting | HY Law",
-      metaDesc: "A warning letter is the first and important step before a defamation claim. What it must include, how to draft it, and why proper wording affects the entire process — a practical guide.",
+      metaDesc: "A warning letter is the first important step before a defamation claim. What it must include, how to draft it, and why proper wording affects the process.",
       intro: "A warning (demand) letter is usually the first and most important step in dealing with a defamatory publication. A well-drafted letter can obtain removal, correction and an apology without any legal proceeding — and sometimes also lays the foundation for a future claim if the other side does not cooperate. Conversely, a hastily drafted letter may miss demands, expose you, or even give the publisher a 'warning' that lets them delete evidence. This guide explains what a warning letter must include and how to draft it correctly.",
       sections: [
         {
@@ -2486,7 +2486,7 @@ export const en = {
     receivedWarning: {
       title: "Received a Defamation Demand Letter in Israel? How to Respond (and What Not to Do)",
       metaTitle: "Received a Defamation Warning | Proper Response | HY Law",
-      metaDesc: "You received a demand letter claiming you published defamation? What to do immediately, what not to do, and how to assess whether you really broke the law — a practical response guide.",
+      metaDesc: "You received a demand letter claiming you published defamation? What to do immediately, what not to do, and how to assess whether you really broke the law.",
       intro: "Receiving a warning letter claiming you published defamation is stressful, and many respond with mistakes that worsen their situation — ignoring it, an angry response, or another publication. But a warning letter is not a claim, and the way you respond can prevent a legal proceeding entirely or, alternatively, aggravate it. This guide explains what to do immediately upon receiving a warning letter, what absolutely not to do, and how to assess whether you are really exposed to liability.",
       sections: [
         {
@@ -2532,7 +2532,7 @@ export const en = {
     defamationSmallClaims: {
       title: "Defamation in Small Claims Court Israel: Advantages, Limits & Maximum Amounts",
       metaTitle: "Defamation in Small Claims | Advantages and Limits | HY Law",
-      metaDesc: "Can you sue for defamation in small claims court? The advantages, the limitations, the amount cap and when this route fits — and when a regular proceeding is preferable. A practical guide.",
+      metaDesc: "Can you sue for defamation in small claims court? The advantages, limitations and amount cap, and when a regular proceeding is preferable.",
       intro: "Not every harm to reputation justifies an expensive, complex claim in the Magistrate's Court. The Small Claims Court offers a relatively fast, cheap and simple route — and it is relevant to defamation claims of a suitable scale too. But this route has significant limitations that are important to know before choosing it. This guide explains when it is worth suing for defamation in small claims, the advantages and limitations, and the amount cap.",
       sections: [
         {
@@ -2578,7 +2578,7 @@ export const en = {
     defamationEvidence: {
       title: "How to Collect Evidence of Online Defamation in Israel (Screenshots & Proof)",
       metaTitle: "Evidence of Online Defamation | Documentation | HY Law",
-      metaDesc: "A harmful online publication may be deleted at any moment. How to collect and document defamation evidence — screenshots, saving links, verification and exposure records — a practical guide.",
+      metaDesc: "A harmful online publication may be deleted at any moment. How to collect and document defamation evidence: screenshots, links and verification.",
       intro: "In online defamation cases, the most important evidence — the publication itself — may be deleted at any moment, especially after the publisher realizes you are about to act. Correct, early documentation of the publication is sometimes the difference between a winning case and one that collapses for lack of evidence. This guide explains how to collect, document and verify evidence of online defamation — before it disappears — to build a solid evidentiary foundation.",
       sections: [
         {
@@ -2624,7 +2624,7 @@ export const en = {
     defamationInjunction: {
       title: "How to Get an Injunction to Remove Defamatory Content in Israel",
       metaTitle: "Defamation Injunction | Removing a Publication | HY Law",
-      metaDesc: "Can you get an injunction ordering removal of a defamatory publication? The balance against freedom of expression, when the court grants one, and the difference between an interim and a permanent order — a guide.",
+      metaDesc: "Can you get an injunction to remove a defamatory publication? The balance against free expression, when courts grant one, and interim vs. permanent orders.",
       intro: "When a harmful, damaging publication about you appears, the natural desire is to remove it from the web immediately — not to wait years for a judgment. An injunction is the legal tool intended to order removal or to prohibit publication. But here two fundamental rights collide: the right to a good name versus freedom of expression, and the courts are very cautious about orders that restrict publication in advance. This guide explains when you can obtain an injunction in defamation matters, how, and what the limitations are.",
       sections: [
         {
@@ -2670,7 +2670,7 @@ export const en = {
     criminalDefamation: {
       title: "Criminal Defamation in Israel: When It Becomes a Criminal Offense",
       metaTitle: "Criminal Defamation | Offense and Private Complaint | HY Law",
-      metaDesc: "Defamation can also be a criminal offense, not only a civil tort. When the publication crosses into criminal, what a private criminal complaint is, and the difference from a civil claim — a guide.",
+      metaDesc: "Defamation can also be a criminal offense, not only a civil tort. When a publication becomes criminal, and how a private complaint differs from a civil claim.",
       intro: "Most people are familiar with defamation as a ground for a civil claim for compensation. But the Defamation Act also establishes a criminal offense — in more serious cases. The distinction between the civil and criminal spheres matters: it affects what must be proven, the proceeding, and the possible outcome. This guide explains when a defamatory publication crosses into the criminal sphere, what a private criminal complaint is, and the practical difference between the civil and criminal routes.",
       sections: [
         {
@@ -2716,7 +2716,7 @@ export const en = {
     defamationPrecedents: {
       title: "Landmark Israeli Defamation Rulings Every Injured Party Should Know",
       metaTitle: "Defamation Case Law | Landmark Rulings | HY Law",
-      metaDesc: "Which landmark rulings shaped defamation law in Israel? The reasonable-reader test, unmasking anonymous users, the balance against freedom of expression — a review of principles.",
+      metaDesc: "Which landmark rulings shaped defamation law in Israel? The reasonable-reader test, unmasking anonymous users, and the balance against freedom of expression.",
       intro: "Defamation law in Israel is not exhausted by the wording of the statute — it has been shaped in large part by court rulings that determined how to interpret a publication, how to balance reputation against freedom of expression, and when defenses apply. Knowing the foundational principles from the case law helps both the injured party and the publisher assess their position. This guide reviews central principles established in the case law — with the caveat that the law evolves, and every case is judged on its merits and requires current advice.",
       sections: [
         {
@@ -2762,7 +2762,7 @@ export const en = {
     groupDefamation: {
       title: "Group Defamation in Israel: When Can You Sue for Collective Harm?",
       metaTitle: "Group Defamation | Collective Harm | HY Law",
-      metaDesc: "A harmful publication against a group, sector or public — can a group member sue? Section 4 of the Act, the distinction between a large public and an identifiable group, and when a cause of action arises.",
+      metaDesc: "A harmful publication against a group or sector — can a member sue? Section 4 of the Act, a large public vs. an identifiable group, and when a claim arises.",
       intro: "What happens when a harmful publication is aimed not at a specific person, but at an entire group — 'all the employees at company X,' members of a sector, a professional or ethnic group? Can every member of the group sue? This is the question of 'defamation of a public,' and the law regulates it in a special way. This guide explains the distinction between a publication against a large, unidentified public — which usually does not give rise to a personal cause of action — and a publication against a small, identifiable group, in which each member may be personally harmed.",
       sections: [
         {
@@ -2808,7 +2808,7 @@ export const en = {
     freeSpeechVsReputation: {
       title: "Freedom of Expression vs Right to Reputation in Israel: How Courts Balance",
       metaTitle: "Free Speech vs. Reputation | The Balance | HY Law",
-      metaDesc: "Defamation law is a balance between freedom of expression and the right to a good name. How the court balances, when expression prevails, and when the good name — guiding principles.",
+      metaDesc: "Defamation law balances freedom of expression and the right to a good name. How the court weighs them, and when expression prevails over reputation.",
       intro: "Every defamation case is essentially a meeting point between two fundamental rights that collide: freedom of expression — a cornerstone of a democratic society — and the right to a good name and dignity, which is itself anchored as a constitutional right. Understanding the balance between them is essential: it dictates when a harmful publication will be protected and when it will be considered prohibited defamation. This guide explains how courts balance the values, and the considerations that tip the scale one way or the other.",
       sections: [
         {
@@ -2854,7 +2854,7 @@ export const en = {
     deceasedDefamation: {
       title: "Defamation of a Deceased Person in Israel: Can the Family Sue?",
       metaTitle: "Defamation of the Deceased | Family Rights | HY Law",
-      metaDesc: "Defamation was published about a person who has died — can the family sue? Section 5 of the Act, why there is no civil cause of action, and when you can still act. A clarifying guide.",
+      metaDesc: "Defamation was published about a person who has died — can the family sue? Section 5 of the Act, why there is no civil claim, and when you can still act.",
       intro: "A harmful publication about a person who has passed away is a source of deep pain for the family, who seek to protect their memory and good name. But here the law differs substantively from defamation of a living person: the law regulates 'defamation of the dead' in a separate section, with a significant limitation. This guide explains what the law provides regarding a harmful publication about a deceased person, why the family generally has no civil cause of action, and when and by what means action can still be taken.",
       sections: [
         {
@@ -2900,7 +2900,7 @@ export const en = {
     republishingDefamation: {
       title: "Republishing Defamation in Israel: Is the Sharer, Quoter or Reporter Liable?",
       metaTitle: "Republishing Defamation | Sharer Liability | HY Law",
-      metaDesc: "You shared, quoted or reported another person's publication — and you are exposed? Why republishing is an independent publication, and when a defense applies. A practical guide.",
+      metaDesc: "You shared, quoted or reported another person's publication — and you are exposed? Why republishing is an independent publication, and when a defense applies.",
       intro: "A common mistake: 'I just shared it — I didn't write it.' But in defamation law, someone who shares, quotes, forwards or repeats another person's harmful publication may bear independent liability of their own. The notion that the 'distributor' is exempt from liability merely because they are not the 'source' is fundamentally wrong. This guide explains why republishing is considered an independent publication, when the sharer is exposed, and when a defense may be available — a critical topic in the age of networks, where content is distributed with a click.",
       sections: [
         {
@@ -2946,7 +2946,7 @@ export const en = {
     platformAdminLiability: {
       title: "Are Group Admins, Websites and Platforms Liable for Users' Harmful Content in Israel?",
       metaTitle: "Group Admin & Platform Liability | Defamation | HY Law",
-      metaDesc: "Are a Facebook/WhatsApp group admin, website owner or platform liable for defamatory content that users posted? The 'notice and takedown' principle and the degree of involvement. A guide.",
+      metaDesc: "Are a Facebook/WhatsApp group admin, website owner or platform liable for defamatory content users posted? The 'notice and takedown' principle explained.",
       intro: "When a user posts defamation in a Facebook group, a forum or a website's comment section — is only that user liable, or may the group admin, website owner or platform also bear liability? This is the question of 'intermediary liability,' which occupies the case law in the era of user-generated content. In Israel, unlike some countries, there is no comprehensive statutory arrangement granting intermediaries blanket immunity. This guide explains when an admin or platform may be liable for others' content, and what reduces or increases the exposure.",
       sections: [
         {
@@ -2992,7 +2992,7 @@ export const en = {
     aiDefamation: {
       title: "AI Defamation in Israel: Who Is Liable When a Chatbot Invents Defamatory Facts?",
       metaTitle: "AI and Defamation | Liability | HY Law",
-      metaDesc: "A chatbot or AI engine attributed to you acts you never did (a 'hallucination')? Who is liable — the developer, the user who published it? Open questions in defamation in the AI era. A guide.",
+      metaDesc: "An AI chatbot attributed to you acts you never did (a 'hallucination')? Who is liable — the developer or the user who published it? Defamation in the AI era.",
       intro: "AI models sometimes produce 'hallucinations' — erroneous factual claims presented with full confidence, including attributing wrongful acts, offenses or failures to real people who never committed them. When a chatbot 'fabricates' a defamatory fact about a person, a new and complex question arises: who is liable? This is a developing area in which the law has not yet crystallized. This guide explains the legal framework, the open liability questions, and the practical steps for someone harmed by a defamatory AI-generated publication.",
       sections: [
         {
@@ -3038,7 +3038,7 @@ export const en = {
     deepfakeDefamation: {
       title: "Deepfake Defamation in Israel: Legal Tools Against Fake AI-Generated Content",
       metaTitle: "Deepfakes and Defamation | AI Forgery | HY Law",
-      metaDesc: "A fabricated AI-generated video, image or recording showing you doing something you never did? Which legal tools are available to you — defamation, privacy and more.",
+      metaDesc: "A fabricated AI video, image or recording showing you doing something you never did? Which legal tools are available to you — defamation, privacy and more.",
       intro: "Deepfake technology makes it possible to produce convincing fabricated videos, images and recordings, in which a person 'appears' or 'is heard' saying or doing things they never said or did. When such a forgery is defamatory — showing a person committing a shameful, criminal or humiliating act — the harm to their good name can be especially severe, because of the ostensible credibility of visual 'documentation.' This guide explains which legal tools are available to someone harmed by a defamatory deepfake — beyond defamation — and how to act.",
       sections: [
         {
@@ -3083,7 +3083,7 @@ export const en = {
     aiTrademarkFiling: {
       title: "Registering a Trademark in Israel with AI? 7 Things to Know Before You File",
       metaTitle: "Registering a Trademark with AI | 7 Things to Know | HY Law",
-      metaDesc: "Filing a trademark application yourself with ChatGPT or another language model? Seven things to know: database searches, Nice classification, the Madrid Protocol, deadlines and renewal — and when to call a lawyer.",
+      metaDesc: "Filing a trademark application yourself with ChatGPT? Seven things to know: searches, Nice classes, the Madrid Protocol, deadlines — and when to call a lawyer.",
       intro: "You have decided to protect your business name or logo, settled on the details of the mark and are ready to file your first trademark application. Now the questions arise: can you file the application yourself? How can artificial intelligence help along the way? At what stage do you need a lawyer? And what does Madrid have to do with it? Adv. Hadar Yatzkan brings some order to one of the most sensitive processes in any business. Trademark registration is one of the main tools a business has for protecting its intellectual property. For years, registration was seen as a costly process, accessible mainly to businesses with resources. But an application can also be filed independently, without a lawyer, and AI tools make that option more accessible than ever.",
       sections: [
         {

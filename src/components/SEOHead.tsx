@@ -35,6 +35,11 @@ const SEOHead = ({ title, description, titleHe, descriptionHe, image, type = "we
   const enUrl = `${DOMAIN}/en${pathWithoutLang || ""}`;
   const heUrl = `${DOMAIN}/he${pathWithoutLang || ""}`;
   const selfUrl = lang === "en" ? enUrl : heUrl;
+  // x-default must be identical on every page of an hreflang group, or the
+  // group breaks (missing return tags). The two homepages share the root
+  // language selector as x-default (matching its own tags); every inner page
+  // uses its Hebrew version, matching sitemap.xml.
+  const xDefaultUrl = pathWithoutLang ? heUrl : `${DOMAIN}/`;
   const ogImage = image || `${DOMAIN}/og-image.jpg`;
 
   return (
@@ -44,9 +49,9 @@ const SEOHead = ({ title, description, titleHe, descriptionHe, image, type = "we
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <link rel="canonical" href={selfUrl} />
-      <link rel="alternate" hrefLang="he" href={heUrl} />
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="x-default" href={`${DOMAIN}/`} />
+      {!noindex && <link rel="alternate" hrefLang="he" href={heUrl} />}
+      {!noindex && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {!noindex && <link rel="alternate" hrefLang="x-default" href={xDefaultUrl} />}
 
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDesc} />
