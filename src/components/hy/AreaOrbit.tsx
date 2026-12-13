@@ -10,13 +10,15 @@ interface AreaOrbitProps {
 }
 
 /* Geometry — viewBox 400×400, centred radar scope. Angles in degrees,
-   SVG-style (0° = right, clockwise). Words sit at 120° steps: top, then
-   the two lower positions in reading order. */
+   SVG-style (0° = right, clockwise). Every word sits with its nearest edge
+   (or corner) the same distance from the centre: one above the scope, two
+   below it, each tied to its blip by a vertical leader line. */
 const C = 200;
 const SCOPE = 122;
 const BLIP = 98;
-const GUIDE_END = 150;
-const WORD = 172;
+const EDGE = 148; // distance from the centre to each word's nearest point
+const LOW = 68; // bearing of the lower words' inner corners
+const LEAD = 14; // leaders meet the lower words this far in from the corner
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const pt = (deg: number, r: number) => {
@@ -24,13 +26,32 @@ const pt = (deg: number, r: number) => {
   return [r1(C + r * Math.cos(a)), r1(C + r * Math.sin(a))];
 };
 
+type Slot = { side: string; anchor: number[]; blip: number[]; leadTo: number[] };
+
+const TOP: Slot = { side: "is-top", anchor: pt(-90, EDGE), blip: pt(-90, BLIP), leadTo: pt(-90, EDGE) };
+const lower = (s: 1 | -1): Slot => {
+  const [cx, cy] = pt(s === 1 ? LOW : 180 - LOW, EDGE);
+  const lx = r1(cx + s * LEAD);
+  return {
+    side: s === 1 ? "is-right" : "is-left",
+    anchor: [cx, cy],
+    blip: [lx, r1(C + Math.sqrt(BLIP ** 2 - (lx - C) ** 2))],
+    leadTo: [lx, cy],
+  };
+};
+
+/** Bearing from the top, clockwise, in degrees. */
+const bearing = ([x, y]: number[]) => ((Math.atan2(x - C, C - y) * 180) / Math.PI + 360) % 360;
+
 const AreaOrbit = ({ labels, rtl = false, interactive = false, className = "" }: AreaOrbitProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
   // Reading order: top, then inline-start, then inline-end. The sweep turns
   // clockwise in Hebrew (top → right → left), anticlockwise in English, so
-  // it always reaches the words in reading order.
-  const angles = rtl ? [-90, 30, 150] : [-90, 150, 30];
+  // it always reaches the words in reading order. --at is the moment in each
+  // turn (0–1) when the beam crosses a word's blip.
+  const slots = rtl ? [TOP, lower(1), lower(-1)] : [TOP, lower(-1), lower(1)];
+  const at = (b: number[]) => (((rtl ? bearing(b) : 360 - bearing(b)) % 360) / 360).toFixed(3);
 
   useEffect(() => {
     const el = ref.current;
@@ -77,7 +98,6 @@ const AreaOrbit = ({ labels, rtl = false, interactive = false, className = "" }:
     };
   }, [interactive]);
 
-  const side = (deg: number) => (deg === -90 ? "is-top" : deg === 30 ? "is-right" : "is-left");
 
   return (
     <div ref={ref} className={`orb ${className}`} style={{ ["--dir" as string]: rtl ? 1 : -1 } as CSSProperties}>
@@ -136,13 +156,11 @@ const AreaOrbit = ({ labels, rtl = false, interactive = false, className = "" }:
                   return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} />;
                 })}
               </g>
-              {/* Guides from each blip out to its word */}
-              <g stroke="rgba(237,234,228,0.22)" strokeDasharray="2 5">
-                {angles.map((a) => {
-                  const [x1, y1] = pt(a, BLIP + 8);
-                  const [x2, y2] = pt(a, GUIDE_END);
-                  return <line key={a} x1={x1} y1={y1} x2={x2} y2={y2} />;
-                })}
+              {/* Leaders from each blip out to its word */}
+              <g stroke="rgba(237,234,228,0.26)" strokeDasharray="2 5">
+                {slots.map(({ side, blip: [bx, by], leadTo: [x2, y2] }) => (
+                  <line key={side} x1={bx} y1={r1(by + Math.sign(y2 - by) * 8)} x2={x2} y2={y2} />
+                ))}
               </g>
             </svg>
 
@@ -152,10 +170,10 @@ const AreaOrbit = ({ labels, rtl = false, interactive = false, className = "" }:
             </div>
 
             <svg viewBox="0 0 400 400" fill="none">
-              {angles.map((a, i) => {
-                const [x, y] = pt(a, BLIP);
+              {slots.map(({ side, blip }) => {
+                const [x, y] = blip;
                 return (
-                  <g key={a} style={{ ["--n" as string]: i }}>
+                  <g key={side} style={{ ["--at" as string]: at(blip) }}>
                     <circle className="orb-ping" cx={x} cy={y} r="5" stroke="hsl(var(--signal))" strokeWidth="1.5" />
                     <circle className="orb-blip" cx={x} cy={y} r="5" fill="hsl(var(--signal))" />
                   </g>
@@ -167,10 +185,9 @@ const AreaOrbit = ({ labels, rtl = false, interactive = false, className = "" }:
           </div>
 
           {/* Words */}
-          {angles.map((a, i) => {
-            const [x, y] = pt(a, WORD);
+          {slots.map(({ side, anchor: [x, y], blip }, i) => {
             return (
-              <span key={a} className={`orb-chip ${side(a)}`} style={{ left: `${x / 4}%`, top: `${y / 4}%`, ["--n" as string]: i }}>
+              <span key={side} className={`orb-chip ${side}`} style={{ left: `${x / 4}%`, top: `${y / 4}%`, ["--n" as string]: i, ["--at" as string]: at(blip) }}>
                 <span className="orb-chip-inner">{labels[i]}</span>
               </span>
             );
