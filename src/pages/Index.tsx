@@ -11,7 +11,6 @@ import AreaGlyph from "@/components/hy/AreaGlyph";
 import SectionHeader from "@/components/hy/SectionHeader";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PROBLEMS, RINGS, MARGIN_AREAS, pick } from "@/lib/positioning";
-import { useMagnetic } from "@/hooks/use-magnetic";
 import { trackEvent } from "@/lib/analytics";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -39,7 +38,6 @@ const Index = () => {
   const { t, localePath, lang } = useLanguage();
   const isHe = lang === "he";
   const [tickerPaused, setTickerPaused] = useState(false);
-  const primaryCta = useMagnetic<HTMLAnchorElement>();
 
   const whatsapp = `https://wa.me/972542234726?text=${encodeURIComponent(
     isHe ? "שלום, הגעתי מהאתר. אשמח לבדיקה ראשונית בנושא משפטי." : "Hello, I came from the website. I'd like an initial review of a legal matter.",
@@ -88,28 +86,16 @@ const Index = () => {
         line1: "כל הפתרונות המשפטיים שלכם",
         line2: "במקום אחד",
         sub: "",
-        primary: "מקרים נפוצים",
-        secondary: "פנייה ישירה",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
-        rail: [
-          { k: "LL.M במשפט וטכנולוגיה", v: "אוניברסיטת חיפה" },
-          { k: "מתנהלים מול הגדולים", v: "Google · Meta · TikTok" },
-          { k: "משרד בוטיק, גבעתיים", v: "עברית · English" },
-        ],
+        formTitle: "פנו ל-HY Law Offices והתחילו לנהל משפטית את הנכסים הדיגיטליים שלכם",
       }
     : {
         eyebrow: "HY Law Offices — Hadar Yatzkan, Adv.",
         line1: "Legal problems",
         line2: "that start online.",
         sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
-        primary: "What happened?",
-        secondary: "Contact directly",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
-        rail: [
-          { k: "LL.M. in Law & Technology", v: "University of Haifa" },
-          { k: "Proceedings & negotiations with", v: "Google · Meta · Amazon" },
-          { k: "Boutique firm, Givatayim", v: "Hebrew · English" },
-        ],
+        formTitle: "Contact HY Law Offices and start managing the legal side of your digital assets",
       };
 
   const L = isHe
@@ -221,22 +207,6 @@ const Index = () => {
                   {hero.sub}
                 </p>
               )}
-
-              <div className="mt-10 flex flex-wrap items-center gap-3 enter" style={{ ["--d" as string]: 4 }}>
-                <a
-                  ref={primaryCta}
-                  href="#problems"
-                  data-cta="hero-primary"
-                  onClick={() => trackEvent("service_cta_click", { location: "hero" })}
-                  className="btn btn-primary"
-                >
-                  {hero.primary}
-                  <DirectionalIcon size={16} className="dir-icon" />
-                </a>
-                <a href="#contact" className="btn btn-ghost">
-                  {hero.secondary}
-                </a>
-              </div>
             </div>
 
             <div className="lg:col-span-5 relative">
@@ -249,18 +219,15 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Credentials rail */}
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 enter" style={{ ["--d" as string]: 6 }}>
-            {hero.rail.map((r, i) => (
-              <div key={r.k} className="bg-background/80 px-5 py-4 flex items-baseline gap-4">
-                <span className="font-mono text-[0.7rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <dt className="text-[0.8rem] text-muted-foreground">{r.k}</dt>
-                  <dd className="text-[0.95rem] text-foreground mt-0.5" dir="auto">{r.v}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
+        </div>
+      </section>
+
+      {/* ═══ START — the lead form, first thing below the fold ═══ */}
+      <section id="start" className="theme-night relative bg-background border-t border-border py-20 md:py-28 scroll-mt-16">
+        <div className="container">
+          <div className="mx-auto max-w-2xl" data-reveal="rise-lg">
+            <LeadForm variant="navy" source="home_top" headingHe={hero.formTitle} heading={hero.formTitle} />
+          </div>
         </div>
       </section>
 
