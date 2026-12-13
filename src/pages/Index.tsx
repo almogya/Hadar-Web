@@ -86,8 +86,8 @@ const Index = () => {
   const hero = isHe
     ? {
         eyebrow: "HY Law Offices — עו״ד הדר יצקן",
-        line1: "בעיות משפטיות",
-        line2: "שמתחילות ברשת.",
+        line1: "כל הפתרונות המשפטיים שלכם",
+        line2: "במקום אחד",
         sub: "פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן.",
         primary: "מה קרה?",
         secondary: "פנייה ישירה",
@@ -220,7 +220,7 @@ const Index = () => {
                   {hero.line1}
                 </span>
                 <span
-                  className={`display-xl block text-silver enter ${isHe ? "font-ui font-light" : "italic"}`}
+                  className={`display-xl block text-silver enter ${isHe ? "font-ui font-bold" : "italic"}`}
                   style={{ ["--d" as string]: 2 }}
                 >
                   {hero.line2}
