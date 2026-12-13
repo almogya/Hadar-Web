@@ -859,75 +859,109 @@ html.motion-ok .folio:not([data-ready]) .folio-sheet { opacity: 0.6; }
 .folio.is-compact .folio-rig { width: 54%; }
 
 /* ════════════════════════════════════════════════════════════════════════
-   THE TRIANGLE — home hero object
-   Three glass layers in a triangle, one practice area on each corner. A
-   Signal Lime comet travels the edges in reading order and lights each
-   corner as it arrives (9s loop). CSS 3D only; pauses off-screen.
+   THE RADAR — home hero object
+   A floating glass radar scope with one practice area at each 120° bearing.
+   A Signal Lime beam sweeps round (6s a turn, in reading order) and each
+   word's blip pings and its label lights as the beam passes. CSS 3D only;
+   pauses off-screen; static under reduced motion.
    ════════════════════════════════════════════════════════════════════════ */
-.tri {
+.orb {
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   --spread: 1;
-  --loop: 9s;
+  --sweep: 6s;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   perspective: 1400px;
-  perspective-origin: 50% 40%;
+  perspective-origin: 50% 45%;
 }
-.tri-float {
+.orb-float {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  animation: folio-float var(--loop) var(--ease-in-out) infinite;
+  animation: folio-float 9s var(--ease-in-out) infinite;
 }
-.tri-rig {
+.orb-rig {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: rotateX(calc(12deg + var(--tilt-x))) rotateY(calc(-12deg + var(--tilt-y)));
+  transform: rotateX(calc(10deg + var(--tilt-x))) rotateY(calc(-12deg + var(--tilt-y)));
   transition: transform 1.4s var(--ease-out);
 }
-html[dir="rtl"] .tri-rig {
-  transform: rotateX(calc(12deg + var(--tilt-x))) rotateY(calc(12deg + var(--tilt-y)));
+html[dir="rtl"] .orb-rig {
+  transform: rotateX(calc(10deg + var(--tilt-x))) rotateY(calc(12deg + var(--tilt-y)));
 }
-.tri-layer {
+.orb-layer {
   position: absolute;
   inset: 0;
   transform: translateZ(calc(var(--z) * var(--spread)));
   transition: transform 1.6s var(--ease-out), opacity 1.2s var(--ease-out);
 }
-.tri-layer svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.tri-layer.is-front svg { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
-.tri-shadow { bottom: 1%; }
+.orb-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.orb-layer.is-front > svg:first-child { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
+.orb-shadow { bottom: 3%; }
 
-.tri-comet {
-  stroke-dashoffset: 0;
-  filter: drop-shadow(0 0 6px hsl(var(--signal) / 0.9));
-  animation: tri-comet var(--loop) linear infinite;
+/* The sweep sits exactly over the scope (r 122 of a 400 box). Mirrored in
+   English so it turns anticlockwise there. */
+.orb-sweep-clip {
+  position: absolute;
+  left: 19.5%;
+  top: 19.5%;
+  width: 61%;
+  height: 61%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: scaleX(var(--dir));
 }
-.tri-node {
-  opacity: 0;
-  animation: tri-node var(--loop) var(--ease-out) infinite;
-  animation-delay: calc(var(--n) * var(--loop) / 3);
+.orb-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--signal) / 0) 0deg,
+    hsl(var(--signal) / 0) 240deg,
+    hsl(var(--signal) / 0.05) 300deg,
+    hsl(var(--signal) / 0.32) 360deg
+  );
+  animation: orb-sweep var(--sweep) linear infinite;
 }
-.tri-core {
+.orb-sweep::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  width: 2px;
+  height: 50%;
+  background: linear-gradient(to top, hsl(var(--signal) / 0.15), hsl(var(--signal)));
+  box-shadow: 0 0 12px hsl(var(--signal) / 0.8);
+}
+.orb-blip,
+.orb-ping {
   transform-box: fill-box;
   transform-origin: center;
-  animation: tri-core 3s var(--ease-in-out) infinite;
+  animation-duration: var(--sweep);
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--n) * var(--sweep) / 3);
+}
+.orb-blip { opacity: 0.2; animation-name: orb-blip; animation-timing-function: linear; filter: drop-shadow(0 0 6px hsl(var(--signal))); }
+.orb-ping { opacity: 0; animation-name: orb-ping; animation-timing-function: var(--ease-out); }
+.orb-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orb-core 3s var(--ease-in-out) infinite;
 }
 
-.tri-chip {
+.orb-chip {
   position: absolute;
-  transform: translate3d(-50%, 16px, 24px);
+  transform: translate3d(-50%, -50%, 24px);
   transition: opacity 1s var(--ease-out);
   transition-delay: calc(0.5s + var(--n) * 140ms);
 }
-.tri-chip.is-apex { transform: translate3d(-50%, calc(-100% - 16px), 24px); }
-/* Base labels lean inward so they stay inside narrow screens. */
-.tri-chip.is-left { transform: translate3d(-40%, 16px, 24px); }
-.tri-chip.is-right { transform: translate3d(-60%, 16px, 24px); }
-.tri-chip-inner {
+/* Lower labels lean inward so they stay inside narrow screens. */
+.orb-chip.is-left { transform: translate3d(-35%, -50%, 24px); }
+.orb-chip.is-right { transform: translate3d(-65%, -50%, 24px); }
+.orb-chip-inner {
   display: inline-flex;
   align-items: center;
   padding: 0.6em 1.15em;
@@ -946,37 +980,48 @@ html[dir="rtl"] .tri-rig {
   line-height: 1.15;
   white-space: nowrap;
   animation:
-    tri-bob 6s var(--ease-in-out) infinite,
-    tri-chip var(--loop) var(--ease-out) infinite;
-  animation-delay: calc(var(--n) * -2s), calc(var(--n) * var(--loop) / 3);
+    orb-bob 6s var(--ease-in-out) infinite,
+    orb-chip var(--sweep) linear infinite;
+  animation-delay: calc(var(--n) * -2s), calc(var(--n) * var(--sweep) / 3);
 }
 
-/* Intro: layers start compressed and labels hidden, then settle once. */
-html.motion-ok .tri:not([data-ready]) { --spread: 0.15; }
-html.motion-ok .tri:not([data-ready]) .tri-layer { opacity: 0.6; }
-html.motion-ok .tri:not([data-ready]) .tri-chip { opacity: 0; }
-.tri[data-paused] *,
-.tri[data-paused] .tri-float { animation-play-state: paused !important; }
+/* Intro: layers start compressed and words hidden, then settle once. */
+html.motion-ok .orb:not([data-ready]) { --spread: 0.15; }
+html.motion-ok .orb:not([data-ready]) .orb-layer { opacity: 0.6; }
+html.motion-ok .orb:not([data-ready]) .orb-chip { opacity: 0; }
+.orb[data-paused] *,
+.orb[data-paused] *::after { animation-play-state: paused !important; }
 
-@keyframes tri-comet {
-  to { stroke-dashoffset: -100; }
+@keyframes orb-sweep {
+  to { transform: rotate(360deg); }
 }
-@keyframes tri-node {
-  0% { opacity: 0.95; }
-  22% { opacity: 0; }
-  100% { opacity: 0; }
+/* Blip flares as the beam crosses it, then fades to an afterglow. */
+@keyframes orb-blip {
+  0% { opacity: 1; transform: scale(1.6); }
+  8% { opacity: 1; transform: scale(1); }
+  60%, 100% { opacity: 0.2; transform: scale(1); }
 }
-@keyframes tri-core {
+@keyframes orb-ping {
+  0% { opacity: 0.9; transform: scale(1); }
+  35%, 100% { opacity: 0; transform: scale(5); }
+}
+@keyframes orb-core {
   0%, 100% { transform: scale(1); opacity: 0.9; }
   50% { transform: scale(1.35); opacity: 0.35; }
 }
-@keyframes tri-bob {
+@keyframes orb-bob {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -5px; }
 }
-@keyframes tri-chip {
-  0% { border-color: hsl(var(--signal) / 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 4px hsl(var(--signal) / 0.12), 0 18px 40px -18px rgba(0, 0, 0, 0.85); }
-  25%, 100% { border-color: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0 hsl(var(--signal) / 0), 0 18px 40px -18px rgba(0, 0, 0, 0.85); }
+@keyframes orb-chip {
+  0%, 22% {
+    border-color: hsl(var(--signal) / 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 5px hsl(var(--signal) / 0.14), 0 18px 40px -18px rgba(0, 0, 0, 0.85);
+  }
+  40%, 100% {
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0 hsl(var(--signal) / 0), 0 18px 40px -18px rgba(0, 0, 0, 0.85);
+  }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1040,8 +1085,8 @@ html[dir="rtl"] .reviews-marquee-track {
   .reviews-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .reviews-marquee-track { animation: none !important; }
   .folio-float, .folio-shadow { animation: none !important; }
-  .tri-float, .tri-comet, .tri-node, .tri-core, .tri-chip-inner { animation: none !important; }
-  .tri-comet { display: none; }
+  .orb-float, .orb-sweep, .orb-blip, .orb-ping, .orb-core, .orb-chip-inner { animation: none !important; }
+  .orb-blip { opacity: 0.7; }
 }
 
 /* Reading progress */

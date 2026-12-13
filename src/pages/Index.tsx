@@ -6,12 +6,11 @@ import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import LeadForm from "@/components/LeadForm";
 import DirectionalIcon from "@/components/DirectionalIcon";
-import AreaTriangle from "@/components/hy/AreaTriangle";
+import AreaOrbit from "@/components/hy/AreaOrbit";
 import AreaGlyph from "@/components/hy/AreaGlyph";
 import SectionHeader from "@/components/hy/SectionHeader";
-import TwoTrack from "@/components/hy/TwoTrack";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { PROBLEMS, METHOD, RINGS, MARGIN_AREAS, pick } from "@/lib/positioning";
+import { PROBLEMS, RINGS, MARGIN_AREAS, pick } from "@/lib/positioning";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { trackEvent } from "@/lib/analytics";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -94,7 +93,7 @@ const Index = () => {
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
         rail: [
           { k: "LL.M במשפט וטכנולוגיה", v: "אוניברסיטת חיפה" },
-          { k: "הליכים ומשא ומתן מול", v: "Google · Meta · Amazon" },
+          { k: "מתנהלים מול הגדולים", v: "Google · Meta · TikTok" },
           { k: "משרד בוטיק, גבעתיים", v: "עברית · English" },
         ],
       }
@@ -121,7 +120,6 @@ const Index = () => {
         toService: "לעמוד השירות",
         toGuide: "למדריך",
         notListed: "לא מוצאים את הבעיה ברשימה? תארו אותה בכמה מילים",
-        method: "השיטה",
         practice: "תחומי עיסוק",
         ringIdx: ["א", "ב"],
         clients: "למי אנחנו מסייעים",
@@ -151,7 +149,6 @@ const Index = () => {
         toService: "Service page",
         toGuide: "Read the guide",
         notListed: "Not on the list? Describe it in a few words",
-        method: "The method",
         practice: "Practice areas",
         ringIdx: ["A", "B"],
         clients: "Who we advise",
@@ -243,7 +240,7 @@ const Index = () => {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <AreaTriangle
+              <AreaOrbit
                 interactive
                 rtl={isHe}
                 labels={hero.areas}
@@ -352,33 +349,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 02 · METHOD — two tracks ═══ */}
-      <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="method-heading">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(40% 60% at 90% 30%, hsl(var(--signal) / 0.06), transparent 70%)" }} />
-        <div className="container relative">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7" data-reveal>
-              <p className="eyebrow mb-8">
-                <span className="idx">02</span>
-                {L.method}
-              </p>
-              <h2 id="method-heading" className="display-l text-foreground">
-                {pick(METHOD.title, lang)}
-              </h2>
-            </div>
-            <p className="lg:col-span-5 lede" data-reveal>
-              {pick(METHOD.lead, lang)}
-            </p>
-          </div>
-          <TwoTrack lang={lang} className="mt-14 md:mt-20" />
-        </div>
-      </section>
-
-      {/* ═══ 03 · PRACTICE AREAS — two rings ═══ */}
+      {/* ═══ 02 · PRACTICE AREAS — two rings ═══ */}
       <section id="practice" className="relative py-28 md:py-40 scroll-mt-20" aria-labelledby="practice-heading">
         <div className="container">
           <SectionHeader
-            index="03"
+            index="02"
             eyebrow={L.practice}
             id="practice-heading"
             size="l"
@@ -400,7 +375,7 @@ const Index = () => {
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-border pt-6" data-reveal>
                   <span className="font-mono text-[0.72rem] text-accent">{L.ringIdx[r]}</span>
                   <h3 className="font-display text-[1.6rem] leading-snug text-foreground">{pick(ring.title, lang)}</h3>
-                  <p className="text-[0.9rem] text-muted-foreground">{pick(ring.sub, lang)}</p>
+                  {pick(ring.sub, lang) && <p className="text-[0.9rem] text-muted-foreground">{pick(ring.sub, lang)}</p>}
                 </div>
                 <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {areas.map((area, i) => (
@@ -439,10 +414,10 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 04 · CLIENTS ═══ */}
+      {/* ═══ 03 · CLIENTS ═══ */}
       <section className="relative pb-28 md:pb-40" aria-labelledby="audiences-heading">
         <div className="container">
-          <SectionHeader index="04" eyebrow={L.clients} id="audiences-heading" title={t.audiences.heading} />
+          <SectionHeader index="03" eyebrow={L.clients} id="audiences-heading" title={t.audiences.heading} />
           <div className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius)] border border-border bg-border md:grid-cols-3">
             {t.audiences.items.map((a, i) => (
               <div key={a.title} className="bg-background p-8 md:p-10" data-reveal="fade" style={{ ["--d" as string]: i }}>
@@ -461,11 +436,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 05 · INSIGHTS ═══ */}
+      {/* ═══ 04 · INSIGHTS ═══ */}
       <section className="relative py-28 md:py-40" aria-labelledby="insights-heading">
         <div className="container">
           <SectionHeader
-            index="05"
+            index="04"
             eyebrow={L.insights}
             id="insights-heading"
             size="l"
@@ -505,7 +480,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 06 · ABOUT ═══ */}
+      {/* ═══ 05 · ABOUT ═══ */}
       <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="about-heading">
         <div className="container">
           <div className="grid items-center gap-14 lg:grid-cols-12">
@@ -531,7 +506,7 @@ const Index = () => {
             </div>
             <div className="lg:col-span-7 lg:ps-10" data-reveal>
               <p className="eyebrow mb-8">
-                <span className="idx">06</span>
+                <span className="idx">05</span>
                 {L.about}
               </p>
               <h2 id="about-heading" className="display-l text-foreground">
@@ -559,10 +534,10 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 07 · TESTIMONIALS ═══ */}
+      {/* ═══ 06 · TESTIMONIALS ═══ */}
       <section id="testimonials" className="relative pb-28 md:pb-40 scroll-mt-24" aria-labelledby="testimonials-heading">
         <div className="container">
-          <SectionHeader index="07" eyebrow={L.reviews} id="testimonials-heading" title={t.testimonials.heading} />
+          <SectionHeader index="06" eyebrow={L.reviews} id="testimonials-heading" title={t.testimonials.heading} />
           <div className="mt-14 columns-1 md:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
             {t.testimonials.items.map((item, i) => (
               <figure key={i} className="panel mb-5 break-inside-avoid p-7" data-reveal style={{ ["--d" as string]: i % 3 }}>
@@ -589,14 +564,14 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 08 · FAQ ═══ */}
+      {/* ═══ 07 · FAQ ═══ */}
       <section className="relative pb-28 md:pb-40" aria-labelledby="faq-heading">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-32" data-reveal>
                 <p className="eyebrow mb-6">
-                  <span className="idx">08</span>
+                  <span className="idx">07</span>
                   {L.faq}
                 </p>
                 <h2 id="faq-heading" className="section-h2 text-foreground">
@@ -626,7 +601,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 09 · CONTACT ═══ */}
+      {/* ═══ 08 · CONTACT ═══ */}
       <section id="contact" className="theme-night relative overflow-hidden bg-background py-28 md:py-40 scroll-mt-16" aria-labelledby="contact-heading">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 20% 80%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
@@ -636,7 +611,7 @@ const Index = () => {
           <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6" data-reveal>
               <p className="eyebrow mb-8">
-                <span className="idx">09</span>
+                <span className="idx">08</span>
                 {L.contact}
               </p>
               <h2 id="contact-heading" className="display-l text-foreground">
