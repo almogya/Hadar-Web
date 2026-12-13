@@ -128,7 +128,7 @@ const Index = () => {
         mapItems: [
           { t: "מתעדכנים בקצב של הרשת", d: "פוסט שצריך להסיר, הגבלה על פרופיל עסקי, מודל חדש של בינה מלאכותית — הכל קורה מהר ודורש תגובה מהירה. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
           { t: "מבינים את העולם שלכם", d: "אנחנו מכירים מקרוב את האופן שבו עסקים, יוצרים ומותגים פועלים ברשת — ולא רק את הדין שחל עליהם." },
-          { t: "מהירים וישירים", d: "משרד צעיר, תהליכים קצרים ותקשורת ישירה — בקצב שבו דברים קורים ברשת." },
+          { t: "מהירים וישירים", d: "בין אם זה פוסט שצריך להסיר או הסרת הגבלה על פרופיל עסקי, העולם הדיגיטלי מאופיין בתהליכים מהירים שדורשים תקשורת ישירה." },
         ],
         servicesTitle: t.partners.heading,
         step: "שלב",
@@ -164,7 +164,7 @@ const Index = () => {
         mapItems: [
           { t: "Moving at the pace of the web", d: "A post that needs to come down, a restricted business profile, a new AI model — everything moves fast and calls for a quick response. We follow those changes so our advice fits the way things work today." },
           { t: "We understand your world", d: "We know how businesses, creators and brands actually operate online — not just the law that applies to them." },
-          { t: "Fast and direct", d: "A young firm, short processes and direct communication — at the pace things happen online." },
+          { t: "Fast and direct", d: "Whether it's a post that needs to come down or a restriction to lift from a business profile, the digital world runs on fast processes that call for direct communication." },
         ],
         servicesTitle: t.partners.heading,
         step: "Step",
