@@ -11,7 +11,7 @@ The whole site (167 static pages, Hebrew and English) was redesigned on the exis
 
 - **Concept:** dark "stage" sections (hero, footer, page headers, CTAs) with floating glass panels, layered depth, soft atmospheric light, editorial serif typography and a single accent colour.
 - **Signature object, "The Folio":** a stack of four floating glass sheets built in CSS 3D (dot grid → network → document with § → lit top sheet with the HY monogram). It tilts with the pointer, floats gently, pauses when off-screen and mirrors in RTL. No WebGL, no images, no robots, no scales or gavels. On practice-area pages the top sheet carries that area's own line glyph.
-- **Native RTL:** Hebrew is typeset in Frank Ruhl Libre (display) and IBM Plex Sans Hebrew (text). Layouts use logical properties (start/end), so RTL is native rather than mirrored.
+- **Native RTL:** Hebrew is typeset in Heebo throughout (headings and text), in line with the sans-serif Hebrew used by the large Israeli firms. Layouts use logical properties (start/end), so RTL is native rather than mirrored.
 
 ## 2. How to preview (local only)
 
@@ -39,7 +39,7 @@ $env:Path = "$env:USERPROFILE\tools\node;$env:Path"; npm run build; npx vite pre
 | Accent (only one) | Signal Lime `#D2EF5F` | deep olive `#4A6100` (for contrast on light) |
 | Support | graphite, muted silver | graphite, muted silver |
 
-- **Fonts** (all on Google Fonts under the SIL Open Font License, free for commercial use): Instrument Serif (Latin display), Frank Ruhl Libre (Hebrew display), IBM Plex Sans Hebrew (text, Hebrew + Latin), IBM Plex Mono (indexes and labels).
+- **Fonts** (all on Google Fonts under the SIL Open Font License, free for commercial use): Instrument Serif (Latin display), Heebo (all Hebrew), IBM Plex Sans Hebrew (Latin text), IBM Plex Mono (indexes and labels).
 - **Components** (in `src/index.css`): `.panel`, `.panel-glass`, `.panel-float` (hover lift + accent hairline), `.btn-primary/.btn-ghost`, `.eyebrow` with index numbers, `.chip`, `.field`, `.link-rule`, `.prose-hy` (long-form reading), `.display-xl/.display-l`, `.theme-night` (keeps a section dark in both themes).
 - **Motion:** scroll reveals via IntersectionObserver, staggered entrances, magnetic primary CTA (fine pointers only), Folio tilt. All of it is off under `prefers-reduced-motion`. There is no scroll hijacking, and a fallback guarantees content is never left hidden.
 - **New files:** `src/components/hy/` (Folio, AreaGlyph, SectionHeader, ReadingProgress, Wordmark, RichText, ArticleFrame), `src/hooks/use-reveal.ts`, `src/hooks/use-magnetic.ts`.

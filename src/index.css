@@ -11,9 +11,11 @@
              warm off-white, one accent: Signal Lime.
              Paper (light): warm off-white surfaces, charcoal ink; the accent
              darkens to an olive-lime so it still passes WCAG AA as text.
-   Type      Display  · Instrument Serif (Latin) / Frank Ruhl Libre (Hebrew)
-             Text     · IBM Plex Sans Hebrew (Hebrew + Latin)
-             Labels   · IBM Plex Mono (Latin) / Plex Sans Hebrew (Hebrew)
+   Type      Display  · Instrument Serif (Latin) / Heebo (Hebrew)
+             Text     · IBM Plex Sans (Latin) / Heebo (Hebrew)
+             Labels   · IBM Plex Mono (Latin) / Heebo (Hebrew)
+             Hebrew pages use one sans family throughout, in line with the
+             large Israeli firms (Heebo, Assistant, Narkiss Block, Almoni).
    Tokens are HSL triplets so Tailwind opacity modifiers keep working.
    ════════════════════════════════════════════════════════════════════════ */
 
@@ -80,7 +82,7 @@
     --dur-reveal: 900ms;
 
     /* Type families */
-    --font-display: "Instrument Serif", "Frank Ruhl Libre", Georgia, serif;
+    --font-display: "Instrument Serif", "Heebo", Georgia, serif;
     --font-sans: "IBM Plex Sans Hebrew", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -97,7 +99,10 @@
   }
 
   html[lang="he"] {
-    --font-display: "Frank Ruhl Libre", "Instrument Serif", Georgia, serif;
+    --font-display: "Heebo", "IBM Plex Sans Hebrew", system-ui, sans-serif;
+    --font-sans: "Heebo", "IBM Plex Sans Hebrew", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Digits and Latin stay in Plex Mono; Hebrew glyphs fall to Heebo, not the system font. */
+    --font-mono: "IBM Plex Mono", "Heebo", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
 
   /* Night (default) — also applied to any `.theme-night` stage, so heroes,
@@ -282,8 +287,8 @@
 
 /* ── Display weight normalisation ─────────────────────────────────────────
    Instrument Serif ships one weight; utility classes such as `font-bold` on
-   headings would otherwise produce faux-bold. Frank Ruhl Libre is variable,
-   so Hebrew headings settle on a refined 500. Add `.font-ui` to opt out. */
+   headings would otherwise produce faux-bold. Heebo is variable, so Hebrew
+   headings settle on a firm 500. Add `.font-ui` to opt out. */
 :is(h1, h2, h3, h4, h5, h6, .font-display):not(.font-ui) {
   font-synthesis: none;
 }
@@ -294,7 +299,8 @@ html[lang="he"] :is(h1, h2, h3, h4, h5, h6, .font-display):not(.font-ui) {
   font-weight: 500;
 }
 html[lang="he"] :is(h1, .display-xl, .display-l):not(.font-ui) {
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 :is(h1, h2, h3, h4, h5, h6) strong {
   font-weight: inherit;
