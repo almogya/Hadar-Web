@@ -225,7 +225,7 @@ export const he = {
     badge: "מרכז הידע",
     heading: "מאמרים נבחרים",
     articles: [
-      { title: "אקו״ם והפרת זכויות יוצרים בישראל: מה כל עסק חייב לדעת", category: "זכויות יוצרים", link: "/insights/ai-copyright-israel" },
+      { title: "אקו״ם והפרת זכויות יוצרים בישראל: מה כל עסק חייב לדעת", category: "זכויות יוצרים", link: "/insights/acum-copyright-infringement" },
       { title: "זכויות יוצרים על תוכן AI בישראל 2026: מפת סיכונים לסטארטאפים", category: "AI וזכויות יוצרים", link: "/insights/ai-copyright-israel" },
       { title: "בדיקת סימן מסחר בישראל: מה חובה לבדוק לפני שמשקיעים במותג", category: "סימני מסחר", link: "/insights/trademark-clearance-checklist" },
     ],

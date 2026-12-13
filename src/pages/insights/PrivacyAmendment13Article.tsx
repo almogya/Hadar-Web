@@ -1,9 +1,6 @@
-import { Link } from "react-router-dom";
-import { CheckCircle, AlertTriangle } from "lucide-react";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
-import ArticleCTA from "@/components/ArticleCTA";
-import DirectionalIcon from "@/components/DirectionalIcon";
+import ArticleFrame from "@/components/hy/ArticleFrame";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const he = {
@@ -248,7 +245,7 @@ const DOMAIN = "https://ai-lawyer.co.il";
 const SLUG = "privacy-amendment-13";
 
 const PrivacyAmendment13Article = () => {
-  const { lang, localePath } = useLanguage();
+  const { lang } = useLanguage();
   const t = lang === "he" ? he : en;
   const isHe = lang === "he";
   const articleUrl = `${DOMAIN}/${lang}/insights/${SLUG}`;
@@ -274,7 +271,7 @@ const PrivacyAmendment13Article = () => {
   };
 
   return (
-    <Layout>
+    <Layout bleed>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <SEOHead
@@ -284,86 +281,19 @@ const PrivacyAmendment13Article = () => {
         descriptionHe={he.metaDesc}
         type="article"
       />
-      <article className="py-24 md:py-32">
-        <div className="container max-w-3xl">
-          <Link to={localePath("/insights")} className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline mb-10">
-            <DirectionalIcon icon="arrow" size={14} />
-            {t.backToInsights}
-          </Link>
-
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-px bg-accent" />
-            <span className="text-accent text-[11px] font-semibold tracking-[0.35em] uppercase">{t.badge}</span>
-          </div>
-
-          <h1 className="page-h1 font-display font-bold text-foreground mb-6 leading-tight">{t.title}</h1>
-
-          {/* Disclaimer */}
-          <div className="bg-section-alt border border-border p-6 mb-12 text-sm text-muted-foreground leading-relaxed">
-            {t.disclaimer}
-          </div>
-
-          {/* Intro */}
-          <p className="text-lg text-muted-foreground leading-relaxed mb-14">{t.intro}</p>
-
-          {/* Sections */}
-          <div className="space-y-12">
-            {t.sections.map((section) => (
-              <div key={section.h2}>
-                <h2 className="text-2xl font-display font-semibold text-foreground mb-4">{section.h2}</h2>
-                <div className="text-muted-foreground leading-[1.85] space-y-3 whitespace-pre-line">{section.body}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Checklist */}
-          <div className="mt-16 bg-section-alt border border-border p-8">
-            <h2 className="text-xl font-display font-semibold text-foreground mb-5 flex items-center gap-2">
-              <CheckCircle className="text-accent" size={20} />
-              {t.checklistTitle}
-            </h2>
-            <ul className="space-y-3">
-              {t.checklist.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <CheckCircle className="text-accent shrink-0 mt-0.5" size={14} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Pitfalls */}
-          <div className="mt-8 border border-border p-8">
-            <h2 className="text-xl font-display font-semibold text-foreground mb-5 flex items-center gap-2">
-              <AlertTriangle className="text-accent" size={20} />
-              {t.pitfallsTitle}
-            </h2>
-            <ul className="space-y-3">
-              {t.pitfalls.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                  <AlertTriangle className="text-accent shrink-0 mt-0.5" size={14} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* FAQ */}
-          <div className="mt-12">
-            <h2 className="text-2xl font-display font-semibold text-foreground mb-6">{t.faqTitle}</h2>
-            <div className="space-y-6">
-              {t.faq.map((item) => (
-                <div key={item.q} className="border-b border-border pb-6">
-                  <h3 className="font-semibold text-foreground mb-2">{item.q}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA */}
-          <ArticleCTA />
-        </div>
+      <article>
+        <ArticleFrame
+          slug={SLUG}
+          title={t.title}
+          badge={t.badge}
+          disclaimer={t.disclaimer}
+          intro={t.intro}
+          sections={t.sections.map((s) => ({ heading: s.h2, body: s.body }))}
+          checklist={{ title: t.checklistTitle, items: t.checklist }}
+          pitfalls={{ title: t.pitfallsTitle, items: t.pitfalls }}
+          faq={{ title: t.faqTitle, items: t.faq }}
+          backLabel={t.backToInsights}
+        />
       </article>
     </Layout>
   );

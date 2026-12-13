@@ -1,8 +1,8 @@
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import DirectionalIcon from "@/components/DirectionalIcon";
-import { Calendar, X } from "lucide-react";
-import { useState } from "react";
+import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -17,19 +17,35 @@ interface ArticlePreview {
 
 const Insights = () => {
   const { t, lang, localePath } = useLanguage();
+  const isHe = lang === "he";
   const [activeCategory, setActiveCategory] = useState("all");
   const [previewArticle, setPreviewArticle] = useState<ArticlePreview | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastTrigger = useRef<HTMLElement | null>(null);
 
   const articles = t.insightsPage.articles;
   const pillarArticles = articles.filter((a) => a.pillar);
+  const [lead, ...restFeatured] = pillarArticles.slice(0, 3);
 
-  const filtered =
-    activeCategory === "all"
-      ? articles
-      : articles.filter((a) => a.category === activeCategory);
+  const filtered = activeCategory === "all" ? articles : articles.filter((a) => a.category === activeCategory);
+  const catLabel = (c: string) => t.insightsPage.categories[c as keyof typeof t.insightsPage.categories] || c;
+
+  // Preview dialog: focus management + Escape
+  useEffect(() => {
+    if (!previewArticle) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewArticle(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      lastTrigger.current?.focus();
+    };
+  }, [previewArticle]);
 
   return (
-    <Layout>
+    <Layout bleed>
       <SEOHead
         title="Legal Insights & Guides | IP, AI & Technology Law | HY Law Offices"
         description="Practical guides on intellectual property, AI and copyright law, trademark strategy, and technology law in Israel. Written for founders, creators, and technology businesses."
@@ -37,167 +53,179 @@ const Insights = () => {
         descriptionHe="מדריכים מעשיים בנושאי קניין רוחני, AI וזכויות יוצרים, אסטרטגיית סימני מסחר ודיני טכנולוגיה בישראל. כתוב ליזמים, יוצרים ועסקים טכנולוגיים."
       />
 
-      {/* Hero */}
-      <section className="py-28 bg-section-alt">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 h-px bg-accent" />
-              <span className="text-accent text-xs font-semibold tracking-[0.3em] uppercase">
-                {t.insightsPage.badge}
-              </span>
-              <div className="w-12 h-px bg-accent" />
+      {/* ═══ Stage ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background" aria-labelledby="insights-title">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 80% 20%, hsl(var(--signal) / 0.07), transparent 70%)" }} />
+          <div className="grid-floor" />
+        </div>
+        <div className="container relative pt-40 md:pt-48 pb-16 md:pb-20">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="eyebrow enter mb-8">{t.insightsPage.badge}</p>
+              <h1 id="insights-title" className="display-xl text-foreground enter" style={{ ["--d" as string]: 1 }}>
+                {t.insightsPage.h1}
+              </h1>
             </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6 tracking-tight">
-              {t.insightsPage.h1}
-            </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="lg:col-span-4 lede enter" style={{ ["--d" as string]: 2 }}>
               {t.insightsPage.sub}
             </p>
           </div>
+
+          {/* Featured guides */}
+          {lead && (
+            <div className="mt-16 md:mt-20">
+              <h2 className="eyebrow no-rule mb-6 font-ui">{t.insightsPage.pillarHeading}</h2>
+              <div className="grid gap-5 lg:grid-cols-12">
+                <Link
+                  to={localePath(`/insights/${lead.slug}`)}
+                  className="panel panel-float group lg:col-span-7 flex flex-col p-8 md:p-12 min-h-[20rem]"
+                  data-reveal
+                >
+                  <span className="flex items-center justify-between gap-4 text-[0.78rem]">
+                    <span className="text-accent">{catLabel(lead.category)}</span>
+                    <span className="text-muted-foreground">{lead.date}</span>
+                  </span>
+                  <h3 className="mt-10 font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.1] text-foreground">{lead.title}</h3>
+                  <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground line-clamp-3">{lead.excerpt}</p>
+                  <span className="mt-auto pt-10 inline-flex items-center gap-2 text-[0.9rem] text-foreground">
+                    {t.insightsPage.readGuide}
+                    <DirectionalIcon size={15} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </Link>
+                <div className="lg:col-span-5 grid gap-5">
+                  {restFeatured.map((article, i) => (
+                    <Link
+                      key={article.title}
+                      to={localePath(`/insights/${article.slug}`)}
+                      className="panel panel-float group flex flex-col p-7 md:p-8"
+                      data-reveal
+                      style={{ ["--d" as string]: i + 1 }}
+                    >
+                      <span className="flex items-center justify-between gap-4 text-[0.75rem]">
+                        <span className="text-accent">{catLabel(article.category)}</span>
+                        <span className="text-muted-foreground">{article.date}</span>
+                      </span>
+                      <h3 className="mt-6 font-display text-[1.4rem] leading-snug text-foreground">{article.title}</h3>
+                      <span className="mt-auto pt-6 inline-flex items-center gap-2 text-[0.85rem] text-foreground">
+                        {t.insightsPage.readGuide}
+                        <DirectionalIcon size={14} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="py-20">
+      {/* ═══ Library ═══ */}
+      <section className="py-20 md:py-28" aria-labelledby="library-heading">
         <div className="container">
-          {/* Featured Pillar Guides */}
-          <div className="mb-20">
-            <h2 className="text-xl font-display font-semibold text-foreground mb-8 text-center">
-              {t.insightsPage.pillarHeading}
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 id="library-heading" className="section-h2 text-foreground">
+              {isHe ? "כל המאמרים" : "All articles"}
+              <span className="ms-3 font-mono text-[0.85rem] text-muted-foreground align-middle">{filtered.length}</span>
             </h2>
-            <div className="grid md:grid-cols-3 gap-px bg-border">
-              {pillarArticles.slice(0, 3).map((article) => (
-                <Link
-                  key={article.title}
-                  to={localePath(`/insights/${article.slug}`)}
-                  className="bg-primary p-8 flex flex-col hover:bg-primary/90 transition-colors"
-                >
-                  <span className="text-[11px] font-semibold text-accent tracking-[0.2em] uppercase">
-                    {t.insightsPage.categories[article.category] || article.category}
-                  </span>
-                  <h3 className="font-display text-base font-semibold text-primary-foreground mt-3 mb-4 leading-snug flex-1">
-                    {article.title}
-                  </h3>
-                  <span className="inline-flex items-center gap-1 text-xs text-accent font-medium tracking-wide">
-                    {t.insightsPage.readGuide} <DirectionalIcon size={12} />
-                  </span>
-                </Link>
-              ))}
-            </div>
           </div>
 
-          {/* Category Filters */}
-          <div className="flex flex-wrap gap-2 mb-10 justify-center" role="tablist" aria-label="Article categories">
-            <button
-              onClick={() => setActiveCategory("all")}
-              role="tab"
-              aria-selected={activeCategory === "all"}
-              className={`px-5 py-2.5 text-xs font-medium tracking-wide transition-all ${
-                activeCategory === "all"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-background border border-border text-muted-foreground hover:text-foreground hover:border-foreground/20"
-              }`}
-            >
-              {t.insightsPage.filterAll}
-            </button>
-            {CATEGORY_KEYS.map((key) => (
-              <button
-                key={key}
-                onClick={() => setActiveCategory(key)}
-                role="tab"
-                aria-selected={activeCategory === key}
-                className={`px-5 py-2.5 text-xs font-medium tracking-wide transition-all ${
-                  activeCategory === key
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-background border border-border text-muted-foreground hover:text-foreground hover:border-foreground/20"
-                }`}
-              >
-                {t.insightsPage.categories[key]}
-              </button>
-            ))}
-          </div>
-
-          {/* Articles Grid */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {filtered.map((article) => {
-              const isPillar = article.pillar && article.slug;
-              const CardWrapper = isPillar ? Link : "button";
-              const cardProps = isPillar
-                ? { to: localePath(`/insights/${article.slug}`) }
-                : { onClick: () => setPreviewArticle(article), type: "button" as const };
-
+          {/* Category filters */}
+          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={isHe ? "סינון לפי קטגוריה" : "Filter by category"}>
+            {(["all", ...CATEGORY_KEYS] as const).map((key) => {
+              const active = activeCategory === key;
               return (
-                <CardWrapper
-                  key={article.title}
-                  {...(cardProps as any)}
-                  className="group bg-background border border-border p-8 md:p-10 hover:border-accent/40 transition-all duration-300 flex flex-col text-start"
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setActiveCategory(key)}
+                  aria-pressed={active}
+                  className={`rounded-full px-4 py-2 text-[0.8rem] transition-all duration-200 border ${
+                    active
+                      ? "border-accent bg-accent text-accent-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  }`}
                 >
-                  <div className="flex items-center gap-3 mb-5">
-                    <span className="text-[11px] font-semibold text-accent tracking-[0.2em] uppercase">
-                      {t.insightsPage.categories[article.category] || article.category}
-                    </span>
-                    <span className="w-1 h-1 bg-border rounded-full" />
-                    <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <Calendar size={11} aria-hidden="true" /> {article.date}
-                    </span>
-                  </div>
-                  <h2 className="font-display text-xl font-semibold text-foreground mb-3 group-hover:text-accent transition-colors leading-snug">
-                    {article.title}
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                    {article.excerpt}
-                  </p>
-                  <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-accent tracking-wide group-hover:gap-2 transition-all self-start">
-                    {t.insightsPage.readMore} <DirectionalIcon size={12} />
-                  </span>
-                </CardWrapper>
+                  {key === "all" ? t.insightsPage.filterAll : t.insightsPage.categories[key]}
+                </button>
               );
             })}
           </div>
 
-          {/* Disclaimer */}
-          <p className="mt-16 text-xs text-muted-foreground text-center max-w-2xl mx-auto leading-relaxed">
-            {t.insightsPage.disclaimer}
-          </p>
+          {/* Articles */}
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+            {filtered.map((article, i) => {
+              const isPillar = article.pillar && article.slug;
+              const inner = (
+                <>
+                  <span className="flex items-center justify-between gap-3 text-[0.75rem]">
+                    <span className="text-accent">{catLabel(article.category)}</span>
+                    <span className="text-muted-foreground">{article.date}</span>
+                  </span>
+                  <span className="mt-6 block font-display text-[1.35rem] leading-snug text-foreground">{article.title}</span>
+                  <span className="mt-3 block text-[0.88rem] leading-relaxed text-muted-foreground line-clamp-3 flex-1">{article.excerpt}</span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-[0.82rem] text-foreground self-start">
+                    {isPillar ? t.insightsPage.readMore : isHe ? "תקציר" : "Summary"}
+                    <DirectionalIcon size={13} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </>
+              );
+              const cls = "panel panel-float group flex h-full w-full flex-col p-7 text-start";
+              return (
+                <li key={article.title} data-reveal="fade" style={{ ["--d" as string]: i % 3 }}>
+                  {isPillar ? (
+                    <Link to={localePath(`/insights/${article.slug}`)} className={cls}>
+                      {inner}
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className={cls}
+                      aria-haspopup="dialog"
+                      onClick={(e) => {
+                        lastTrigger.current = e.currentTarget;
+                        setPreviewArticle(article);
+                      }}
+                    >
+                      {inner}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="mt-16 text-xs text-muted-foreground max-w-2xl leading-relaxed">{t.insightsPage.disclaimer}</p>
         </div>
       </section>
 
-      {/* Article Preview Modal */}
+      {/* ═══ Preview dialog ═══ */}
       {previewArticle && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={() => setPreviewArticle(null)}
-        >
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setPreviewArticle(null)}>
           <div
-            className="bg-background border border-border max-w-lg w-full p-8 md:p-10 relative shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="preview-title"
+            className="panel relative w-full max-w-lg p-8 md:p-10 bg-background"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeRef}
               onClick={() => setPreviewArticle(null)}
-              className="absolute top-4 end-4 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Close"
+              className="absolute top-4 end-4 flex h-9 w-9 items-center justify-center rounded-full border border-foreground/15 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label={isHe ? "סגירה" : "Close"}
             >
-              <X size={20} />
+              <X size={16} />
             </button>
-            <span className="text-[11px] font-semibold text-accent tracking-[0.2em] uppercase">
-              {t.insightsPage.categories[previewArticle.category] || previewArticle.category}
-            </span>
-            <h3 className="font-display text-xl font-semibold text-foreground mt-3 mb-4 leading-snug">
+            <span className="text-[0.78rem] text-accent">{catLabel(previewArticle.category)}</span>
+            <h3 id="preview-title" className="font-display text-[1.6rem] leading-snug text-foreground mt-3 mb-4">
               {previewArticle.title}
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-              {previewArticle.excerpt}
-            </p>
-            <div className="p-4 bg-section-alt border border-border text-center">
-              <p className="text-sm text-muted-foreground">
-                {lang === "he" ? "המאמר המלא יפורסם בקרוב." : "Full article coming soon."}
-              </p>
-              <Link
-                to={localePath("/contact")}
-                className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-accent hover:underline"
-                onClick={() => setPreviewArticle(null)}
-              >
-                {lang === "he" ? "צרו קשר לייעוץ" : "Contact us for a consultation"} <DirectionalIcon size={14} />
+            <p className="text-[0.92rem] text-muted-foreground leading-relaxed mb-6">{previewArticle.excerpt}</p>
+            <div className="panel-quiet p-5 text-center">
+              <p className="text-sm text-muted-foreground">{isHe ? "המאמר המלא יפורסם בקרוב." : "Full article coming soon."}</p>
+              <Link to={localePath("/contact")} className="link-rule mt-3" onClick={() => setPreviewArticle(null)}>
+                {isHe ? "צרו קשר לייעוץ" : "Contact us for a consultation"} <DirectionalIcon size={14} />
               </Link>
             </div>
           </div>

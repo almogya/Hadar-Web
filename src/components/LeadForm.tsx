@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import { Loader2, Scale, CheckCircle2 } from "lucide-react";
+import { Loader2, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE } from "@/lib/emailConfig";
 import { trackLead, trackEvent } from "@/lib/analytics";
@@ -108,37 +108,32 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
     }
   };
 
-  const isNavy = variant === "navy";
-  const cardClasses = isNavy
-    ? "bg-[#0B1F3A] border border-white/10 text-white"
-    : "bg-background border border-border text-foreground";
-  const labelClasses = isNavy ? "text-white/70" : "text-muted-foreground";
-  const inputClasses = isNavy
-    ? "w-full px-4 py-3 rounded-md bg-white/[0.06] border text-white placeholder:text-white/35 text-sm focus:outline-none focus:border-accent transition-colors"
-    : "w-full px-4 py-3 rounded-md bg-background border text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:border-accent transition-colors";
-  const borderOk = isNavy ? "border-white/15" : "border-border";
-  const borderErr = "border-red-400";
+  const field = (key: "name" | "phone" | "email") => ({
+    "aria-invalid": errors[key] ? true : undefined,
+    "aria-describedby": errors[key] ? `lf-${key}-err-${source}` : undefined,
+  });
 
   if (status === "success") {
     return (
-      <div className={`rounded-2xl p-7 shadow-xl ${cardClasses} ${className}`} data-cta="hero-form-success">
-        <div className="flex flex-col items-center text-center gap-3 py-6">
-          <CheckCircle2 className="text-accent" size={40} strokeWidth={1.5} />
-          <p className={`text-[15px] leading-relaxed ${isNavy ? "text-white/85" : "text-foreground"}`}>{t.success}</p>
+      <div className={`panel p-8 ${className}`} data-cta="hero-form-success" role="status">
+        <div className="flex flex-col items-center text-center gap-4 py-8">
+          <CheckCircle2 className="text-accent" size={40} strokeWidth={1.3} aria-hidden="true" />
+          <p className="text-[15px] leading-relaxed text-foreground">{t.success}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={`rounded-2xl p-6 sm:p-7 shadow-xl ${cardClasses} ${className}`}>
-      <div className="flex items-center gap-2.5 mb-1">
-        <Scale className="text-accent shrink-0" size={20} strokeWidth={1.6} aria-hidden="true" />
-        <h2 className="font-display font-bold text-lg leading-tight">{t.heading}</h2>
-      </div>
-      {t.sub && <p className={`text-[13px] mb-5 leading-relaxed ${isNavy ? "text-white/60" : "text-muted-foreground"}`}>{t.sub}</p>}
+    <div className={`panel p-6 sm:p-8 ${className}`} data-variant={variant}>
+      <p className="eyebrow mb-4">
+        <span className="idx">→</span>
+        {isHe ? "פנייה מהירה" : "Quick inquiry"}
+      </p>
+      <h2 className="font-display text-[1.6rem] leading-tight text-foreground">{t.heading}</h2>
+      {t.sub && <p className="text-[0.875rem] mt-2 leading-relaxed text-muted-foreground">{t.sub}</p>}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         {/* Honeypot */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor={`lf-website-${source}`}>Website</label>
@@ -146,7 +141,7 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
         </div>
 
         <div>
-          <label htmlFor={`lf-name-${source}`} className={`block text-[11px] font-medium mb-1.5 ${labelClasses}`}>{t.name}</label>
+          <label htmlFor={`lf-name-${source}`} className="field-label">{t.name}</label>
           <input
             id={`lf-name-${source}`}
             type="text"
@@ -155,73 +150,74 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
             value={form.name}
             onFocus={onFirstInteraction}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className={`${inputClasses} ${errors.name ? borderErr : borderOk}`}
-            aria-invalid={!!errors.name}
-            aria-label={t.name}
+            className="field"
+            {...field("name")}
           />
-          {errors.name && <p className="text-red-400 text-[11px] mt-1">{t.errName}</p>}
+          {errors.name && <p id={`lf-name-err-${source}`} className="text-destructive text-[0.75rem] mt-1.5">{t.errName}</p>}
         </div>
 
-        <div>
-          <label htmlFor={`lf-phone-${source}`} className={`block text-[11px] font-medium mb-1.5 ${labelClasses}`}>{t.phone}</label>
-          <input
-            id={`lf-phone-${source}`}
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            maxLength={20}
-            value={form.phone}
-            onFocus={onFirstInteraction}
-            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className={`${inputClasses} ${errors.phone ? borderErr : borderOk}`}
-            aria-invalid={!!errors.phone}
-            aria-label={t.phone}
-            dir="ltr"
-          />
-          {errors.phone && <p className="text-red-400 text-[11px] mt-1">{t.errPhone}</p>}
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor={`lf-phone-${source}`} className="field-label">{t.phone}</label>
+            <input
+              id={`lf-phone-${source}`}
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              maxLength={20}
+              value={form.phone}
+              onFocus={onFirstInteraction}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              className={`field ${isHe ? "text-end" : ""}`}
+              {...field("phone")}
+              dir="ltr"
+            />
+            {errors.phone && <p id={`lf-phone-err-${source}`} className="text-destructive text-[0.75rem] mt-1.5">{t.errPhone}</p>}
+          </div>
+
+          <div>
+            <label htmlFor={`lf-email-${source}`} className="field-label">{t.email}</label>
+            <input
+              id={`lf-email-${source}`}
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              maxLength={255}
+              value={form.email}
+              onFocus={onFirstInteraction}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              className={`field ${isHe ? "text-end" : ""}`}
+              {...field("email")}
+              dir="ltr"
+            />
+            {errors.email && <p id={`lf-email-err-${source}`} className="text-destructive text-[0.75rem] mt-1.5">{t.errEmail}</p>}
+          </div>
         </div>
 
-        <div>
-          <label htmlFor={`lf-email-${source}`} className={`block text-[11px] font-medium mb-1.5 ${labelClasses}`}>{t.email}</label>
-          <input
-            id={`lf-email-${source}`}
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            maxLength={255}
-            value={form.email}
-            onFocus={onFirstInteraction}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className={`${inputClasses} ${errors.email ? borderErr : borderOk}`}
-            aria-invalid={!!errors.email}
-            aria-label={t.email}
-            dir="ltr"
-          />
-          {errors.email && <p className="text-red-400 text-[11px] mt-1">{t.errEmail}</p>}
-        </div>
-
-        <label className={`flex items-start gap-2.5 text-[11px] leading-relaxed cursor-pointer ${isNavy ? "text-white/55" : "text-muted-foreground"}`}>
+        <label className="flex items-start gap-3 text-[0.78rem] leading-relaxed cursor-pointer text-muted-foreground">
           <input
             type="checkbox"
             checked={form.consent}
             onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-            className="mt-0.5 shrink-0 accent-accent"
-            aria-invalid={!!errors.consent}
+            className="mt-1 w-4 h-4 shrink-0 accent-[hsl(var(--accent))]"
+            aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={errors.consent ? `lf-consent-err-${source}` : undefined}
           />
           <span>{t.consent}</span>
         </label>
-        {errors.consent && <p className="text-red-400 text-[11px] -mt-1">{t.errConsent}</p>}
+        {errors.consent && <p id={`lf-consent-err-${source}`} className="text-destructive text-[0.75rem] -mt-1">{t.errConsent}</p>}
 
         <button
           type="submit"
           disabled={status === "sending"}
           data-cta="hero-form-submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-accent text-[#081527] text-sm font-bold tracking-wide hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          className="btn btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {status === "sending" ? (<><Loader2 size={16} className="animate-spin" />{t.sending}</>) : t.submit}
+          {status === "sending" ? (<><Loader2 size={16} className="animate-spin" aria-hidden="true" />{t.sending}</>) : t.submit}
         </button>
 
-        {status === "error" && <p className="text-red-400 text-[12px] text-center" role="alert">{t.errGeneral}</p>}
+        {status === "error" && <p className="text-destructive text-[0.8rem] text-center" role="alert">{t.errGeneral}</p>}
+        <p className="text-[0.72rem] leading-relaxed text-muted-foreground">{t.micro}</p>
       </form>
     </div>
   );

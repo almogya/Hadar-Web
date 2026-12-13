@@ -32,36 +32,37 @@ const CookieBanner = () => {
     <div
       role="dialog"
       aria-label={isHe ? "הסכמה לעוגיות" : "Cookie consent"}
-      className="fixed bottom-0 inset-x-0 z-[200] bg-[#0d1e35] border-t border-white/10 shadow-2xl"
+      dir={isHe ? "rtl" : "ltr"}
+      className="theme-night fixed bottom-4 inset-x-4 md:inset-x-auto md:end-6 md:bottom-6 md:max-w-md z-[200] panel-glass bg-background/85"
     >
-      <div className="container py-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
-        <p className="text-[13px] text-white/70 leading-relaxed max-w-2xl">
+      <div className="p-5 flex flex-col gap-4">
+        <p className="text-[13px] text-foreground/75 leading-relaxed">
           {isHe ? (
             <>
               אנו משתמשים בעוגיות (Cookies) לצורך ניתוח תנועה ושיפור השירות.{" "}
-              <Link to={isHe ? "/he/privacy-policy" : "/en/privacy-policy"} className="underline text-white/90 hover:text-[#C9A227] transition-colors">
+              <Link to={isHe ? "/he/privacy-policy" : "/en/privacy-policy"} className="underline underline-offset-4 decoration-accent text-foreground hover:text-accent transition-colors">
                 מדיניות הפרטיות
               </Link>
             </>
           ) : (
             <>
               We use cookies to analyze traffic and improve our service.{" "}
-              <Link to="/en/privacy-policy" className="underline text-white/90 hover:text-[#C9A227] transition-colors">
+              <Link to="/en/privacy-policy" className="underline underline-offset-4 decoration-accent text-foreground hover:text-accent transition-colors">
                 Privacy Policy
               </Link>
             </>
           )}
         </p>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 justify-end">
           <button
             onClick={reject}
-            className="px-4 py-2 text-[13px] font-medium text-white/60 hover:text-white border border-white/20 hover:border-white/40 transition-colors"
+            className="btn btn-ghost btn-sm"
           >
             {isHe ? "דחה" : "Reject"}
           </button>
           <button
             onClick={accept}
-            className="px-5 py-2 text-[13px] font-semibold text-[#0d1e35] bg-[#C9A227] hover:bg-[#b8911f] transition-colors"
+            className="btn btn-primary btn-sm"
           >
             {isHe ? "קבל הכל" : "Accept All"}
           </button>

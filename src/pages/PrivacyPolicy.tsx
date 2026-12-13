@@ -15,12 +15,12 @@ const PrivacyPolicy = () => {
       />
       <section className="py-24">
         <div className="container max-w-3xl">
-          <h1 className="text-4xl font-display font-bold text-foreground mb-8">{t.privacyPolicy.h1}</h1>
+          <h1 className="page-h1 text-foreground mb-8">{t.privacyPolicy.h1}</h1>
           <p className="text-sm text-muted-foreground mb-8">{t.privacyPolicy.lastUpdated}</p>
-          <div className="space-y-6 text-muted-foreground leading-relaxed text-sm">
+          <div className="prose-hy">
             {t.privacyPolicy.sections.map((s) => (
               <div key={s.heading}>
-                <h2 className="text-xl font-display font-semibold text-foreground mb-2">{s.heading}</h2>
+                <h2 className="!mt-10 mb-2">{s.heading}</h2>
                 <p>{s.body}</p>
               </div>
             ))}

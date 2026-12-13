@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Head } from "vite-react-ssg";
-import logo from "@/assets/logo.png";
+import Folio from "@/components/hy/Folio";
 
 const LanguageSelector = () => {
   const navigate = useNavigate();
@@ -19,10 +19,7 @@ const LanguageSelector = () => {
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col items-center justify-center"
-      style={{ backgroundColor: "#0B1F3A" }}
-    >
+    <div className="theme-night dark relative min-h-[100svh] overflow-hidden bg-background text-foreground flex flex-col">
       <Head>
         <title>HY Law Offices — Hadar Yatzkan | IP, Internet & Defamation Law, Israel</title>
         <meta name="description" content="HY Law Offices — Adv. Hadar Yatzkan. Boutique intellectual property, internet, defamation, and technology law firm in Givatayim, Israel. Choose your language." />
@@ -31,98 +28,54 @@ const LanguageSelector = () => {
         <link rel="alternate" hrefLang="en" href="https://ai-lawyer.co.il/en" />
         <link rel="alternate" hrefLang="x-default" href="https://ai-lawyer.co.il/" />
       </Head>
-      {/* Centered lockup */}
-      <div className="flex flex-col items-center text-center px-8 max-w-lg">
-        {/* Logo */}
-        <img
-          src={logo}
-          alt="HY Law Offices"
-          className="h-20 w-20 object-contain mb-8 opacity-90"
-        />
 
-        {/* Firm name */}
-        <h1
-          className="font-bold tracking-tight leading-tight mb-2"
-          style={{ color: "#F7F8FA", fontSize: "clamp(1.75rem, 4vw, 2.5rem)", fontFamily: '"Playfair Display", Georgia, serif', letterSpacing: "0.06em" }}
-        >
-          HY Law Offices
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0" style={{ background: "radial-gradient(55% 55% at 50% 35%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
+        <div className="grid-floor" />
+      </div>
+
+      <main className="relative flex-1 flex flex-col items-center justify-center px-6 py-16 text-center">
+        <Folio compact className="w-[13rem] sm:w-[15rem] mb-6 enter" />
+
+        <h1 className="enter" style={{ ["--d" as string]: 1 }}>
+          <span className="block font-display text-[clamp(2.4rem,6vw,3.6rem)] leading-none text-foreground" lang="en">
+            HY Law Offices
+          </span>
+          <span className="mt-3 block font-mono text-[0.72rem] uppercase tracking-[0.22em] text-muted-foreground" lang="en">
+            Hadar Yatzkan, Adv.
+          </span>
         </h1>
 
-        {/* Gold accent rule */}
-        <div style={{ width: "40px", height: "2px", backgroundColor: "#C9A227", margin: "16px auto 20px" }} />
+        <div className="mt-8 flex flex-col items-center gap-1.5 enter" style={{ ["--d" as string]: 2 }}>
+          <p className="text-[0.85rem] tracking-[0.08em] text-silver" lang="en">
+            Intellectual Property <span className="text-accent">·</span> Internet <span className="text-accent">·</span> Defamation
+          </p>
+          <p className="text-[0.85rem] text-muted-foreground" dir="rtl" lang="he">
+            קניין רוחני <span className="text-accent">·</span> אינטרנט <span className="text-accent">·</span> לשון הרע
+          </p>
+        </div>
 
-        {/* Bilingual tagline */}
-        <p
-          className="font-body mb-1"
-          style={{ color: "rgba(247,248,250,0.65)", fontSize: "13px", letterSpacing: "0.12em" }}
-        >
-          Intellectual Property | Internet | Defamation
-        </p>
-        <p
-          className="font-body mb-14"
-          dir="rtl"
-          lang="he"
-          style={{ color: "rgba(247,248,250,0.4)", fontSize: "12px", letterSpacing: "0.06em" }}
-        >
-          קניין רוחני <span style={{ color: "#C9A227" }}>•</span> אינטרנט <span style={{ color: "#C9A227" }}>•</span> לשון הרע
-        </p>
-
-        {/* Language buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-          <Link
-            to="/en"
-            onClick={() => choose("en")}
-            className="group relative overflow-hidden flex items-center justify-center gap-3 px-14 py-4 font-semibold text-sm tracking-widest uppercase transition-all duration-300"
-            style={{
-              border: "1px solid rgba(247,248,250,0.2)",
-              color: "#F7F8FA",
-              minWidth: "180px",
-            }}
-            lang="en"
-          >
-            <span
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{ backgroundColor: "#1F4B7A" }}
-            />
-            <span className="relative z-10">English</span>
+        <div className="mt-12 flex flex-col sm:flex-row gap-3 w-full max-w-sm sm:max-w-none sm:w-auto enter" style={{ ["--d" as string]: 3 }}>
+          <Link to="/he" onClick={() => choose("he")} className="btn btn-primary min-w-[11rem]" dir="rtl" lang="he">
+            עברית
           </Link>
-
-          <Link
-            to="/he"
-            onClick={() => choose("he")}
-            className="group relative overflow-hidden flex items-center justify-center gap-3 px-14 py-4 font-semibold text-sm tracking-widest uppercase transition-all duration-300"
-            style={{
-              border: "1px solid rgba(247,248,250,0.2)",
-              color: "#F7F8FA",
-              minWidth: "180px",
-            }}
-            dir="rtl"
-            lang="he"
-          >
-            <span
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{ backgroundColor: "#1F4B7A" }}
-            />
-            <span className="relative z-10">עברית</span>
+          <Link to="/en" onClick={() => choose("en")} className="btn btn-ghost min-w-[11rem]" lang="en">
+            English
           </Link>
         </div>
-      </div>
+      </main>
 
-      {/* Footer */}
-      <div
-        className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-6 text-[11px]"
-        style={{ color: "rgba(247,248,250,0.25)" }}
-      >
-        <Link to="/en/privacy-policy" className="hover:opacity-60 transition-opacity">
+      <footer className="relative pb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-6 text-[0.72rem] text-muted-foreground">
+        <Link to="/en/privacy-policy" className="hover:text-foreground transition-colors">
           Privacy Policy
         </Link>
-        <span>·</span>
-        <Link to="/he/disclaimer" className="hover:opacity-60 transition-opacity" dir="rtl">
+        <span aria-hidden="true">·</span>
+        <Link to="/he/disclaimer" className="hover:text-foreground transition-colors" dir="rtl" lang="he">
           הבהרה משפטית
         </Link>
-        <span>·</span>
+        <span aria-hidden="true">·</span>
         <span>© {new Date().getFullYear()} HY Law Offices</span>
-      </div>
+      </footer>
     </div>
   );
 };

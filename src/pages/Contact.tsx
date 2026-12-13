@@ -56,10 +56,10 @@ const Contact = () => {
   };
 
   const inputClasses =
-    "w-full px-4 py-3.5 border border-border bg-background text-foreground text-sm focus:outline-none focus:border-accent transition-colors placeholder:text-muted-foreground/50";
+    "field";
 
   return (
-    <Layout>
+    <Layout bleed>
       <SEOHead
         title="Contact HY Law Offices | Hadar Yatzkan, Givatayim"
         description="Contact Adv. Hadar Yatzkan — HY Law Offices in Givatayim, Israel — on intellectual property, internet defamation, copyright, trademarks, and technology law."
@@ -67,20 +67,18 @@ const Contact = () => {
         descriptionHe="יצירת קשר עם עו״ד הדר יצקן — משרד עורכי דין בגבעתיים — בנושאי קניין רוחני, לשון הרע באינטרנט, זכויות יוצרים, סימני מסחר ודיני טכנולוגיה."
       />
       {/* Hero */}
-      <section className="py-28 bg-section-alt">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 h-px bg-accent" />
-              <span className="text-accent text-xs font-semibold tracking-[0.3em] uppercase">
-                {t.contact.badge}
-              </span>
-              <div className="w-12 h-px bg-accent" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6 tracking-tight">
+      <section className="theme-night relative overflow-hidden bg-background">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 70% 30%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
+          <div className="grid-floor" />
+        </div>
+        <div className="container relative pt-40 md:pt-48 pb-20 md:pb-24">
+          <div className="max-w-3xl">
+            <p className="eyebrow enter mb-8">{t.contact.badge}</p>
+            <h1 className="display-l text-foreground mb-6 enter" style={{ ["--d" as string]: 1 }}>
               {t.contact.h1}
             </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="lede enter" style={{ ["--d" as string]: 2 }}>
               {t.contact.sub}
             </p>
           </div>
@@ -88,14 +86,15 @@ const Contact = () => {
       </section>
 
       {/* Contact Details + Form */}
-      <section className="py-20">
+      <section className="py-20 md:py-28">
         <div className="container">
-          <div className="grid lg:grid-cols-12 gap-16">
+          <div className="grid lg:grid-cols-12 gap-14 lg:gap-16">
             {/* Contact Details */}
             <div className="lg:col-span-5 lg:order-2">
-              <div className="space-y-10">
+              <div className="lg:sticky lg:top-28">
+              <div className="space-y-8">
                 <div className="flex items-start gap-5">
-                  <div className="w-12 h-12 flex items-center justify-center border border-accent/30 shrink-0">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full border border-foreground/15 shrink-0">
                     <MapPin className="text-accent" size={20} strokeWidth={1.5} />
                   </div>
                   <div>
@@ -108,7 +107,7 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
-                  <div className="w-12 h-12 flex items-center justify-center border border-accent/30 shrink-0">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full border border-foreground/15 shrink-0">
                     <Mail className="text-accent" size={20} strokeWidth={1.5} />
                   </div>
                   <div>
@@ -124,7 +123,7 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="flex items-start gap-5">
-                  <div className="w-12 h-12 flex items-center justify-center border border-accent/30 shrink-0">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full border border-foreground/15 shrink-0">
                     <Phone className="text-accent" size={20} strokeWidth={1.5} />
                   </div>
                   <div>
@@ -141,24 +140,25 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="mt-12 text-xs text-muted-foreground leading-relaxed p-5 border border-border bg-section-alt">
+              <div className="panel-quiet mt-12 text-xs text-muted-foreground leading-relaxed p-5">
                 <strong className="text-foreground">{t.contact.privacyLabel}</strong>{" "}
                 {t.contact.privacyNotice}
+              </div>
               </div>
             </div>
 
             {/* Form */}
             <div className="lg:col-span-7 lg:order-1">
-              <div className="bg-section-alt p-8 md:p-12 border border-border">
+              <div className="panel p-7 md:p-12">
                 {/* Trust strip */}
                 <div className="flex flex-wrap gap-4 mb-8 pb-8 border-b border-border">
                   {[
                     lang === "he" ? "✓ מענה מיידי" : "✓ Reply within 24 hours",
                   ].map((item) => (
-                    <span key={item} className="text-xs font-semibold text-accent tracking-wide">{item}</span>
+                    <span key={item} className="chip chip-dot">{item.replace(/^✓\s*/, "")}</span>
                   ))}
                 </div>
-                <h2 className="font-display text-2xl font-semibold text-foreground mb-2">
+                <h2 className="font-display text-[2rem] leading-tight text-foreground mb-2">
                   {t.contact.formHeading}
                 </h2>
                 <p className="text-sm text-muted-foreground mb-8">{t.contact.formSub}</p>
@@ -179,7 +179,7 @@ const Contact = () => {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="name" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                      <label htmlFor="name" className="field-label">
                         {t.contact.nameLabel}
                       </label>
                       <input
@@ -194,7 +194,7 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                      <label htmlFor="email" className="field-label">
                         {t.contact.emailFieldLabel}
                       </label>
                       <input
@@ -212,7 +212,7 @@ const Contact = () => {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="phone" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                      <label htmlFor="phone" className="field-label">
                         {t.contact.phoneFieldLabel}
                       </label>
                       <input
@@ -226,7 +226,7 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="company" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                      <label htmlFor="company" className="field-label">
                         {t.contact.companyLabel}
                       </label>
                       <input
@@ -242,7 +242,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="matterType" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                    <label htmlFor="matterType" className="field-label">
                       {t.contact.matterLabel}
                     </label>
                     <select
@@ -259,7 +259,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-xs font-medium text-foreground mb-2 tracking-wide uppercase">
+                    <label htmlFor="message" className="field-label">
                       {t.contact.messageLabel}
                     </label>
                     <textarea
@@ -275,7 +275,7 @@ const Contact = () => {
                   </div>
 
                   {/* Section 11 inline privacy notice */}
-                  <div className="text-xs text-muted-foreground leading-relaxed p-4 border border-border bg-background space-y-1.5">
+                  <div className="text-xs text-muted-foreground leading-relaxed p-4 rounded-xl border border-border bg-background/60 space-y-1.5">
                     <p className="font-semibold text-foreground">{lang === "he" ? "הודעת פרטיות (סעיף 11)" : "Privacy Notice"}</p>
                     <p>{lang === "he"
                       ? "בעל מאגר המידע: עו\"ד הדר יצקן, ויצמן 46, גבעתיים. מסירת השם והדוא\"ל נדרשת למענה לפנייה; שאר השדות רצוניים. המידע ישמש אך ורק לטיפול בפנייתכם ולמתן שירותים משפטיים. המידע מועבר לשירות EmailJS לצורך משלוח מאובטח. יש לכם זכות לעיין, לתקן ולמחוק את המידע — פנו ל: Hadar@ai-lawyer.co.il."
@@ -299,7 +299,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-sm font-semibold tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {submitting ? (
                       <>

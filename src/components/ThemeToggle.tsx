@@ -1,28 +1,41 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
+/**
+ * Night / Paper switch. Both icons are always rendered and swapped with CSS
+ * (`dark:`), so the statically generated HTML matches the client render and
+ * hydration never mismatches, whatever theme the init script chose.
+ */
 const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
+  const { lang } = useLanguage();
   const [mounted, setMounted] = useState(false);
+  const isHe = lang === "he";
 
   useEffect(() => { setMounted(true); }, []);
 
-  // Before next-themes hydrates, read the class our init script already set on <html>.
-  // This avoids a disabled/grayed-out button and matches the visible theme.
   const isDark = mounted
     ? resolvedTheme === "dark"
     : typeof document !== "undefined" && document.documentElement.classList.contains("dark");
 
+  const label = !mounted
+    ? (isHe ? "החלפת תצוגה בהירה / כהה" : "Toggle light / dark mode")
+    : isDark
+      ? (isHe ? "מעבר לתצוגה בהירה" : "Switch to light mode")
+      : (isHe ? "מעבר לתצוגה כהה" : "Switch to dark mode");
+
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      // suppressHydrationWarning because icon may differ between SSG HTML and client DOM
-      suppressHydrationWarning
-      className="inline-flex items-center justify-center w-9 h-9 text-muted-foreground hover:text-foreground border border-border hover:border-foreground/20 transition-all"
+      aria-label={label}
+      title={label}
+      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-foreground/15 text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
     >
-      {isDark ? <Sun size={16} /> : <Moon size={16} />}
+      <Sun size={15} strokeWidth={1.6} className="hidden dark:block" aria-hidden="true" />
+      <Moon size={15} strokeWidth={1.6} className="block dark:hidden" aria-hidden="true" />
     </button>
   );
 };

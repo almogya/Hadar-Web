@@ -44,16 +44,12 @@ const Trademarks = () => {
         <p>{isHe ? "אנו מספקים ייעוץ מקיף בסימני מסחר הכולל חיפוש, הגשה, ניהול ואכיפה. הגישה שלנו מותאמת ליעדים העסקיים של כל לקוח." : "We provide comprehensive trademark counsel spanning search, filing, management, and enforcement. Our approach is tailored to each client's business goals and growth trajectory."}</p>
       </div>
 
-      <div className="py-8 border-y border-border bg-background flex flex-wrap items-center justify-between gap-5 md:flex-row flex-col md:items-center items-center md:text-start text-center">
+      <div className="py-8 border-y border-border flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-start">
         <p className="text-lg font-display font-semibold text-foreground">
           {isHe ? "כל עסק צריך הגנה על המוניטין שלו, אנחנו כאן לעזור לכם בזה." : "Every business needs to protect its reputation — we're here to help."}
         </p>
-        <Link
-          to={localePath("/contact")}
-          className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold tracking-wide transition-all duration-200 hover:opacity-90"
-          style={{ backgroundColor: "#091A30", color: "#ffffff" }}
-        >
-          {isHe ? "שלחו פנייה לעורך דין" : "Send a message to the attorney"} <DirectionalIcon size={14} />
+        <Link to={localePath("/contact")} className="btn btn-primary shrink-0">
+          {isHe ? "שלחו פנייה לעורך דין" : "Send a message to the attorney"} <DirectionalIcon size={14} className="dir-icon" />
         </Link>
       </div>
     </PracticeAreaLayout>

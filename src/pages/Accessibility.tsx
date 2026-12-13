@@ -20,13 +20,13 @@ const Accessibility = () => {
         <div className="container max-w-3xl">
           {/* Header */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-px bg-accent" />
-            <span className="text-accent text-[11px] font-semibold tracking-[0.35em] uppercase">
+            
+            <span className="eyebrow">
               {isHe ? "נגישות" : "Accessibility"}
             </span>
           </div>
 
-          <h1 className="text-4xl font-display font-bold text-foreground mb-3">
+          <h1 className="page-h1 text-foreground mb-3">
             {t.accessibility.h1}
           </h1>
           <p className="text-sm text-muted-foreground mb-10">
@@ -38,7 +38,7 @@ const Accessibility = () => {
             <p className="text-base">{t.accessibility.intro}</p>
 
             {/* Accessibility Tools on This Site */}
-            <div className="bg-section-alt border border-border p-6">
+            <div className="panel p-6">
               <h2 className="text-lg font-display font-semibold text-foreground mb-3">
                 {isHe ? "כלי הנגישות באתר" : "Accessibility Tools on This Site"}
               </h2>

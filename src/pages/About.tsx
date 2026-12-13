@@ -5,9 +5,11 @@ import headshotImg from "@/assets/attorney-headshot.jpg";
 import officeImg from "@/assets/hero-office.jpg";
 import { Link } from "react-router-dom";
 import DirectionalIcon from "@/components/DirectionalIcon";
+import SectionHeader from "@/components/hy/SectionHeader";
 
 const About = () => {
   const { t, localePath, lang } = useLanguage();
+  const isHe = lang === "he";
 
   const attorneySchema = {
     "@context": "https://schema.org",
@@ -45,8 +47,14 @@ const About = () => {
     },
   };
 
+  const stats = [
+    { n: isHe ? "ניסיון מוכח" : "Proven Experience", label: isHe ? "במשרדים המובילים בשוק" : "At Top Law Firms" },
+    { n: isHe ? "התנהלות מול החברות הגדולות במשק" : "Dealing with the world's largest companies", label: "Google, Meta, Amazon ועוד" },
+    { n: "LL.M", label: isHe ? "תואר שני במשפט וטכנולוגיה — אוניברסיטת חיפה" : "LL.M. in Law & Technology — University of Haifa" },
+  ];
+
   return (
-    <Layout>
+    <Layout bleed>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(attorneySchema) }} />
       <SEOHead
         title="About Hadar Yatzkan | IP Attorney with Google, Meta & Amazon Experience | Israel"
@@ -55,97 +63,136 @@ const About = () => {
         descriptionHe="הדר יצקן — עורך דין לקניין רוחני וטכנולוגיה ב-HY Law Offices. LL.M בדין וטכנולוגיה. ניסיון ישיר מול גוגל, מטא ואמזון. גבעתיים, ישראל."
       />
 
-      {/* Hero */}
-      <section className="py-24 md:py-32 bg-section-alt">
-        <div className="container">
-          <div className="grid lg:grid-cols-12 gap-16 items-center">
+      {/* ═══ Stage ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background" aria-labelledby="about-title">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute inset-0" style={{ background: "radial-gradient(45% 55% at 25% 40%, hsl(var(--signal) / 0.07), transparent 70%)" }} />
+          <div className="grid-floor" />
+        </div>
+        <div className="container relative pt-36 md:pt-44 pb-20 md:pb-28">
+          <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-px bg-accent" />
-                <span className="text-accent text-[11px] font-semibold tracking-[0.35em] uppercase">{t.about.badge}</span>
+              <p className="eyebrow enter mb-8">{t.about.badge}</p>
+              <h1 id="about-title" className="display-l text-foreground enter" style={{ ["--d" as string]: 1 }}>
+                {t.about.h1}
+              </h1>
+              <p className="lede mt-8 max-w-2xl enter" style={{ ["--d" as string]: 2 }}>
+                {t.about.sub}
+              </p>
+            </div>
+            <div className="lg:col-span-5 enter" style={{ ["--d" as string]: 2 }}>
+              <div className="relative mx-auto max-w-sm">
+                <div className="absolute inset-0 translate-x-5 translate-y-5 rtl:-translate-x-5 rounded-[1.5rem] border border-accent/40" aria-hidden="true" />
+                <div className="panel relative overflow-hidden rounded-[1.5rem] p-2">
+                  <img
+                    src={headshotImg}
+                    alt="Hadar Yatzkan"
+                    className="aspect-[3/4] w-full rounded-[1.1rem] object-cover object-top"
+                  />
+                </div>
               </div>
-              <h1 className="page-h1 font-display font-bold text-foreground leading-tight mb-6">{t.about.h1}</h1>
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed">{t.about.sub}</p>
-              <div className="space-y-5 text-muted-foreground leading-[1.8] text-[15px]">
+            </div>
+          </div>
+
+          {/* Credentials rail */}
+          <dl className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+            {stats.map((s, i) => (
+              <div key={s.label} className="bg-background/80 px-5 py-5 flex items-baseline gap-4">
+                <span className="font-mono text-[0.7rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <dt className="text-[0.95rem] text-foreground">{s.n}</dt>
+                  <dd className="text-[0.8rem] text-muted-foreground mt-0.5">{s.label}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ═══ Bio ═══ */}
+      <section className="relative py-24 md:py-32">
+        <div className="container">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-32" data-reveal>
+                <p className="eyebrow mb-6">
+                  <span className="idx">01</span>
+                  {isHe ? "פרופיל" : "Profile"}
+                </p>
+                <p className="font-display text-[1.6rem] leading-snug text-foreground">{t.founder.name}</p>
+                <p className="mt-1 text-[0.9rem] text-muted-foreground">{t.founder.title}</p>
+              </div>
+            </div>
+            <div className="lg:col-span-8">
+              <div className="prose-hy" data-reveal>
                 {t.about.bio.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
-
-            </div>
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative">
-                <div className="w-full max-w-sm aspect-[3/4] overflow-hidden shadow-2xl">
-                  <img src={headshotImg} alt="Hadar Yatzkan" className="w-full h-full object-cover object-top" />
-                </div>
-                <div className="absolute -bottom-4 -end-4 w-full max-w-sm aspect-[3/4] border-2 border-accent/40 -z-10" />
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Strip */}
-      <section className="py-8 bg-primary border-y border-primary-foreground/10">
+      {/* ═══ Office ═══ */}
+      <section className="relative">
         <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center max-w-3xl mx-auto">
-            {[
-              { n: lang === "he" ? "ניסיון מוכח" : "Proven Experience", label: lang === "he" ? "במשרדים המובילים בשוק" : "At Top Law Firms", small: true },
-              { n: lang === "he" ? "התנהלות מול החברות הגדולות במשק" : "Dealing with the world's largest companies", label: "Google, Meta, Amazon ועוד", small: true },
-              { n: "LL.M", label: lang === "he" ? "תואר שני במשפט וטכנולוגיה — אוניברסיטת חיפה" : "LL.M. in Law & Technology — University of Haifa" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className={`font-display font-bold text-primary-foreground leading-tight ${stat.small ? "text-base" : "text-3xl"} whitespace-pre-line`}>{stat.n}</p>
-                <p className="text-xs text-primary-foreground/50 mt-1">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+          <figure className="panel relative overflow-hidden rounded-[1.5rem] p-2" data-reveal="rise-lg">
+            <img
+              src={officeImg}
+              alt={isHe ? "משרד HY Law Offices, גבעתיים" : "HY Law Offices, Givatayim"}
+              className="h-56 md:h-96 w-full rounded-[1.1rem] object-cover object-[50%_65%]"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
-      {/* Office Image Banner */}
-      <section className="relative h-56 md:h-80 overflow-hidden">
-        <img src={officeImg} alt={lang === "he" ? "משרד HY Law Offices, גבעתיים" : "HY Law Offices, Givatayim"} className="w-full h-full object-cover object-[50%_65%]" loading="lazy" />
-        <div className="absolute inset-0 bg-primary/40" />
-      </section>
-
-      {/* Qualifications */}
-      <section className="py-24 md:py-32 bg-section-alt">
+      {/* ═══ Qualifications ═══ */}
+      <section className="relative py-24 md:py-32">
         <div className="container">
-          <div className="max-w-2xl mx-auto text-center mb-16">
-            <span className="text-accent text-[11px] font-semibold tracking-[0.35em] uppercase">{t.about.qualBadge}</span>
-            <h2 className="section-h2 font-display font-bold text-foreground mt-4">{t.about.qualHeading}</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {t.about.milestones.map((m) => (
-              <div key={m.title} className="bg-background p-8 border border-border hover:border-accent/30 transition-colors text-center">
-                <h3 className="font-display font-semibold text-foreground mb-2">{m.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p>
-              </div>
+          <SectionHeader index="02" eyebrow={t.about.qualBadge} title={t.about.qualHeading} />
+          <ol className="mt-14 border-t border-border">
+            {t.about.milestones.map((m, i) => (
+              <li
+                key={m.title}
+                className="grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.4fr)] gap-x-5 gap-y-2 border-b border-border py-7"
+                data-reveal="fade"
+                style={{ ["--d" as string]: i % 4 }}
+              >
+                <span className="font-mono text-[0.75rem] text-accent pt-1">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display text-[1.35rem] leading-snug text-foreground">{m.title}</h3>
+                <p className="col-start-2 md:col-start-auto text-[0.92rem] leading-relaxed text-muted-foreground">{m.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Personal Note */}
+      {/* ═══ Personal note ═══ */}
       {t.about.personalNote && (
-        <section className="py-16 border-t border-border">
-          <div className="container max-w-2xl text-center">
-            <blockquote className="text-muted-foreground leading-[1.9] text-[15px] italic border-s-2 border-accent ps-5 text-start">
-              {t.about.personalNote}
-            </blockquote>
-            <p className="mt-4 text-xs text-accent font-semibold tracking-wide text-start ps-5">— {t.about.name}</p>
+        <section className="relative pb-24 md:pb-32">
+          <div className="container max-w-3xl">
+            <figure className="panel p-8 md:p-12" data-reveal>
+              <blockquote className="font-display text-[1.3rem] md:text-[1.5rem] leading-relaxed text-foreground border-s-2 border-accent ps-6">
+                {t.about.personalNote}
+              </blockquote>
+              <figcaption className="mt-6 ps-6 text-[0.85rem] text-accent">— {t.founder.name}</figcaption>
+            </figure>
           </div>
         </section>
       )}
 
-      {/* CTA */}
-      <section className="py-20 bg-primary">
-        <div className="container max-w-3xl text-center">
-          <h2 className="section-h2 font-display font-bold text-primary-foreground mb-6">{t.ctaSection.heading}</h2>
-          <p className="text-primary-foreground/75 text-base mb-8 leading-relaxed">{t.ctaSection.sub}</p>
-          <Link to={localePath("/contact")} className="group inline-flex items-center gap-2 px-8 py-4 bg-accent text-accent-foreground text-sm font-semibold tracking-wide hover:bg-accent/90 transition-all">
-            {t.ctaSection.cta1} <DirectionalIcon size={16} className="group-hover:translate-x-0.5 transition-transform" />
+      {/* ═══ CTA ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background py-24 md:py-32">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(45% 70% at 85% 100%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
+        <div className="container relative max-w-3xl text-center" data-reveal>
+          <h2 className="display-l text-foreground">{t.ctaSection.heading}</h2>
+          <p className="lede mx-auto mt-6">{t.ctaSection.sub}</p>
+          <Link to={localePath("/contact")} className="btn btn-primary mt-10">
+            {t.ctaSection.cta1}
+            <DirectionalIcon size={16} className="dir-icon" />
           </Link>
         </div>
       </section>

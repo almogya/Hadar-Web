@@ -17,27 +17,27 @@ const ArticleCTA = () => {
   )}`;
 
   return (
-    <div className="mt-16 p-8 bg-primary text-center rounded-lg" data-cta="article-cta">
-      <h2 className="text-2xl font-display font-bold text-primary-foreground mb-3">
+    <div className="theme-night panel mt-16 p-8 md:p-10 bg-background" data-cta="article-cta">
+      <h2 className="font-display text-[1.9rem] leading-tight text-foreground mb-2">
         {isHe ? "צריכים ייעוץ בנושא הזה?" : "Need advice on this topic?"}
       </h2>
-      <p className="text-primary-foreground/70 text-sm mb-6">
+      <p className="text-muted-foreground text-[0.95rem] mb-7">
         {isHe ? "נשמח לבדוק כיצד ניתן לסייע." : "We'd be glad to look into how we can help."}
       </p>
       <Link
         to={localePath("/contact")}
         data-cta="article-cta-click"
         onClick={() => trackEvent("article_cta_click", { action: "contact" })}
-        className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-primary text-sm font-semibold tracking-wide hover:bg-accent/90 transition-colors"
+        className="btn btn-primary"
       >
-        {isHe ? "השאירו פרטים לבדיקה" : "Leave Details for a Review"} <DirectionalIcon size={16} />
+        {isHe ? "השאירו פרטים לבדיקה" : "Leave Details for a Review"} <DirectionalIcon size={16} className="dir-icon" />
       </Link>
-      <div className="flex items-center justify-center gap-5 mt-5">
+      <div className="flex items-center gap-5 mt-6">
         <a
           href="tel:+972542234726"
           data-cta="phone-click"
           onClick={() => trackEvent("click_phone", { location: "article" })}
-          className="inline-flex items-center gap-1.5 text-primary-foreground/70 text-xs hover:text-accent transition-colors"
+          className="inline-flex items-center gap-1.5 text-muted-foreground text-[0.82rem] hover:text-accent transition-colors"
         >
           <Phone size={14} strokeWidth={1.8} /> {isHe ? "התקשרו" : "Call"}
         </a>
@@ -47,7 +47,7 @@ const ArticleCTA = () => {
           rel="noopener noreferrer"
           data-cta="whatsapp-click"
           onClick={() => trackEvent("click_whatsapp", { location: "article" })}
-          className="inline-flex items-center gap-1.5 text-primary-foreground/70 text-xs hover:text-accent transition-colors"
+          className="inline-flex items-center gap-1.5 text-muted-foreground text-[0.82rem] hover:text-accent transition-colors"
         >
           <MessageCircle size={14} strokeWidth={1.8} /> WhatsApp
         </a>

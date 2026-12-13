@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Accessibility, Plus, Minus, Sun, RotateCcw, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const FONT_STEP = 10;
@@ -16,6 +16,8 @@ const AccessibilityMenu = () => {
   const [highContrast, setHighContrast] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const isHe = lang === "he";
+  // Home pages have a mobile sticky CTA bar: sit above it.
+  const isHome = /^\/(he|en)\/?$/.test(useLocation().pathname);
 
   // Restore saved preferences on mount
   useEffect(() => {
@@ -73,17 +75,17 @@ const AccessibilityMenu = () => {
   const isModified = fontSize !== 100 || highContrast;
 
   return (
-    <div ref={menuRef} className="fixed bottom-6 start-6 z-[70]">
+    <div ref={menuRef} className={`fixed ${isHome ? "bottom-24" : "bottom-5"} start-5 md:bottom-6 md:start-6 z-[70]`}>
       {/* Accessibility Panel */}
       {open && (
         <div
           id="accessibility-panel"
           role="dialog"
           aria-label={isHe ? "תפריט נגישות" : "Accessibility menu"}
-          className="absolute bottom-16 start-0 w-64 bg-background border border-border shadow-2xl rounded-sm overflow-hidden z-[70]"
+          className="panel-glass absolute bottom-16 start-0 w-64 overflow-hidden z-[70] bg-background/80"
         >
           {/* Panel Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-border">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <Accessibility size={15} aria-hidden="true" />
               {isHe ? "כלי נגישות" : "Accessibility"}
@@ -187,13 +189,13 @@ const AccessibilityMenu = () => {
         aria-expanded={open}
         aria-controls="accessibility-panel"
         title={isHe ? "נגישות" : "Accessibility"}
-        className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200 ${
           open || isModified
             ? "bg-accent text-accent-foreground"
-            : "bg-primary text-primary-foreground hover:bg-primary/90"
+            : "nav-capsule text-foreground hover:border-foreground/30"
         }`}
       >
-        <Accessibility size={22} />
+        <Accessibility size={20} strokeWidth={1.6} />
       </button>
     </div>
   );

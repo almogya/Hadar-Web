@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <meta name="theme-color" content="#1A3566" />
+    <!-- Type system: Frank Ruhl Libre (Hebrew display), Instrument Serif (Latin display),
+         IBM Plex Sans Hebrew (body, Hebrew + Latin), IBM Plex Mono (labels). All SIL OFL 1.1. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+    <meta name="theme-color" content="#0B0C0E" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -86,14 +89,22 @@
       gtag('config', 'G-9CN7ZJ2RST');
     </script>
 
-    <!-- Theme initialisation: runs synchronously before first paint to avoid flash of wrong theme -->
+    <!-- Theme + motion initialisation: runs synchronously before first paint.
+         Night (dark) is the default identity; "Paper" (light) is kept for visitors who choose it.
+         `motion-ok` enables scroll reveals only when motion is allowed; if the app bundle
+         never signals readiness, the class is removed so no content can stay hidden. -->
     <script>
       (function () {
+        var d = document.documentElement;
         try {
           var stored = localStorage.getItem("hy-theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var isDark = stored === "dark" || (!stored && prefersDark);
-          if (isDark) document.documentElement.classList.add("dark");
+          if (stored !== "light") d.classList.add("dark");
+        } catch (_) { d.classList.add("dark"); }
+        try {
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            d.classList.add("motion-ok");
+            setTimeout(function () { if (!window.__hyReveal) d.classList.remove("motion-ok"); }, 2500);
+          }
         } catch (_) {}
       })();
     </script>

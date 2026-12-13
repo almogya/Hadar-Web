@@ -1,14 +1,17 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { LucideIcon, Phone, MessageCircle } from "lucide-react";
+import { LucideIcon, Phone, MessageCircle, Mail } from "lucide-react";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import DirectionalIcon from "@/components/DirectionalIcon";
+import Folio from "@/components/hy/Folio";
+import AreaGlyph from "@/components/hy/AreaGlyph";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 
 interface PracticeAreaLayoutProps {
-  icon: LucideIcon;
+  /** Kept for API compatibility; the page glyph is derived from the URL. */
+  icon?: LucideIcon;
   title: string;
   titleHe: string;
   intro: string;
@@ -30,7 +33,6 @@ interface PracticeAreaLayoutProps {
 }
 
 const PracticeAreaLayout = ({
-  icon: Icon,
   title,
   titleHe,
   intro,
@@ -46,16 +48,14 @@ const PracticeAreaLayout = ({
   relatedLinks,
   children,
 }: PracticeAreaLayoutProps) => {
-  const { lang, localePath } = useLanguage();
+  const { lang, localePath, t } = useLanguage();
   const isHe = lang === "he";
   const location = useLocation();
 
   const resolvedSeoTitle = seoTitle || `${title} | HY Law Offices | Israel`;
   const resolvedSeoTitleHe = seoTitleHe || `${titleHe} | HY Law Offices | ישראל`;
-  const resolvedSeoDesc =
-    seoDesc || `${intro.slice(0, 155)}`;
-  const resolvedSeoDescHe =
-    seoDescHe || `${introHe.slice(0, 155)}`;
+  const resolvedSeoDesc = seoDesc || `${intro.slice(0, 155)}`;
+  const resolvedSeoDescHe = seoDescHe || `${introHe.slice(0, 155)}`;
 
   const DOMAIN = "https://ai-lawyer.co.il";
   const breadcrumbSchema = {
@@ -68,125 +68,199 @@ const PracticeAreaLayout = ({
     ],
   };
 
+  const areaPath = location.pathname.replace(/^\/(en|he)/, "").replace(/\/$/, "");
+  const areas = t.practiceSection.areas;
+  const idx = areas.findIndex((a) => a.link === areaPath);
+  const number = idx >= 0 ? String(idx + 1).padStart(2, "0") : null;
+  const others = areas.filter((a) => a.link !== areaPath);
+
+  const wa = `https://wa.me/972542234726?text=${encodeURIComponent(
+    isHe ? "שלום, הגעתי מהאתר. אשמח לבדיקה ראשונית בנושא משפטי." : "Hello, I came from the website. I'd like an initial review of a legal matter.",
+  )}`;
+
+  const pageTitle = isHe ? titleHe : title;
+
   return (
-    <Layout>
+    <Layout bleed>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <SEOHead
-        title={resolvedSeoTitle}
-        description={resolvedSeoDesc}
-        titleHe={resolvedSeoTitleHe}
-        descriptionHe={resolvedSeoDescHe}
-      />
+      <SEOHead title={resolvedSeoTitle} description={resolvedSeoDesc} titleHe={resolvedSeoTitleHe} descriptionHe={resolvedSeoDescHe} />
 
-      <section className="py-24">
-        <div className="container max-w-4xl">
-          <Link
-            to={localePath("/practice-areas")}
-            className="inline-flex items-center gap-1 text-sm text-accent hover:underline mb-8"
-          >
-            <DirectionalIcon icon="arrow" size={14} />
-            {isHe ? "חזרה לתחומי עיסוק" : "Back to Practice Areas"}
-          </Link>
+      {/* ═══ Stage ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background" aria-labelledby="area-title">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 78% 40%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
+          <div className="grid-floor" />
+        </div>
+        <div className="container relative pt-36 md:pt-44 pb-16 md:pb-24">
+          <nav aria-label={isHe ? "פירורי לחם" : "Breadcrumb"} className="enter mb-10">
+            <ol className="flex flex-wrap items-center gap-2 text-[0.8rem] text-muted-foreground">
+              <li>
+                <Link to={localePath("/")} className="hover:text-foreground transition-colors">
+                  {isHe ? "דף הבית" : "Home"}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to={localePath("/practice-areas")} className="hover:text-foreground transition-colors">
+                  {isHe ? "תחומי עיסוק" : "Practice Areas"}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-foreground">
+                {pageTitle}
+              </li>
+            </ol>
+          </nav>
 
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-14 h-14 flex items-center justify-center border border-accent/30">
-              <Icon className="text-accent" size={24} strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <span className="text-accent text-sm font-medium tracking-widest uppercase">
-              {isHe ? "תחום עיסוק" : "Practice Area"}
-            </span>
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6">
-            {isHe ? titleHe : title}
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-12">
-            {isHe ? introHe : intro}
-          </p>
-
-          <div className="space-y-8 text-muted-foreground leading-relaxed">
-            {children}
-          </div>
-
-          {relatedLinks && relatedLinks.length > 0 && (
-            <div className="mt-8">
-              <h2 className="text-2xl font-display font-semibold text-foreground mb-3">
-                {isHe ? "תחומי עיסוק קשורים" : "Related Practice Areas"}
-              </h2>
-              <div className="flex flex-wrap gap-3">
-                {relatedLinks.map((rl) => (
-                  <Link
-                    key={rl.path}
-                    to={localePath(rl.path)}
-                    className="text-sm text-accent hover:underline inline-flex items-center gap-1"
-                  >
-                    {isHe ? rl.labelHe : rl.labelEn}
-                    <DirectionalIcon size={12} />
-                  </Link>
-                ))}
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="eyebrow enter mb-6" style={{ ["--d" as string]: 1 }}>
+                {number && <span className="idx">{number}</span>}
+                {isHe ? "תחום עיסוק" : "Practice area"}
+              </p>
+              <h1 id="area-title" className="display-l text-foreground enter" style={{ ["--d" as string]: 2 }}>
+                {pageTitle}
+              </h1>
+              <p className="lede mt-8 max-w-2xl enter" style={{ ["--d" as string]: 3 }}>
+                {isHe ? introHe : intro}
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3 enter" style={{ ["--d" as string]: 4 }}>
+                <Link
+                  to={localePath("/contact")}
+                  data-cta="service-page-cta"
+                  onClick={() => trackEvent("service_cta_click", { location: "practice_area_hero" })}
+                  className="btn btn-primary"
+                >
+                  {isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review"}
+                  <DirectionalIcon size={16} className="dir-icon" />
+                </Link>
+                <a
+                  href="tel:+972542234726"
+                  data-cta="phone-click"
+                  onClick={() => trackEvent("click_phone", { location: "practice_area_hero" })}
+                  className="btn btn-ghost"
+                >
+                  <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
+                  <span dir="ltr">054-223-4726</span>
+                </a>
               </div>
             </div>
-          )}
+            <div className="lg:col-span-5">
+              <Folio
+                compact
+                interactive
+                className="mx-auto max-w-[20rem] sm:max-w-[24rem] lg:max-w-[26rem]"
+                mark={<AreaGlyph area={areaPath} size={150} strokeWidth={1} className="text-[rgba(237,234,228,0.9)]" />}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div style={{ marginTop: "64px", padding: "40px", backgroundColor: "#0B1F3A", textAlign: "center" }}>
-            <h2
-              style={{
-                color: "#ffffff",
-                fontSize: "clamp(1.25rem, 2vw, 1.75rem)",
-                fontWeight: 700,
-                margin: "0 0 12px",
-                lineHeight: 1.3,
-              }}
-            >
-              {isHe
-                ? ctaTitleHe || "בואו נדבר על האסטרטגיה שלכם"
-                : ctaTitle || "Discuss Your Needs"}
-            </h2>
-            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "14px", margin: "0 0 24px", lineHeight: 1.7 }}>
-              {isHe
-                ? ctaDescHe || "נשמח לעזור לכם להגן על הקניין הרוחני ולקדם את המטרות העסקיות שלכם."
-                : ctaDesc || "We can help you protect your intellectual property and advance your business goals."}
-            </p>
-            <Link
-              to={localePath("/contact")}
-              data-cta="service-page-cta"
-              onClick={() => trackEvent("service_cta_click", { location: "practice_area" })}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "14px 32px",
-                backgroundColor: "#1F4B7A",
-                color: "#ffffff",
-                fontSize: "15px",
-                fontWeight: 700,
-                textDecoration: "none",
-                borderRadius: "4px",
-              }}
-            >
-              {isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review"}
-              <DirectionalIcon size={16} className="shrink-0" />
-            </Link>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "24px", marginTop: "20px" }}>
-              <a
-                href="tel:+972542234726"
-                data-cta="phone-click"
-                onClick={() => trackEvent("click_phone", { location: "practice_area" })}
-                style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "rgba(255,255,255,0.7)", fontSize: "13px", textDecoration: "none" }}
+      {/* ═══ Body ═══ */}
+      <section className="relative py-20 md:py-28">
+        <div className="container">
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="prose-hy area-prose">{children}</div>
+            </div>
+
+            <aside className="lg:col-span-4" aria-label={isHe ? "פנייה ותחומים קשורים" : "Contact and related areas"}>
+              <div className="lg:sticky lg:top-28 flex flex-col gap-5">
+                <div className="panel p-6">
+                  <p className="eyebrow no-rule mb-4">{isHe ? "פנייה ישירה" : "Direct contact"}</p>
+                  <ul className="flex flex-col">
+                    <li>
+                      <a href="tel:+972542234726" onClick={() => trackEvent("click_phone", { location: "practice_area" })} data-cta="phone-click" className="group flex items-center gap-3 py-2.5 text-[0.95rem] text-foreground hover:text-accent transition-colors">
+                        <Phone size={16} strokeWidth={1.5} className="text-accent" aria-hidden="true" />
+                        <span dir="ltr">054-223-4726</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp", { location: "practice_area" })} data-cta="whatsapp-click" className="group flex items-center gap-3 py-2.5 text-[0.95rem] text-foreground hover:text-accent transition-colors">
+                        <MessageCircle size={16} strokeWidth={1.5} className="text-accent" aria-hidden="true" />
+                        WhatsApp
+                      </a>
+                    </li>
+                    <li>
+                      <a href="mailto:Hadar@ai-lawyer.co.il" onClick={() => trackEvent("click_email", { location: "practice_area" })} className="group flex items-center gap-3 py-2.5 text-[0.95rem] text-foreground hover:text-accent transition-colors break-all">
+                        <Mail size={16} strokeWidth={1.5} className="text-accent" aria-hidden="true" />
+                        Hadar@ai-lawyer.co.il
+                      </a>
+                    </li>
+                  </ul>
+                  <Link to={localePath("/contact")} className="btn btn-primary btn-sm w-full mt-5">
+                    {t.nav.cta}
+                  </Link>
+                </div>
+
+                {relatedLinks && relatedLinks.length > 0 && (
+                  <div className="panel p-6">
+                    <h2 className="eyebrow no-rule mb-4 font-ui">{isHe ? "תחומי עיסוק קשורים" : "Related Practice Areas"}</h2>
+                    <ul className="flex flex-col">
+                      {relatedLinks.map((rl) => (
+                        <li key={rl.path} className="border-b border-border last:border-b-0">
+                          <Link to={localePath(rl.path)} className="group flex items-center justify-between gap-3 py-3 text-[0.92rem] text-foreground hover:text-accent transition-colors">
+                            <span className="flex items-center gap-3">
+                              <AreaGlyph area={rl.path} size={22} className="text-foreground/60" />
+                              {isHe ? rl.labelHe : rl.labelEn}
+                            </span>
+                            <DirectionalIcon size={14} className="text-muted-foreground group-hover:text-accent" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CTA ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background py-24 md:py-32">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(45% 70% at 15% 100%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
+        <div className="container relative">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
+            <div className="lg:col-span-8">
+              <h2 className="display-l text-foreground">{isHe ? ctaTitleHe || "בואו נדבר על האסטרטגיה שלכם" : ctaTitle || "Discuss Your Needs"}</h2>
+              <p className="lede mt-6 max-w-2xl">
+                {isHe
+                  ? ctaDescHe || "נשמח לעזור לכם להגן על הקניין הרוחני ולקדם את המטרות העסקיות שלכם."
+                  : ctaDesc || "We can help you protect your intellectual property and advance your business goals."}
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+              <Link
+                to={localePath("/contact")}
+                data-cta="service-page-cta"
+                onClick={() => trackEvent("service_cta_click", { location: "practice_area" })}
+                className="btn btn-primary"
               >
-                <Phone size={14} strokeWidth={1.8} /> {isHe ? "התקשרו" : "Call"}
-              </a>
-              <a
-                href={`https://wa.me/972542234726?text=${encodeURIComponent(isHe ? "שלום, הגעתי מהאתר. אשמח לבדיקה ראשונית בנושא משפטי." : "Hello, I came from the website. I'd like an initial review of a legal matter.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta="whatsapp-click"
-                onClick={() => trackEvent("click_whatsapp", { location: "practice_area" })}
-                style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "rgba(255,255,255,0.7)", fontSize: "13px", textDecoration: "none" }}
-              >
-                <MessageCircle size={14} strokeWidth={1.8} /> WhatsApp
+                {isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review"}
+                <DirectionalIcon size={16} className="dir-icon" />
+              </Link>
+              <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-click" onClick={() => trackEvent("click_whatsapp", { location: "practice_area" })} className="btn btn-ghost">
+                <MessageCircle size={15} strokeWidth={1.6} aria-hidden="true" />
+                WhatsApp
               </a>
             </div>
+          </div>
+
+          {/* Other areas */}
+          <div className="mt-20 border-t border-border pt-10">
+            <p className="eyebrow no-rule mb-6">{isHe ? "תחומי עיסוק נוספים" : "More practice areas"}</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {others.map((a) => (
+                <li key={a.link}>
+                  <Link to={localePath(a.link)} className="chip hover:text-foreground hover:border-foreground/40 transition-colors">
+                    <AreaGlyph area={a.link} size={16} accent={false} />
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

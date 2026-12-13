@@ -40,7 +40,7 @@ if (typeof window !== "undefined") initAnalytics();
 const queryClient = new QueryClient();
 
 const AppShell = ({ children }: { children: React.ReactNode }) => (
-  <ThemeProvider attribute="class" storageKey="hy-theme" defaultTheme="light" disableTransitionOnChange>
+  <ThemeProvider attribute="class" storageKey="hy-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />

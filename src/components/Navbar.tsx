@@ -1,29 +1,48 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, Mail } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import logo from "@/assets/logo.png";
 import ThemeToggle from "./ThemeToggle";
+import Wordmark from "./hy/Wordmark";
+import DirectionalIcon from "./DirectionalIcon";
+import { trackEvent } from "@/lib/analytics";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { lang, t, localePath, switchLang } = useLanguage();
   const location = useLocation();
+  const isHe = lang === "he";
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Close on navigation
-  useEffect(() => { setOpen(false); }, [location.pathname]);
-
-  // Lock body scroll when mobile menu is open (only vertical scroll)
   useEffect(() => {
-    document.body.style.overflowY = open ? "hidden" : "";
-    return () => { document.body.style.overflowY = ""; };
+    setOpen(false);
+  }, [location.pathname]);
+
+  // Mobile sheet: lock scroll, move focus, close on Escape, restore focus.
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflowY = "hidden";
+    closeButton.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const trigger = menuButton.current;
+    return () => {
+      document.body.style.overflowY = "";
+      window.removeEventListener("keydown", onKey);
+      trigger?.focus();
+    };
   }, [open]);
 
   const navLinks = [
@@ -40,167 +59,158 @@ const Navbar = () => {
     return location.pathname.startsWith(full);
   };
 
+  const wa = `https://wa.me/972542234726?text=${encodeURIComponent(
+    isHe ? "שלום, הגעתי מהאתר. אשמח לבדיקה ראשונית בנושא משפטי." : "Hello, I came from the website. I'd like an initial review of a legal matter.",
+  )}`;
+
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-background/98 backdrop-blur-md shadow-sm border-b border-border"
-            : "bg-background/95 backdrop-blur-sm border-b border-border/50"
-        }`}
-        role="navigation"
-        aria-label={lang === "he" ? "ניווט ראשי" : "Main navigation"}
-      >
-        <div className="container flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to={localePath("/")} className="flex items-center gap-3 group">
-            <img
-              src={logo}
-              alt={t.footer.firmName}
-              className="h-12 w-12 object-contain"
-            />
-            <div className="flex flex-col">
-              <span
-                className="text-xl font-bold leading-tight"
-                style={{
-                  fontFamily: lang === "he" ? '"Heebo", sans-serif' : '"Playfair Display", Georgia, serif',
-                  letterSpacing: lang === "he" ? "0.01em" : "0.06em",
-                  color: "#1A3566",
-                }}
-              >
-                {lang === "he" ? "הדר יצקן - משרד עורכי דין" : "HY Law Offices"}
-              </span>
-              <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground font-medium">
-                {lang === "he"
-                  ? <><span>קניין רוחני</span><span style={{ color: "#C9A227", margin: "0 4px" }}>•</span><span>אינטרנט</span><span style={{ color: "#C9A227", margin: "0 4px" }}>•</span><span>לשון הרע</span></>
-                  : <><span>IP</span><span style={{ color: "#C9A227", margin: "0 4px" }}>•</span><span>Internet</span><span style={{ color: "#C9A227", margin: "0 4px" }}>•</span><span>Defamation</span></>
-                }
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={localePath(link.path)}
-                className={`relative px-4 py-2 text-[13px] font-medium tracking-wide transition-colors ${
-                  isActive(link.path)
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                {isActive(link.path) && (
-                  <span className="absolute bottom-0 inset-x-4 h-[2px] bg-primary" />
-                )}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop Right: Theme + Language + CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <ThemeToggle />
-            <button
-              onClick={switchLang}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground border border-border hover:border-foreground/20 transition-all"
-              aria-label={`Switch to ${t.otherLangName}`}
-            >
-              <Globe size={14} />
-              {t.otherLangName}
-            </button>
-            <Link
-              to={localePath("/contact")}
-              style={{
-                display: "inline-block",
-                padding: "10px 24px",
-                backgroundColor: "#C9A227",
-                color: "#081527",
-                fontSize: "14px",
-                fontWeight: 700,
-                textDecoration: "none",
-                borderRadius: "4px",
-                lineHeight: 1.4,
-              }}
-            >
-              {t.nav.cta}
+      <header className="fixed top-0 inset-x-0 z-50 pt-3 md:pt-4 pointer-events-none">
+        <div className="container">
+          <nav
+            className="nav-capsule pointer-events-auto flex items-center justify-between gap-4 h-[3.75rem] rounded-full ps-4 pe-2 md:ps-6"
+            data-scrolled={scrolled ? "true" : "false"}
+            aria-label={isHe ? "ניווט ראשי" : "Main navigation"}
+          >
+            <Link to={localePath("/")} className="shrink-0 rounded-full" aria-label={isHe ? "הדר יצקן משרד עורכי דין — דף הבית" : "HY Law Offices — Home"}>
+              <Wordmark />
             </Link>
-          </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className="lg:hidden p-2 text-foreground"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </nav>
+            {/* Desktop links */}
+            <ul className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => {
+                const active = isActive(link.path);
+                return (
+                  <li key={link.path}>
+                    <Link
+                      to={localePath(link.path)}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative inline-flex items-center px-3.5 py-2 rounded-full text-[0.875rem] transition-colors duration-200 ${
+                        active ? "text-foreground bg-foreground/[0.06]" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {link.label}
+                      {active && <span className="absolute -bottom-0.5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-1 h-1 rounded-full bg-accent" aria-hidden="true" />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-      {/* Mobile Menu — absolute overlay panel below navbar */}
-      {open && (
-        <>
-          {/* Backdrop — z-[65] so it sits above accessibility button baseline (z-[70] is the menu panel) */}
-          <div
-            className="fixed inset-0 z-[65] bg-black/40 lg:hidden"
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-          />
-          {/* Panel — above backdrop, below accessibility widget */}
-          <div
-            id="mobile-menu"
-            className="fixed top-20 inset-x-0 z-[68] bg-background border-b border-border shadow-xl lg:hidden"
-          >
-            <div className="container py-6 flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={localePath(link.path)}
-                  className={`py-3 px-4 text-base font-medium transition-colors ${
-                    isActive(link.path)
-                      ? "text-foreground bg-muted"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="border-t border-border my-4" />
-              <div className="flex items-center gap-3 px-4">
+            <div className="flex items-center gap-1.5">
+              <div className="hidden lg:flex items-center gap-1.5">
                 <ThemeToggle />
-                <button
-                  onClick={() => { switchLang(); setOpen(false); }}
-                  className="flex items-center gap-2 py-3 text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
+                <Link
+                  to={(() => {
+                    const other = lang === "en" ? "he" : "en";
+                    return `/${other}${location.pathname.replace(/^\/(en|he)/, "")}`;
+                  })()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    switchLang();
+                  }}
+                  hrefLang={isHe ? "en" : "he"}
+                  lang={isHe ? "en" : "he"}
+                  className="inline-flex items-center justify-center h-9 min-w-9 px-3 rounded-full border border-foreground/15 text-[0.8rem] text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+                  aria-label={isHe ? "Switch to English" : "מעבר לעברית"}
                 >
-                  <Globe size={18} />
-                  {t.otherLangName}
-                </button>
+                  {isHe ? "EN" : "עב"}
+                </Link>
               </div>
-              <Link
-                to={localePath("/contact")}
-                style={{
-                  display: "block",
-                  padding: "14px 24px",
-                  backgroundColor: "#1F4B7A",
-                  color: "#ffffff",
-                  fontSize: "15px",
-                  fontWeight: 700,
-                  textDecoration: "none",
-                  borderRadius: "4px",
-                  textAlign: "center" as const,
-                  marginTop: "8px",
-                  lineHeight: 1.4,
-                }}
-              >
+              <Link to={localePath("/contact")} className="btn btn-primary btn-sm hidden sm:inline-flex">
                 {t.nav.cta}
               </Link>
+              <button
+                ref={menuButton}
+                className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-foreground hover:bg-foreground/[0.06] transition-colors"
+                onClick={() => setOpen(true)}
+                aria-label={isHe ? "פתיחת תפריט" : "Open menu"}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+              >
+                <Menu size={22} strokeWidth={1.6} />
+              </button>
             </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile / tablet sheet */}
+      {open && (
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isHe ? "תפריט ראשי" : "Main menu"}
+          className="theme-night fixed inset-0 z-[80] lg:hidden flex flex-col overflow-y-auto bg-background"
+        >
+          <div className="atmosphere !absolute" aria-hidden="true" />
+          <div className="container flex items-center justify-between h-[3.75rem] mt-3">
+            <Wordmark />
+            <button
+              ref={closeButton}
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-foreground/15 text-foreground"
+              aria-label={isHe ? "סגירת תפריט" : "Close menu"}
+            >
+              <X size={20} strokeWidth={1.6} />
+            </button>
           </div>
-        </>
+
+          <nav className="container flex-1 pt-10 pb-8" aria-label={isHe ? "ניווט ראשי" : "Main navigation"}>
+            <ol className="flex flex-col">
+              {[...navLinks, { label: t.nav.contact, path: "/contact" }].map((link, i) => (
+                <li key={link.path} className="border-b border-border">
+                  <Link
+                    to={localePath(link.path)}
+                    aria-current={isActive(link.path) ? "page" : undefined}
+                    className="enter group flex items-baseline gap-5 py-4"
+                    style={{ ["--d" as string]: i }}
+                  >
+                    <span className="font-mono text-xs text-accent w-6">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-display text-[2rem] leading-tight text-foreground group-hover:text-accent transition-colors">
+                      {link.label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 grid grid-cols-3 gap-2">
+              <a href="tel:+972542234726" onClick={() => trackEvent("click_phone", { location: "mobile_menu" })} className="panel flex flex-col items-center gap-2 py-4 text-sm text-foreground">
+                <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
+                {isHe ? "חיוג" : "Call"}
+              </a>
+              <a href={wa} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp", { location: "mobile_menu" })} className="panel flex flex-col items-center gap-2 py-4 text-sm text-foreground">
+                <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a href="mailto:Hadar@ai-lawyer.co.il" onClick={() => trackEvent("click_email", { location: "mobile_menu" })} className="panel flex flex-col items-center gap-2 py-4 text-sm text-foreground">
+                <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
+                {isHe ? "אימייל" : "Email"}
+              </a>
+            </div>
+
+            <div className="mt-8 flex items-center justify-between gap-4">
+              <button
+                onClick={() => {
+                  switchLang();
+                  setOpen(false);
+                }}
+                className="btn btn-ghost btn-sm"
+                lang={isHe ? "en" : "he"}
+              >
+                {t.otherLangName}
+              </button>
+              <ThemeToggle />
+            </div>
+
+            <Link to={localePath("/contact")} className="btn btn-primary w-full mt-6">
+              {t.nav.cta}
+              <DirectionalIcon size={16} className="dir-icon" />
+            </Link>
+          </nav>
+        </div>
       )}
     </>
   );

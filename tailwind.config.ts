@@ -7,18 +7,26 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
+      padding: { DEFAULT: "1.25rem", md: "2rem", lg: "2.5rem" },
       screens: {
-        "2xl": "1120px",
+        "2xl": "1320px",
       },
     },
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['"Heebo"', 'system-ui', '-apple-system', 'sans-serif'],
-        hebrew: ['"Heebo"', 'sans-serif'],
+        display: ["var(--font-display)"],
+        body: ["var(--font-sans)"],
+        hebrew: ["var(--font-sans)"],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
+      },
+      transitionTimingFunction: {
+        hy: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       colors: {
+        signal: "hsl(var(--signal))",
+        silver: "hsl(var(--silver))",
+        graphite: "hsl(var(--graphite))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

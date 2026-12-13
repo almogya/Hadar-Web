@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import logo from "@/assets/logo.png";
+import Wordmark from "./hy/Wordmark";
+import DirectionalIcon from "./DirectionalIcon";
 
 const Footer = () => {
   const { t, localePath, lang } = useLanguage();
+  const isHe = lang === "he";
 
   const practiceLinks = t.practiceSection.areas.map((a) => ({
     label: a.title,
@@ -12,87 +14,88 @@ const Footer = () => {
   }));
 
   return (
-    <footer className="bg-primary text-primary-foreground" role="contentinfo">
-      {/* Main Footer */}
-      <div className="container py-20">
-        <div className="grid md:grid-cols-12 gap-12">
-          {/* Firm Lockup */}
-          <div className="md:col-span-4">
-            <div className="flex items-center gap-3 mb-5">
-              <img src={logo} alt={t.footer.firmName} className="h-20 w-20 object-contain" />
-              <div>
-                <h3 className="text-2xl font-bold leading-tight" style={{ fontFamily: '"Playfair Display", Georgia, serif', letterSpacing: "0.06em", color: "#ffffff" }}>
-                  {t.footer.firmName}
-                </h3>
-              </div>
-            </div>
-            <p className="text-sm opacity-60 leading-relaxed mb-6">
-              {t.footer.firmDesc}
-            </p>
-            <div className="w-10 h-px bg-primary-foreground/20 mb-4" />
+    <footer className="theme-night relative overflow-hidden bg-background text-foreground border-t border-border" role="contentinfo">
+      {/* Statement */}
+      <div className="container pt-24 md:pt-32 pb-16 md:pb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10" data-reveal>
+          <p className="display-l max-w-4xl text-foreground">
+            {isHe ? (
+              <>
+                משרד עורכי דין הדר יצקן — מובילים במשפט.{" "}
+                <span className="text-accent">מבינים טכנולוגיה.</span>
+              </>
+            ) : (
+              <>
+                HY Law Offices — Leading in law.{" "}
+                <span className="text-accent italic">Fluent in technology.</span>
+              </>
+            )}
+          </p>
+          <Link to={localePath("/contact")} className="btn btn-primary shrink-0 self-start lg:self-end">
+            {t.ctaSection.cta1}
+            <DirectionalIcon size={16} className="dir-icon" />
+          </Link>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="hairline" />
+      </div>
+
+      {/* Directory */}
+      <div className="container py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5 lg:col-span-4">
+            <Wordmark size="lg" />
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground max-w-sm">{t.footer.firmDesc}</p>
             {!t.footer.barNumber.includes("[UNSPECIFIED]") && (
-              <p className="text-xs opacity-30">{t.footer.barNumber}</p>
+              <p className="mt-4 text-xs text-muted-foreground">{t.footer.barNumber}</p>
             )}
           </div>
 
-          {/* Practice Areas */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase mb-6 opacity-50">
-              {t.footer.practiceAreasTitle}
-            </h4>
-            <nav aria-label={t.footer.practiceAreasTitle} className="flex flex-col gap-2.5">
-              {practiceLinks.map((item) => (
-                <Link
-                  key={item.path}
-                  to={localePath(item.path)}
-                  className="text-sm opacity-60 hover:opacity-100 transition-all"
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="md:col-span-4 lg:col-span-4">
+            <h2 className="eyebrow no-rule mb-6 font-ui">{t.footer.practiceAreasTitle}</h2>
+            <nav aria-label={t.footer.practiceAreasTitle}>
+              <ul className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-3">
+                {practiceLinks.map((item) => (
+                  <li key={item.path}>
+                    <Link to={localePath(item.path)} className="text-sm text-foreground/75 hover:text-accent transition-colors">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-2">
-            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase mb-6 opacity-50">
-              {t.footer.quickLinksTitle}
-            </h4>
-            <nav aria-label={t.footer.quickLinksTitle} className="flex flex-col gap-2.5">
-              {t.footer.quickLinks.map((item) => (
-                <Link
-                  key={item.path}
-                  to={localePath(item.path)}
-                  className="text-sm opacity-60 hover:opacity-100 transition-all"
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="md:col-span-3 lg:col-span-2">
+            <h2 className="eyebrow no-rule mb-6 font-ui">{t.footer.quickLinksTitle}</h2>
+            <nav aria-label={t.footer.quickLinksTitle}>
+              <ul className="flex flex-col gap-3">
+                {t.footer.quickLinks.map((item) => (
+                  <li key={item.path}>
+                    <Link to={localePath(item.path)} className="text-sm text-foreground/75 hover:text-accent transition-colors">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
           </div>
 
-          {/* Contact */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase mb-6 opacity-50">
-              {t.footer.contactTitle}
-            </h4>
+          <div className="md:col-span-12 lg:col-span-2">
+            <h2 className="eyebrow no-rule mb-6 font-ui">{t.footer.contactTitle}</h2>
             <address className="not-italic flex flex-col gap-4 text-sm">
-              <span className="flex items-start gap-3 opacity-60">
-                <MapPin size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+              <span className="flex items-start gap-3 text-foreground/75">
+                <MapPin size={15} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
                 <span>{t.footer.officeAddress}</span>
               </span>
-              <a
-                href={`tel:${t.footer.phoneTel}`}
-                className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-all"
-              >
-                <Phone size={14} className="shrink-0" aria-hidden="true" />
-                <span>{t.footer.phoneDisplay}</span>
+              <a href={`tel:${t.footer.phoneTel}`} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors">
+                <Phone size={15} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden="true" />
+                <span dir="ltr">{t.footer.phoneDisplay}</span>
               </a>
-              <a
-                href={`mailto:${t.footer.emailAddress}`}
-                className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-all"
-              >
-                <Mail size={14} className="shrink-0" aria-hidden="true" />
+              <a href={`mailto:${t.footer.emailAddress}`} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors break-all">
+                <Mail size={15} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden="true" />
                 <span>{t.footer.emailAddress}</span>
               </a>
             </address>
@@ -100,14 +103,30 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-primary-foreground/10">
-        <div className="container py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs opacity-40">{t.footer.copyright}</p>
-          <p className="text-[11px] opacity-30 max-w-lg text-center md:text-end leading-relaxed">
-            {t.footer.disclaimer}
-          </p>
+      {/* Bottom bar */}
+      <div className="container">
+        <div className="hairline" />
+        <div className="py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <p className="text-xs text-muted-foreground">{t.footer.copyright}</p>
+          <p className="text-[0.72rem] text-muted-foreground max-w-xl md:text-end leading-relaxed">{t.footer.disclaimer}</p>
         </div>
+      </div>
+
+      {/* Monumental monogram — decorative */}
+      <div className="pointer-events-none select-none overflow-hidden h-[16vw] -mt-2" aria-hidden="true">
+        <p
+          className="text-center leading-[0.8]"
+          dir="ltr"
+          style={{
+            fontFamily: "'Instrument Serif', Georgia, serif",
+            fontSize: "26vw",
+            color: "transparent",
+            WebkitTextStroke: "1px hsl(var(--foreground) / 0.09)",
+            letterSpacing: "0.04em",
+          }}
+        >
+          HY LAW
+        </p>
       </div>
     </footer>
   );

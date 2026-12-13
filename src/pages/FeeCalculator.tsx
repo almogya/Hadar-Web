@@ -184,9 +184,9 @@ const FeeCalculator = () => {
   };
 
   const inputClasses =
-    "w-full px-4 py-3.5 border border-border bg-background text-foreground text-sm focus:outline-none focus:border-accent transition-colors placeholder:text-muted-foreground/50";
+    "field";
   const btnOption = (active: boolean) =>
-    `px-4 py-3 text-sm font-medium border transition-all cursor-pointer text-start ${
+    `px-4 py-3 text-sm font-medium border rounded-xl transition-all cursor-pointer text-start ${
       active
         ? "border-accent bg-accent/10 text-foreground"
         : "border-border bg-background text-muted-foreground hover:border-accent/50 hover:text-foreground"
@@ -203,7 +203,7 @@ const FeeCalculator = () => {
   };
 
   return (
-    <Layout>
+    <Layout bleed>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <SEOHead
         title={fc.seoTitle}
@@ -213,16 +213,15 @@ const FeeCalculator = () => {
       />
 
       {/* Hero */}
-      <section className="py-24 md:py-32 bg-section-alt">
+      <section className="theme-night relative overflow-hidden bg-background pt-40 md:pt-48 pb-20 md:pb-28">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true"><div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 50% 20%, hsl(var(--signal) / 0.08), transparent 70%)" }} /><div className="grid-floor" /></div>
         <div className="container">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="w-12 h-px bg-accent" />
-              <span className="text-accent text-[11px] font-semibold tracking-[0.35em] uppercase">{fc.badge}</span>
-              <div className="w-12 h-px bg-accent" />
+          <div className="relative max-w-3xl mx-auto text-center">
+            <div className="flex items-center justify-center mb-8 enter">
+              <span className="eyebrow no-rule">{fc.badge}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6 tracking-tight">{fc.h1}</h1>
-            <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto mb-4">{fc.sub}</p>
+            <h1 className="display-l text-foreground mb-6 enter" style={{ ["--d" as string]: 1 }}>{fc.h1}</h1>
+            <p className="lede max-w-2xl mx-auto mb-4 enter" style={{ ["--d" as string]: 2 }}>{fc.sub}</p>
             <p className="text-xs text-muted-foreground/60 max-w-xl mx-auto">{fc.disclaimer}</p>
           </div>
         </div>
@@ -234,14 +233,14 @@ const FeeCalculator = () => {
           <div className="max-w-2xl mx-auto">
             {submitted ? (
               /* Success State */
-              <div className="text-center py-16 px-8 border border-border bg-section-alt">
+              <div className="panel text-center py-16 px-8">
                 <CheckCircle2 className="mx-auto mb-6 text-accent" size={56} strokeWidth={1.5} />
                 <h2 className="text-2xl font-display font-bold text-foreground mb-4">{fc.successTitle}</h2>
                 <p className="text-muted-foreground mb-2 leading-relaxed">{fc.successMsg}</p>
                 <p className="text-sm text-accent font-medium mb-8">{fc.successNote}</p>
                 <Link
                   to={localePath("/")}
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground text-sm font-semibold tracking-wide hover:bg-primary/90 transition-colors"
+                  className="btn btn-primary"
                 >
                   {fc.backHome}
                 </Link>
@@ -254,7 +253,7 @@ const FeeCalculator = () => {
                     <span className="text-xs text-muted-foreground">{fc.stepLabel} {step} {fc.of} 2</span>
                     <span className="text-xs text-accent font-medium">{Math.round((step / 2) * 100)}%</span>
                   </div>
-                  <div className="h-1.5 bg-border rounded-full overflow-hidden">
+                  <div className="h-1 bg-border rounded-full overflow-hidden">
                     <div
                       className="h-full bg-accent transition-all duration-500"
                       style={{ width: `${(step / 2) * 100}%` }}
@@ -269,7 +268,7 @@ const FeeCalculator = () => {
                   </div>
                 </div>
 
-                <form onSubmit={handleSubmit} noValidate>
+                <form onSubmit={handleSubmit} noValidate className="panel p-6 md:p-10">
                   {/* Honeypot */}
                   <div className="sr-only" aria-hidden="true">
                     <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
@@ -297,7 +296,7 @@ const FeeCalculator = () => {
 
                       {/* Brief description */}
                       <div>
-                        <label className="block text-xs font-semibold uppercase tracking-wide text-foreground mb-2">
+                        <label className="field-label">
                           {fc.descLabel}
                         </label>
                         <textarea
@@ -322,7 +321,7 @@ const FeeCalculator = () => {
 
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wide text-foreground mb-2">{fc.nameLabel}</label>
+                          <label className="field-label">{fc.nameLabel}</label>
                           <input
                             type="text"
                             required
@@ -334,7 +333,7 @@ const FeeCalculator = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wide text-foreground mb-2">{fc.emailLabel}</label>
+                          <label className="field-label">{fc.emailLabel}</label>
                           <input
                             type="email"
                             required
@@ -349,7 +348,7 @@ const FeeCalculator = () => {
 
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wide text-foreground mb-2">{fc.phoneLabel}</label>
+                          <label className="field-label">{fc.phoneLabel}</label>
                           <input
                             type="tel"
                             maxLength={20}
@@ -360,7 +359,7 @@ const FeeCalculator = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold uppercase tracking-wide text-foreground mb-2">{fc.contactTimeLabel}</label>
+                          <label className="field-label">{fc.contactTimeLabel}</label>
                           <div className="grid grid-cols-2 gap-2">
                             {fc.contactTimeOptions.map(o => (
                               <button
@@ -397,7 +396,7 @@ const FeeCalculator = () => {
                       <button
                         type="button"
                         onClick={() => setStep(s => s - 1)}
-                        className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-muted-foreground border border-border hover:text-foreground hover:border-foreground/30 transition-colors"
+                        className="btn btn-ghost btn-sm"
                       >
                         {isHe ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
                         {fc.back}
@@ -409,7 +408,7 @@ const FeeCalculator = () => {
                         type="button"
                         disabled={!canAdvance()}
                         onClick={() => setStep(s => s + 1)}
-                        className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="btn btn-primary disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         {fc.next}
                         {isHe ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
@@ -418,7 +417,7 @@ const FeeCalculator = () => {
                       <button
                         type="submit"
                         disabled={submitting || !form.name || !form.email || !form.consent}
-                        className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold bg-accent text-[#081527] hover:bg-accent/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="btn btn-primary disabled:opacity-40 disabled:cursor-not-allowed"
                       >
                         {submitting ? <><Loader2 size={16} className="animate-spin" />{fc.submitting}</> : fc.submitBtn}
                       </button>
@@ -432,16 +431,16 @@ const FeeCalculator = () => {
       </section>
 
       {/* Rich Info Section — SEO */}
-      <section className="py-16 bg-section-alt border-t border-border">
+      <section className="py-20 border-t border-border">
         <div className="container max-w-3xl">
           <h2 className="text-2xl font-display font-bold text-foreground mb-8">{fc.infoTitle}</h2>
           <div className="grid sm:grid-cols-2 gap-6 mb-12">
             {fc.infoItems.map((item, i) => {
               const Icon = [Scale, Briefcase, Layers, Clock][i] ?? Scale;
               return (
-                <div key={item.title} className="p-6 bg-background border border-border text-center">
-                  <Icon className="mx-auto mb-3 text-primary" size={28} strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="font-display font-semibold text-primary mb-2 text-base">{item.title}</h3>
+                <div key={item.title} className="panel p-6 text-center">
+                  <Icon className="mx-auto mb-3 text-accent" size={28} strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="font-display text-foreground mb-2 text-[1.2rem]">{item.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               );
@@ -482,17 +481,17 @@ const FeeCalculator = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-primary">
+      <section className="theme-night py-24 bg-background border-t border-border">
         <div className="container max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-primary-foreground mb-4">
+          <h2 className="section-h2 text-foreground mb-4">
             {isHe ? "מעדיפים לדבר ישירות?" : "Prefer to speak directly?"}
           </h2>
-          <p className="text-primary-foreground/75 mb-8">
+          <p className="lede mx-auto mb-8">
             {isHe ? "צרו קשר ונקבע שיחת ייעוץ ראשונית." : "Contact us and we'll schedule an initial consultation."}
           </p>
           <Link
             to={localePath("/contact")}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-[#081527] text-sm font-bold tracking-wide hover:bg-accent/90 transition-colors"
+            className="btn btn-primary"
           >
             {isHe ? "לצור קשר" : "Contact Us"}
           </Link>
