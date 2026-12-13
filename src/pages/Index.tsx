@@ -126,7 +126,7 @@ const Index = () => {
         mapTitle: "אנחנו על המפה",
         mapLead: "האופי הצעיר והדינמי של המשרד מאפשר לנו להתפתח במהירות ולהתאים את עצמנו לעולם שמשתנה מהר — לא רק בפן המשפטי.",
         mapItems: [
-          { t: "מתעדכנים בקצב של הרשת", d: "פלטפורמות, בינה מלאכותית ורגולציה משתנות כל הזמן. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
+          { t: "מתעדכנים בקצב של הרשת", d: "פוסט שצריך להסיר, הגבלה על פרופיל עסקי, מודל חדש של בינה מלאכותית — הכל קורה מהר ודורש תגובה מהירה. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
           { t: "מבינים את העולם שלכם", d: "אנחנו מכירים מקרוב את האופן שבו עסקים, יוצרים ומותגים פועלים ברשת — ולא רק את הדין שחל עליהם." },
           { t: "מהירים וישירים", d: "משרד צעיר, תהליכים קצרים ותקשורת ישירה — בקצב שבו דברים קורים ברשת." },
         ],
@@ -162,7 +162,7 @@ const Index = () => {
         mapTitle: "We're on the map",
         mapLead: "Our young, dynamic character lets us evolve quickly and keep pace with a fast-changing world — not only on the legal side.",
         mapItems: [
-          { t: "Moving at the pace of the web", d: "Platforms, AI and regulation keep changing. We follow those changes so our advice fits the way things work today." },
+          { t: "Moving at the pace of the web", d: "A post that needs to come down, a restricted business profile, a new AI model — everything moves fast and calls for a quick response. We follow those changes so our advice fits the way things work today." },
           { t: "We understand your world", d: "We know how businesses, creators and brands actually operate online — not just the law that applies to them." },
           { t: "Fast and direct", d: "A young firm, short processes and direct communication — at the pace things happen online." },
         ],
