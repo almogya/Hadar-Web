@@ -88,7 +88,7 @@ const Index = () => {
         eyebrow: "HY Law Offices — עו״ד הדר יצקן",
         line1: "בעיות משפטיות",
         line2: "שמתחילות ברשת.",
-        sub: "פרסום פוגעני, חשבון שנחסם, תוכן שהועתק, סימן מסחר דומה. לרוב יש שתי דרכים לפעול: מול הפלטפורמה עצמה, ובדרך המשפטית. עובדים בשתיהן.",
+        sub: "פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן.",
         primary: "מה קרה?",
         secondary: "פנייה ישירה",
         tags: [
@@ -227,7 +227,7 @@ const Index = () => {
                 </span>
               </h1>
 
-              <p className="lede mt-8 max-w-xl enter" style={{ ["--d" as string]: 3 }}>
+              <p className="lede mt-8 max-w-xl whitespace-pre-line enter" style={{ ["--d" as string]: 3 }}>
                 {hero.sub}
               </p>
 
