@@ -6,6 +6,8 @@ import SEOHead from "@/components/SEOHead";
 import DirectionalIcon from "@/components/DirectionalIcon";
 import Folio from "@/components/hy/Folio";
 import AreaGlyph from "@/components/hy/AreaGlyph";
+import { TrackMark } from "@/components/hy/TwoTrack";
+import { METHOD, SERVICE_TRACKS, problemForPage, contactHref, pick } from "@/lib/positioning";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { trackEvent } from "@/lib/analytics";
 
@@ -74,6 +76,14 @@ const PracticeAreaLayout = ({
   const number = idx >= 0 ? String(idx + 1).padStart(2, "0") : null;
   const others = areas.filter((a) => a.link !== areaPath);
 
+  // Positioning B: each service page answers a client problem, with a
+  // problem-specific call to action and (where it applies) the two tracks.
+  const tracks = SERVICE_TRACKS[areaPath];
+  const problem = problemForPage(areaPath);
+  const ctaTo = problem ? contactHref(problem.key) : "/contact";
+  const ctaLabel = problem ? pick(problem.cta, lang) : isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review";
+  const ctaClick = (location: string) => trackEvent("service_cta_click", { location, ...(problem ? { problem_type: problem.key } : {}) });
+
   const wa = `https://wa.me/972542234726?text=${encodeURIComponent(
     isHe ? "שלום, הגעתי מהאתר. אשמח לבדיקה ראשונית בנושא משפטי." : "Hello, I came from the website. I'd like an initial review of a legal matter.",
   )}`;
@@ -116,7 +126,7 @@ const PracticeAreaLayout = ({
             <div className="lg:col-span-7">
               <p className="eyebrow enter mb-6" style={{ ["--d" as string]: 1 }}>
                 {number && <span className="idx">{number}</span>}
-                {isHe ? "תחום עיסוק" : "Practice area"}
+                {problem ? pick(problem.text, lang) : isHe ? "תחום עיסוק" : "Practice area"}
               </p>
               <h1 id="area-title" className="display-l text-foreground enter" style={{ ["--d" as string]: 2 }}>
                 {pageTitle}
@@ -126,12 +136,12 @@ const PracticeAreaLayout = ({
               </p>
               <div className="mt-10 flex flex-wrap gap-3 enter" style={{ ["--d" as string]: 4 }}>
                 <Link
-                  to={localePath("/contact")}
+                  to={localePath(ctaTo)}
                   data-cta="service-page-cta"
-                  onClick={() => trackEvent("service_cta_click", { location: "practice_area_hero" })}
+                  onClick={() => ctaClick("practice_area_hero")}
                   className="btn btn-primary"
                 >
-                  {isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review"}
+                  {ctaLabel}
                   <DirectionalIcon size={16} className="dir-icon" />
                 </Link>
                 <a
@@ -162,6 +172,56 @@ const PracticeAreaLayout = ({
         <div className="container">
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="lg:col-span-8">
+              {tracks && (
+                <section aria-labelledby="tracks-heading" className="mb-20">
+                  <p className="eyebrow mb-5">{isHe ? "שני מסלולים" : "Two tracks"}</p>
+                  <h2 id="tracks-heading" className="section-h2 text-foreground">
+                    {isHe ? "מה אפשר לעשות" : "What can be done"}
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-[0.95rem] leading-relaxed text-muted-foreground">{pick(METHOD.lead, lang)}</p>
+
+                  <div className="mt-8 grid gap-4 md:grid-cols-2">
+                    {(["platform", "legal"] as const).map((k) => (
+                      <div key={k} className="panel p-6" data-reveal>
+                        <h3 className="flex items-center gap-3 text-[1rem] font-medium text-foreground">
+                          <TrackMark kind={k} />
+                          {pick(METHOD.tracks[k], lang)}
+                        </h3>
+                        <ul className="mt-5 flex flex-col gap-3">
+                          {pick(tracks[k], lang).map((item) => (
+                            <li key={item} className="border-s border-border ps-4 text-[0.9rem] leading-relaxed text-muted-foreground">
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 grid gap-4 md:grid-cols-[1.3fr_1fr]">
+                    <div className="panel p-6" data-reveal>
+                      <h3 className="text-[1rem] font-medium text-foreground">{isHe ? "מה להכין לפני שפונים" : "What to prepare"}</h3>
+                      <ol className="mt-4 flex flex-col gap-2.5">
+                        {pick(tracks.prepare, lang).map((item, i) => (
+                          <li key={item} className="flex gap-3 text-[0.9rem] leading-relaxed text-muted-foreground">
+                            <span className="font-mono text-[0.7rem] text-accent pt-1">{String(i + 1).padStart(2, "0")}</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div className="rounded-[var(--radius)] border border-dashed border-border p-6" data-reveal>
+                      <h3 className="text-[1rem] font-medium text-foreground">{isHe ? "במה זה תלוי" : "What it depends on"}</h3>
+                      <p className="mt-4 text-[0.9rem] leading-relaxed text-muted-foreground">{pick(tracks.depends, lang)}</p>
+                    </div>
+                  </div>
+
+                  <Link to={localePath(ctaTo)} data-cta="service-page-cta" onClick={() => ctaClick("practice_area_tracks")} className="btn btn-primary mt-8">
+                    {ctaLabel}
+                    <DirectionalIcon size={16} className="dir-icon" />
+                  </Link>
+                </section>
+              )}
               <div className="prose-hy area-prose">{children}</div>
             </div>
 
@@ -189,8 +249,8 @@ const PracticeAreaLayout = ({
                       </a>
                     </li>
                   </ul>
-                  <Link to={localePath("/contact")} className="btn btn-primary btn-sm w-full mt-5">
-                    {t.nav.cta}
+                  <Link to={localePath(ctaTo)} onClick={() => ctaClick("practice_area_aside")} className="btn btn-primary btn-sm w-full mt-5">
+                    {problem ? ctaLabel : t.nav.cta}
                   </Link>
                 </div>
 
@@ -233,12 +293,12 @@ const PracticeAreaLayout = ({
             </div>
             <div className="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
               <Link
-                to={localePath("/contact")}
+                to={localePath(ctaTo)}
                 data-cta="service-page-cta"
-                onClick={() => trackEvent("service_cta_click", { location: "practice_area" })}
+                onClick={() => ctaClick("practice_area")}
                 className="btn btn-primary"
               >
-                {isHe ? "השאירו פרטים לבדיקה ראשונית" : "Leave Details for an Initial Review"}
+                {ctaLabel}
                 <DirectionalIcon size={16} className="dir-icon" />
               </Link>
               <a href={wa} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-click" onClick={() => trackEvent("click_whatsapp", { location: "practice_area" })} className="btn btn-ghost">

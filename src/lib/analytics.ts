@@ -16,9 +16,9 @@ export function initAnalytics() {
 }
 
 /** Fire a GA4 "generate_lead" conversion event on successful form submission. */
-export function trackLead(source: string) {
+export function trackLead(source: string, params?: Record<string, string>) {
   if (typeof gtag !== "undefined") {
-    gtag("event", "generate_lead", { source, currency: "ILS", value: 0 });
+    gtag("event", "generate_lead", { source, currency: "ILS", value: 0, ...(params || {}) });
   }
 }
 

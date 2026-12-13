@@ -9,7 +9,9 @@ import DirectionalIcon from "@/components/DirectionalIcon";
 import Folio from "@/components/hy/Folio";
 import AreaGlyph from "@/components/hy/AreaGlyph";
 import SectionHeader from "@/components/hy/SectionHeader";
+import TwoTrack from "@/components/hy/TwoTrack";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { PROBLEMS, METHOD, RINGS, MARGIN_AREAS, pick } from "@/lib/positioning";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { trackEvent } from "@/lib/analytics";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -78,20 +80,21 @@ const Index = () => {
     availableLanguage: ["Hebrew", "English"],
   };
 
-  /* Hero copy — positioning approved in the redesign brief. Wording avoids
-     "expert/expertise" claims (Israel Bar advertising rules). */
+  /* Hero copy — positioning B ("legal problems that start online"), approved
+     Dec 2026. Wording avoids "expert"/"leading" claims and promised outcomes
+     (Israel Bar advertising rules). */
   const hero = isHe
     ? {
         eyebrow: "HY Law Offices — עו״ד הדר יצקן",
-        line1: "משפט. טכנולוגיה.",
-        line2: "העולם הדיגיטלי.",
-        sub: "ייעוץ וייצוג משפטי לעולם שהופך דיגיטלי יותר בכל יום.",
-        areas: ["קניין רוחני", "אינטרנט", "לשון הרע", "פרטיות"],
-        secondary: "לתחומי העיסוק",
+        line1: "בעיות משפטיות",
+        line2: "שמתחילות ברשת.",
+        sub: "פרסום פוגעני, חשבון שנחסם, תוכן שהועתק, סימן מסחר דומה. לרוב יש שתי דרכים לפעול: מול הפלטפורמה עצמה, ובדרך המשפטית. עובדים בשתיהן.",
+        primary: "מה קרה?",
+        secondary: "פנייה ישירה",
         tags: [
-          { idx: "01", label: "משפט" },
-          { idx: "02", label: "טכנולוגיה" },
-          { idx: "03", label: "העולם הדיגיטלי" },
+          { idx: "01", label: "תיעוד" },
+          { idx: "02", label: "מול הפלטפורמה" },
+          { idx: "03", label: "בדרך המשפטית" },
         ],
         rail: [
           { k: "LL.M במשפט וטכנולוגיה", v: "אוניברסיטת חיפה" },
@@ -101,15 +104,15 @@ const Index = () => {
       }
     : {
         eyebrow: "HY Law Offices — Hadar Yatzkan, Adv.",
-        line1: "Law. Technology.",
-        line2: "The digital world.",
-        sub: "Legal counsel for an increasingly digital world.",
-        areas: ["Intellectual Property", "Internet", "Defamation", "Privacy"],
-        secondary: "Practice areas",
+        line1: "Legal problems",
+        line2: "that start online.",
+        sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
+        primary: "What happened?",
+        secondary: "Contact directly",
         tags: [
-          { idx: "01", label: "Law" },
-          { idx: "02", label: "Technology" },
-          { idx: "03", label: "The digital world" },
+          { idx: "01", label: "Record" },
+          { idx: "02", label: "With the platform" },
+          { idx: "03", label: "Through the law" },
         ],
         rail: [
           { k: "LL.M. in Law & Technology", v: "University of Haifa" },
@@ -120,10 +123,19 @@ const Index = () => {
 
   const L = isHe
     ? {
+        problems: "מה קרה?",
+        problemsTitle: "בחרו את מה שהכי קרוב למה שקרה",
+        problemsSub: "כל בעיה מובילה לעמוד שמסביר מה אפשר לעשות מול הפלטפורמה, מה אפשר לעשות משפטית, ומה להכין לפני שפונים.",
+        toService: "לעמוד השירות",
+        toGuide: "למדריך",
+        notListed: "לא מוצאים את הבעיה ברשימה? תארו אותה בכמה מילים",
+        method: "השיטה",
         practice: "תחומי עיסוק",
-        approach: "הגישה",
-        process: "תהליך העבודה",
+        ringIdx: ["א", "ב"],
         clients: "למי אנחנו מסייעים",
+        aboutLead: "המשרד מטפל בבעיות משפטיות שמתחילות ברשת, ומלווה עסקים דיגיטליים בהגנה על המותג, התוכן והמוצר. הרקע: עבודה במשרדי עורכי דין בתחומי לשון הרע, קניין רוחני ומדיה דיגיטלית, ותואר שני במשפט וטכנולוגיה.",
+        contactTitle: "מה קרה? ספרו בכמה מילים.",
+        contactSub: "בחרו את סוג הבעיה והשאירו פרטים. הפנייה נבדקת, ותקבלו תשובה על הצעד הבא — מול הפלטפורמה, בדרך המשפטית, או בשתיהן.",
         about: "אודות",
         insights: "מאמרים ומדריכים",
         reviews: "ביקורות לקוחות",
@@ -141,10 +153,19 @@ const Index = () => {
         quickContact: "קישור מהיר לייעוץ",
       }
     : {
+        problems: "What happened?",
+        problemsTitle: "Pick what's closest to what happened",
+        problemsSub: "Each one leads to a page that explains what can be done with the platform, what can be done legally, and what to prepare before you get in touch.",
+        toService: "Service page",
+        toGuide: "Read the guide",
+        notListed: "Not on the list? Describe it in a few words",
+        method: "The method",
         practice: "Practice areas",
-        approach: "Approach",
-        process: "How we work",
+        ringIdx: ["A", "B"],
         clients: "Who we advise",
+        aboutLead: "The firm handles legal problems that start online, and helps digital businesses protect their brand, content and product. Background: work at law firms in defamation, intellectual property and digital media, and an LL.M. in Law & Technology.",
+        contactTitle: "What happened? Tell us in a few words.",
+        contactSub: "Choose the type of problem and leave your details. Your enquiry is reviewed and you hear back about the next step — with the platform, through the law, or both.",
         about: "About",
         insights: "Insights & guides",
         reviews: "Client reviews",
@@ -210,26 +231,18 @@ const Index = () => {
                 {hero.sub}
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2 enter" style={{ ["--d" as string]: 4 }} aria-label={isHe ? "תחומי ליבה" : "Core areas"}>
-                {hero.areas.map((a) => (
-                  <li key={a} className="chip chip-dot">
-                    {a}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 flex flex-wrap items-center gap-3 enter" style={{ ["--d" as string]: 5 }}>
+              <div className="mt-10 flex flex-wrap items-center gap-3 enter" style={{ ["--d" as string]: 4 }}>
                 <a
                   ref={primaryCta}
-                  href="#contact"
+                  href="#problems"
                   data-cta="hero-primary"
                   onClick={() => trackEvent("service_cta_click", { location: "hero" })}
                   className="btn btn-primary"
                 >
-                  {t.ctaSection.cta1}
+                  {hero.primary}
                   <DirectionalIcon size={16} className="dir-icon" />
                 </a>
-                <a href="#practice" className="btn btn-ghost">
+                <a href="#contact" className="btn btn-ghost">
                   {hero.secondary}
                 </a>
               </div>
@@ -302,16 +315,75 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 01 · PRACTICE AREAS ═══ */}
+      {/* ═══ 01 · PROBLEMS — "what happened?" ═══ */}
+      <section id="problems" className="relative py-28 md:py-40 scroll-mt-20" aria-labelledby="problems-heading">
+        <div className="container">
+          <SectionHeader index="01" eyebrow={L.problems} id="problems-heading" size="l" title={L.problemsTitle} sub={L.problemsSub} />
+
+          <ul className="mt-16 md:mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PROBLEMS.map((p, i) => (
+              <li key={p.key}>
+                <Link
+                  to={localePath(p.path ?? `/insights/${p.guide}`)}
+                  onClick={() => trackEvent("problem_select", { problem_type: p.key, location: "home" })}
+                  className="panel panel-float group flex h-full flex-col p-6"
+                  data-reveal
+                  style={{ ["--d" as string]: i % 4 }}
+                >
+                  <span className="flex items-center justify-between gap-3 text-[0.72rem]">
+                    <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-accent">{pick(p.short, lang)}</span>
+                  </span>
+                  <span className="mt-8 block font-display text-[1.3rem] leading-snug text-foreground">{pick(p.text, lang)}</span>
+                  <span className="mt-auto pt-8 inline-flex items-center gap-2 text-[0.82rem] text-foreground">
+                    {p.path ? L.toService : L.toGuide}
+                    <DirectionalIcon size={13} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10" data-reveal>
+            <a href="#contact" className="link-rule">
+              {L.notListed}
+              <DirectionalIcon size={14} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 02 · METHOD — two tracks ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="method-heading">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(40% 60% at 90% 30%, hsl(var(--signal) / 0.06), transparent 70%)" }} />
+        <div className="container relative">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7" data-reveal>
+              <p className="eyebrow mb-8">
+                <span className="idx">02</span>
+                {L.method}
+              </p>
+              <h2 id="method-heading" className="display-l text-foreground">
+                {pick(METHOD.title, lang)}
+              </h2>
+            </div>
+            <p className="lg:col-span-5 lede" data-reveal>
+              {pick(METHOD.lead, lang)}
+            </p>
+          </div>
+          <TwoTrack lang={lang} className="mt-14 md:mt-20" />
+        </div>
+      </section>
+
+      {/* ═══ 03 · PRACTICE AREAS — two rings ═══ */}
       <section id="practice" className="relative py-28 md:py-40 scroll-mt-20" aria-labelledby="practice-heading">
         <div className="container">
           <SectionHeader
-            index="01"
+            index="03"
             eyebrow={L.practice}
             id="practice-heading"
             size="l"
             title={t.practiceSection.heading}
-            sub={t.practiceSection.sub}
             action={
               <Link to={localePath("/practice-areas")} className="link-rule">
                 {t.practiceSection.viewAll}
@@ -320,95 +392,51 @@ const Index = () => {
             }
           />
 
-          <ul className="mt-16 md:mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:pb-16">
-            {t.practiceSection.areas.map((area, i) => (
-              <li key={area.link} className={i % 3 === 1 ? "lg:translate-y-16" : ""}>
-                <Link to={localePath(area.link)} className="panel panel-float group flex h-full flex-col p-7 md:p-8" data-reveal style={{ ["--d" as string]: i % 3 }}>
-                  <span className="flex items-start justify-between">
-                    <span className="font-mono text-[0.72rem] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                    <AreaGlyph area={area.link} size={52} className="text-foreground/70 transition-transform duration-500 ease-hy group-hover:-translate-y-1 group-hover:rotate-3" />
-                  </span>
-                  <h3 className="mt-10 font-display text-[1.65rem] leading-tight text-foreground">{area.title}</h3>
-                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground line-clamp-3">{area.desc}</p>
-                  <span className="mt-auto pt-8 inline-flex items-center gap-2 text-[0.85rem] text-foreground">
-                    {t.practiceAreasPage.learnMore}
-                    <DirectionalIcon size={14} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ═══ 02 · APPROACH ═══ */}
-      <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="approach-heading">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true" style={{ background: "radial-gradient(40% 60% at 90% 30%, hsl(var(--signal) / 0.06), transparent 70%)" }} />
-        <div className="container relative">
-          <div className="grid gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-7" data-reveal>
-              <p className="eyebrow mb-8">
-                <span className="idx">02</span>
-                {L.approach}
-              </p>
-              <h2 id="approach-heading" className="display-l text-foreground">
-                {t.hero.statement}
-              </h2>
-              <p className="lede mt-8 max-w-xl">{t.hero.sub}</p>
-            </div>
-            <div className="lg:col-span-5 lg:pt-24">
-              <ol className="flex flex-col gap-4">
-                {t.trust.items.map((item, i) => (
-                  <li key={item.title} className={`panel p-6 flex gap-5 ${i === 1 ? "lg:ms-8" : i === 2 ? "lg:ms-16" : ""}`} data-reveal style={{ ["--d" as string]: i }}>
-                    <span className="font-mono text-[0.72rem] text-accent pt-1.5">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="font-display text-[1.35rem] leading-snug text-foreground">{item.title}</h3>
-                      <p className="mt-1.5 text-[0.875rem] text-muted-foreground leading-relaxed">{item.sub}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          <div className="mt-20 md:mt-28 border-t border-border pt-10 grid gap-8 lg:grid-cols-12" data-reveal>
-            <div className="lg:col-span-4">
-              <h3 className="font-display text-[1.5rem] text-foreground leading-snug">{L.servicesTitle}</h3>
-              <p className="mt-2 text-[0.9rem] text-muted-foreground">{t.partners.sub}</p>
-            </div>
-            <ul className="lg:col-span-8 flex flex-wrap gap-2.5 content-start">
-              {t.partners.items.map((item) => (
-                <li key={item} className="chip chip-dot text-foreground/80">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ 03 · PROCESS ═══ */}
-      <section className="relative py-28 md:py-40" aria-labelledby="process-heading">
-        <div className="container">
-          <SectionHeader index="03" eyebrow={L.process} id="process-heading" title={t.process.heading} />
-          <ol className="relative mt-16 md:mt-20 grid gap-5 md:grid-cols-3">
-            <span className="hidden md:block absolute top-[2.15rem] inset-x-8 h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent" aria-hidden="true" />
-            {t.process.steps.map((step, i) => (
-              <li key={step.title} className="relative" data-reveal style={{ ["--d" as string]: i }}>
-                <span className="relative z-10 mb-6 flex h-[4.3rem] w-[4.3rem] items-center justify-center rounded-full border border-foreground/15 bg-background font-mono text-[0.8rem] text-foreground">
-                  <span className="absolute inset-1.5 rounded-full border border-dashed border-accent/40" aria-hidden="true" />
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="panel p-7">
-                  <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">
-                    {L.step} {i + 1}
-                  </p>
-                  <h3 className="mt-3 font-display text-[1.5rem] leading-snug text-foreground">{step.title}</h3>
-                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">{step.desc}</p>
+          {RINGS.map((ring, r) => {
+            const areas = ring.paths
+              .map((path) => t.practiceSection.areas.find((a) => a.link === path))
+              .filter((a): a is (typeof t.practiceSection.areas)[number] => Boolean(a));
+            return (
+              <div key={ring.key} className="mt-16 md:mt-20">
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 border-t border-border pt-6" data-reveal>
+                  <span className="font-mono text-[0.72rem] text-accent">{L.ringIdx[r]}</span>
+                  <h3 className="font-display text-[1.6rem] leading-snug text-foreground">{pick(ring.title, lang)}</h3>
+                  <p className="text-[0.9rem] text-muted-foreground">{pick(ring.sub, lang)}</p>
                 </div>
-              </li>
+                <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {areas.map((area, i) => (
+                    <li key={area.link}>
+                      <Link to={localePath(area.link)} className="panel panel-float group flex h-full flex-col p-7 md:p-8" data-reveal style={{ ["--d" as string]: i % 3 }}>
+                        <span className="flex items-start justify-between">
+                          <span className="font-mono text-[0.72rem] text-muted-foreground">
+                            {L.ringIdx[r]}
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <AreaGlyph area={area.link} size={r === 0 ? 52 : 42} className="text-foreground/70 transition-transform duration-500 ease-hy group-hover:-translate-y-1 group-hover:rotate-3" />
+                        </span>
+                        <h4 className="mt-10 font-display text-[1.5rem] leading-tight text-foreground">{area.title}</h4>
+                        <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground line-clamp-3">{area.desc}</p>
+                        <span className="mt-auto pt-8 inline-flex items-center gap-2 text-[0.85rem] text-foreground">
+                          {t.practiceAreasPage.learnMore}
+                          <DirectionalIcon size={14} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+
+          <div className="mt-10 flex flex-wrap items-center gap-2.5" data-reveal>
+            <span className="text-[0.82rem] text-muted-foreground me-2">{isHe ? "עוד במשרד:" : "Also:"}</span>
+            {MARGIN_AREAS.map((m) => (
+              <Link key={m.path} to={localePath(m.path)} className="chip hover:text-foreground hover:border-foreground/40 transition-colors">
+                <AreaGlyph area={m.path} size={16} accent={false} />
+                {pick(m.label, lang)}
+              </Link>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
@@ -434,65 +462,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 05 · ABOUT ═══ */}
-      <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="about-heading">
-        <div className="container">
-          <div className="grid items-center gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-5" data-reveal="rise-lg">
-              <div className="relative mx-auto max-w-sm lg:max-w-none">
-                <div className="absolute inset-0 translate-x-5 translate-y-5 rtl:-translate-x-5 rounded-[1.5rem] border border-accent/40" aria-hidden="true" />
-                <div className="panel relative overflow-hidden rounded-[1.5rem] p-2">
-                  <img
-                    src={headshotImg}
-                    alt={isHe ? "עו״ד הדר יצקן" : "Adv. Hadar Yatzkan"}
-                    width={1200}
-                    height={1600}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] w-full rounded-[1.1rem] object-cover object-top"
-                  />
-                </div>
-                <span className="panel-glass absolute -bottom-6 start-6 px-4 py-3 text-[0.8rem]">
-                  <span className="block text-foreground">{t.founder.credential}</span>
-                  <span className="block text-muted-foreground">{isHe ? "אוניברסיטת חיפה" : "University of Haifa"}</span>
-                </span>
-              </div>
-            </div>
-            <div className="lg:col-span-7 lg:ps-10" data-reveal>
-              <p className="eyebrow mb-8">
-                <span className="idx">05</span>
-                {L.about}
-              </p>
-              <h2 id="about-heading" className="display-l text-foreground">
-                {isHe ? "עו״ד הדר יצקן" : "Hadar Yatzkan, Adv."}
-              </h2>
-              <p className="mt-3 text-[1rem] text-silver">{t.founder.title}</p>
-              <p className="lede mt-8 max-w-2xl">{t.about.sub}</p>
-              <ul className="mt-10 border-t border-border">
-                {milestones.map((m, i) => (
-                  <li key={m.title} className="flex items-baseline gap-5 border-b border-border py-4">
-                    <span className="font-mono text-[0.7rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <div>
-                      <p className="text-[0.95rem] text-foreground">{m.title}</p>
-                      <p className="text-[0.82rem] text-muted-foreground mt-0.5">{m.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <Link to={localePath("/about")} className="link-rule mt-8">
-                {L.aboutLink}
-                <DirectionalIcon size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══ 06 · INSIGHTS ═══ */}
+      {/* ═══ 05 · INSIGHTS ═══ */}
       <section className="relative py-28 md:py-40" aria-labelledby="insights-heading">
         <div className="container">
           <SectionHeader
-            index="06"
+            index="05"
             eyebrow={L.insights}
             id="insights-heading"
             size="l"
@@ -528,6 +502,60 @@ const Index = () => {
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 06 · ABOUT ═══ */}
+      <section className="theme-night relative overflow-hidden bg-background py-28 md:py-40" aria-labelledby="about-heading">
+        <div className="container">
+          <div className="grid items-center gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-5" data-reveal="rise-lg">
+              <div className="relative mx-auto max-w-sm lg:max-w-none">
+                <div className="absolute inset-0 translate-x-5 translate-y-5 rtl:-translate-x-5 rounded-[1.5rem] border border-accent/40" aria-hidden="true" />
+                <div className="panel relative overflow-hidden rounded-[1.5rem] p-2">
+                  <img
+                    src={headshotImg}
+                    alt={isHe ? "עו״ד הדר יצקן" : "Adv. Hadar Yatzkan"}
+                    width={1200}
+                    height={1600}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] w-full rounded-[1.1rem] object-cover object-top"
+                  />
+                </div>
+                <span className="panel-glass absolute -bottom-6 start-6 px-4 py-3 text-[0.8rem]">
+                  <span className="block text-foreground">{t.founder.credential}</span>
+                  <span className="block text-muted-foreground">{isHe ? "אוניברסיטת חיפה" : "University of Haifa"}</span>
+                </span>
+              </div>
+            </div>
+            <div className="lg:col-span-7 lg:ps-10" data-reveal>
+              <p className="eyebrow mb-8">
+                <span className="idx">06</span>
+                {L.about}
+              </p>
+              <h2 id="about-heading" className="display-l text-foreground">
+                {isHe ? "עו״ד הדר יצקן" : "Hadar Yatzkan, Adv."}
+              </h2>
+              <p className="mt-3 text-[1rem] text-silver">{t.founder.title}</p>
+              <p className="lede mt-8 max-w-2xl">{L.aboutLead}</p>
+              <ul className="mt-10 border-t border-border">
+                {milestones.map((m, i) => (
+                  <li key={m.title} className="flex items-baseline gap-5 border-b border-border py-4">
+                    <span className="font-mono text-[0.7rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="text-[0.95rem] text-foreground">{m.title}</p>
+                      <p className="text-[0.82rem] text-muted-foreground mt-0.5">{m.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link to={localePath("/about")} className="link-rule mt-8">
+                {L.aboutLink}
+                <DirectionalIcon size={14} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -613,9 +641,9 @@ const Index = () => {
                 {L.contact}
               </p>
               <h2 id="contact-heading" className="display-l text-foreground">
-                {t.ctaSection.heading}
+                {L.contactTitle}
               </h2>
-              <p className="lede mt-6">{t.ctaSection.sub}</p>
+              <p className="lede mt-6">{L.contactSub}</p>
 
               <ul className="mt-12 border-t border-border">
                 {[

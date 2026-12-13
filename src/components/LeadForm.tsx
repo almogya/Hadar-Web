@@ -4,6 +4,7 @@ import { Loader2, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE } from "@/lib/emailConfig";
 import { trackLead, trackEvent } from "@/lib/analytics";
+import { PROBLEMS, problemByKey, pick } from "@/lib/positioning";
 
 interface LeadFormProps {
   /** Visual theme: "navy" premium card (hero) or "light" card (service/inline). */
@@ -27,7 +28,7 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
   const { lang } = useLanguage();
   const isHe = lang === "he";
 
-  const [form, setForm] = useState({ name: "", phone: "", email: "", consent: false });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", problem: "", consent: false });
   const [errors, setErrors] = useState<{ name?: boolean; phone?: boolean; email?: boolean; consent?: boolean }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [honeypot, setHoneypot] = useState("");
@@ -40,6 +41,9 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
     name: isHe ? "שם מלא" : "Full name",
     phone: isHe ? "טלפון" : "Phone",
     email: isHe ? 'דוא"ל' : "Email",
+    problem: isHe ? "מה קרה? (לא חובה)" : "What happened? (optional)",
+    problemPlaceholder: isHe ? "בחרו את מה שהכי קרוב" : "Choose the closest",
+    problemOther: isHe ? "משהו אחר" : "Something else",
     submit: isHe ? "שליחת טופס פנייה" : "Submit Inquiry",
     sending: isHe ? "שולח..." : "Sending...",
     micro: isHe
@@ -83,6 +87,7 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
     }
     lastSubmit.current = now;
     setStatus("sending");
+    const chosen = problemByKey(form.problem);
 
     try {
       await emailjs.send(
@@ -93,13 +98,13 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
           from_email: form.email,
           phone: form.phone,
           company: "—",
-          matter_type: isHe ? `ליד מהאתר (${source})` : `Website lead (${source})`,
+          matter_type: [isHe ? `ליד מהאתר (${source})` : `Website lead (${source})`, chosen ? pick(chosen.text, lang) : form.problem === "other" ? t.problemOther : ""].filter(Boolean).join(" · "),
           message: isHe ? "ליד מטופס מהיר — בקשה לבדיקה ראשונית." : "Quick-form lead — initial review request.",
           reply_to: form.email,
         },
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
-      trackLead(`lead_form_${source}`);
+      trackLead(`lead_form_${source}`, { problem_type: form.problem || "none" });
       trackEvent("hero_form_submit", { source });
       setStatus("success");
     } catch {
@@ -192,6 +197,25 @@ const LeadForm = ({ variant = "navy", source = "hero", heading, headingHe, sub, 
             />
             {errors.email && <p id={`lf-email-err-${source}`} className="text-destructive text-[0.75rem] mt-1.5">{t.errEmail}</p>}
           </div>
+        </div>
+
+        <div>
+          <label htmlFor={`lf-problem-${source}`} className="field-label">{t.problem}</label>
+          <select
+            id={`lf-problem-${source}`}
+            value={form.problem}
+            onFocus={onFirstInteraction}
+            onChange={(e) => setForm({ ...form, problem: e.target.value })}
+            className="field"
+          >
+            <option value="">{t.problemPlaceholder}</option>
+            {PROBLEMS.map((p) => (
+              <option key={p.key} value={p.key}>
+                {pick(p.text, lang)}
+              </option>
+            ))}
+            <option value="other">{t.problemOther}</option>
+          </select>
         </div>
 
         <label className="flex items-start gap-3 text-[0.78rem] leading-relaxed cursor-pointer text-muted-foreground">

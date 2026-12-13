@@ -6,7 +6,7 @@ import DirectionalIcon from "@/components/DirectionalIcon";
 import ReadingProgress from "@/components/hy/ReadingProgress";
 import RichText from "@/components/hy/RichText";
 import { useLanguage } from "@/i18n/LanguageContext";
-import headshotImg from "@/assets/attorney-headshot.jpg";
+import { problemForArticle } from "@/lib/positioning";
 
 export interface ArticleFrameProps {
   slug: string;
@@ -67,7 +67,10 @@ const ArticleFrame = ({
   const external = (links ?? []).filter((l) => !l.url.startsWith("/"));
 
   const pool = t.insightsPage.articles.filter((a) => a.pillar && a.slug && a.slug !== slug);
-  const related = [...pool.filter((a) => a.category === catKey), ...pool.filter((a) => a.category !== catKey)].slice(0, 3);
+  // Related: same client problem first, then same category, then the rest.
+  const prob = problemForArticle(slug);
+  const rank = (a: (typeof pool)[number]) => (prob && problemForArticle(a.slug) === prob ? 0 : a.category === catKey ? 1 : 2);
+  const related = [...pool].sort((a, b) => rank(a) - rank(b)).slice(0, 3);
 
   const toc = [
     ...sections.map((s, i) => ({ id: `s-${i + 1}`, label: s.heading })),
@@ -77,8 +80,8 @@ const ArticleFrame = ({
   ];
 
   const L = isHe
-    ? { by: "מאת", author: "עו״ד הדר יצקן", read: `${minutes} דקות קריאה`, inThis: "במאמר זה", further: "לקריאה נוספת", sources: "קישורים שימושיים", related: "מאמרים קשורים", progress: "התקדמות קריאה", profile: "לפרופיל" }
-    : { by: "By", author: "Adv. Hadar Yatzkan", read: `${minutes} min read`, inThis: "In this article", further: "Further Reading", sources: "Useful Links", related: "Related articles", progress: "Reading progress", profile: "Profile" };
+    ? { by: "פורסם על ידי", author: "HY Law Offices", firm: "בעיות משפטיות שמתחילות ברשת", read: `${minutes} דקות קריאה`, inThis: "במאמר זה", further: "לקריאה נוספת", sources: "קישורים שימושיים", related: "מאמרים קשורים", progress: "התקדמות קריאה", profile: "לפרופיל" }
+    : { by: "Published by", author: "HY Law Offices", firm: "Legal problems that start online", read: `${minutes} min read`, inThis: "In this article", further: "Further Reading", sources: "Useful Links", related: "Related articles", progress: "Reading progress", profile: "Profile" };
 
   return (
     <>
@@ -118,11 +121,10 @@ const ArticleFrame = ({
             </h1>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.82rem] text-muted-foreground enter" style={{ ["--d" as string]: 3 }}>
-              <Link to={localePath("/about")} className="group flex items-center gap-3" rel="author">
-                <img src={headshotImg} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover object-top border border-border" loading="lazy" decoding="async" />
-                <span>
-                  {L.by} <span className="text-foreground group-hover:text-accent transition-colors">{L.author}</span>
-                </span>
+              {/* Publisher, not author: the articles were prepared with AI tools (see the
+                  knowledge-centre note), so no personal byline until each is reviewed. */}
+              <Link to={localePath("/about")} className="group">
+                {L.by} <span className="text-foreground group-hover:text-accent transition-colors">{L.author}</span>
               </Link>
               {reviewed && <span>{reviewed}</span>}
               {!reviewed && hubEntry?.date && <span>{hubEntry.date}</span>}
@@ -239,12 +241,11 @@ const ArticleFrame = ({
 
             {authorNote && <p className="mt-12 text-[0.9rem] italic text-muted-foreground">{authorNote}</p>}
 
-            {/* Author */}
+            {/* Publisher */}
             <div className="mt-14 flex items-center gap-5 border-t border-border pt-8">
-              <img src={headshotImg} alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top border border-border" loading="lazy" decoding="async" />
               <div className="flex-1">
                 <p className="text-[0.95rem] text-foreground">{L.author}</p>
-                <p className="text-[0.82rem] text-muted-foreground">{t.founder.title}</p>
+                <p className="text-[0.82rem] text-muted-foreground">{L.firm}</p>
               </div>
               <Link to={localePath("/about")} className="link-rule text-[0.85rem]">
                 {L.profile}

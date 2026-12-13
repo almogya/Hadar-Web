@@ -5,8 +5,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
-
-const CATEGORY_KEYS = ["ip", "trademarks", "copyright", "ai", "techLaw", "litigation", "defamation"] as const;
+import { PROBLEMS, problemForArticle, problemByKey, contactHref, pick } from "@/lib/positioning";
 
 interface ArticlePreview {
   title: string;
@@ -18,7 +17,8 @@ interface ArticlePreview {
 const Insights = () => {
   const { t, lang, localePath } = useLanguage();
   const isHe = lang === "he";
-  const [activeCategory, setActiveCategory] = useState("all");
+  // Library is organised by client problem (positioning B), not by legal category.
+  const [activeProblem, setActiveProblem] = useState("all");
   const [previewArticle, setPreviewArticle] = useState<ArticlePreview | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
@@ -27,7 +27,14 @@ const Insights = () => {
   const pillarArticles = articles.filter((a) => a.pillar);
   const [lead, ...restFeatured] = pillarArticles.slice(0, 3);
 
-  const filtered = activeCategory === "all" ? articles : articles.filter((a) => a.category === activeCategory);
+  const filtered = activeProblem === "all" ? articles : articles.filter((a) => problemForArticle(a.slug) === activeProblem);
+  const countFor = (key: string) => articles.filter((a) => problemForArticle(a.slug) === key).length;
+
+  // /insights?problem=… opens the library on that problem.
+  useEffect(() => {
+    const p = problemByKey(new URLSearchParams(window.location.search).get("problem"));
+    if (p) setActiveProblem(p.key);
+  }, []);
   const catLabel = (c: string) => t.insightsPage.categories[c as keyof typeof t.insightsPage.categories] || c;
 
   // Preview dialog: focus management + Escape
@@ -130,15 +137,18 @@ const Insights = () => {
             </h2>
           </div>
 
-          {/* Category filters */}
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={isHe ? "סינון לפי קטגוריה" : "Filter by category"}>
-            {(["all", ...CATEGORY_KEYS] as const).map((key) => {
-              const active = activeCategory === key;
+          {/* Problem filters */}
+          <p className="mt-8 text-[0.85rem] text-muted-foreground">{isHe ? "לפי מה שקרה:" : "By what happened:"}</p>
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={isHe ? "סינון לפי סוג הבעיה" : "Filter by problem"}>
+            {(["all", ...PROBLEMS.map((p) => p.key)] as const).map((key) => {
+              const active = activeProblem === key;
+              const count = key === "all" ? articles.length : countFor(key);
+              if (count === 0) return null;
               return (
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setActiveCategory(key)}
+                  onClick={() => setActiveProblem(key)}
                   aria-pressed={active}
                   className={`rounded-full px-4 py-2 text-[0.8rem] transition-all duration-200 border ${
                     active
@@ -146,11 +156,36 @@ const Insights = () => {
                       : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
                   }`}
                 >
-                  {key === "all" ? t.insightsPage.filterAll : t.insightsPage.categories[key]}
+                  {key === "all" ? t.insightsPage.filterAll : pick(problemByKey(key)!.short, lang)}
+                  <span className="ms-2 font-mono text-[0.7rem] opacity-70">{count}</span>
                 </button>
               );
             })}
           </div>
+
+          {/* The problem's service page and a matching call to action */}
+          {activeProblem !== "all" &&
+            (() => {
+              const p = problemByKey(activeProblem);
+              if (!p) return null;
+              return (
+                <div className="panel mt-6 flex flex-wrap items-center justify-between gap-4 p-5">
+                  <p className="text-[0.95rem] text-foreground">{pick(p.text, lang)}</p>
+                  <div className="flex flex-wrap gap-5">
+                    {p.path && (
+                      <Link to={localePath(p.path)} className="link-rule text-[0.85rem]">
+                        {isHe ? "לעמוד השירות" : "Service page"}
+                        <DirectionalIcon size={13} />
+                      </Link>
+                    )}
+                    <Link to={localePath(contactHref(p.key))} className="link-rule text-[0.85rem]">
+                      {pick(p.cta, lang)}
+                      <DirectionalIcon size={13} />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })()}
 
           {/* Articles */}
           <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">

@@ -2,12 +2,13 @@ import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE } from "@/lib/emailConfig";
 import { trackLead } from "@/lib/analytics";
+import { problemByKey, pick, type Problem } from "@/lib/positioning";
 
 const MATTER_KEYS = ["defamation", "profiles", "ip", "trademarks", "copyright", "privacy", "ai", "tech", "litigation", "general"] as const;
 
@@ -20,6 +21,16 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const lastSubmit = useRef(0);
   const navigate = useNavigate();
+  const [problem, setProblem] = useState<Problem | undefined>();
+
+  // Arriving from a problem-specific call to action (/contact?problem=…):
+  // preselect the matching matter type and keep the problem for the email.
+  useEffect(() => {
+    const p = problemByKey(new URLSearchParams(window.location.search).get("problem"));
+    if (!p) return;
+    setProblem(p);
+    setForm((f) => (f.matterType ? f : { ...f, matterType: p.matter }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,13 +50,13 @@ const Contact = () => {
           from_email: form.email,
           phone: form.phone || "—",
           company: form.company || "—",
-          matter_type: form.matterType || "—",
+          matter_type: [form.matterType || "—", problem ? pick(problem.text, lang) : ""].filter(Boolean).join(" · "),
           message: form.message,
           reply_to: form.email,
         },
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
-      trackLead("contact_form");
+      trackLead("contact_form", { problem_type: problem?.key || form.matterType || "none" });
       setForm({ name: "", email: "", phone: "", company: "", matterType: "", message: "", consent: false });
       navigate(localePath("/thank-you"));
     } catch {
@@ -256,6 +267,12 @@ const Contact = () => {
                         <option key={key} value={key}>{t.contact.matterTypes[key]}</option>
                       ))}
                     </select>
+                    {problem && (
+                      <p className="mt-2 text-[0.78rem] text-muted-foreground">
+                        {lang === "he" ? "הגעתם בנושא: " : "You came about: "}
+                        <span className="text-foreground">{pick(problem.text, lang)}</span>
+                      </p>
+                    )}
                   </div>
 
                   <div>
