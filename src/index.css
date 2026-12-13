@@ -925,13 +925,12 @@ html[dir="rtl"] .tri-rig {
 }
 .tri-chip.is-apex { transform: translate3d(-50%, calc(-100% - 16px), 24px); }
 /* Base labels lean inward so they stay inside narrow screens. */
-.tri-chip.is-left { transform: translate3d(-30%, 16px, 24px); }
-.tri-chip.is-right { transform: translate3d(-70%, 16px, 24px); }
+.tri-chip.is-left { transform: translate3d(-40%, 16px, 24px); }
+.tri-chip.is-right { transform: translate3d(-60%, 16px, 24px); }
 .tri-chip-inner {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 1rem;
+  padding: 0.6em 1.15em;
   border-radius: 999px;
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03)),
@@ -942,21 +941,14 @@ html[dir="rtl"] .tri-rig {
     0 18px 40px -18px rgba(0, 0, 0, 0.85);
   color: rgba(237, 234, 228, 0.95);
   font-family: var(--font-sans);
-  font-size: clamp(0.82rem, 1.5vw, 0.98rem);
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.15;
   white-space: nowrap;
   animation:
     tri-bob 6s var(--ease-in-out) infinite,
     tri-chip var(--loop) var(--ease-out) infinite;
   animation-delay: calc(var(--n) * -2s), calc(var(--n) * var(--loop) / 3);
-}
-.tri-chip-inner b {
-  font-family: var(--font-mono);
-  font-size: 0.68em;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: hsl(var(--signal));
 }
 
 /* Intro: layers start compressed and labels hidden, then settle once. */

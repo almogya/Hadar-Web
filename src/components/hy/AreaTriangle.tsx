@@ -11,11 +11,11 @@ interface AreaTriangleProps {
 
 /* Geometry — viewBox 400×400. The apex sits top-centre; the two base corners
    are physical left/right, mapped to inline start/end by `rtl`. */
-const APEX = [200, 66];
-const LEFT = [38, 346];
-const RIGHT = [362, 346];
-const CENTRE = [200, 252.7];
-const INRADIUS = 93;
+const APEX = [200, 104];
+const LEFT = [70, 330];
+const RIGHT = [330, 330];
+const CENTRE = [200, 254.7];
+const INRADIUS = 75;
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -42,7 +42,7 @@ const AreaTriangle = ({ labels, rtl = false, interactive = false, className = ""
   // Reading order: apex, then inline-start corner, then inline-end corner.
   const start = rtl ? RIGHT : LEFT;
   const end = rtl ? LEFT : RIGHT;
-  const outline = roundedPath([APEX, start, end], 14);
+  const outline = roundedPath([APEX, start, end], 12);
 
   useEffect(() => {
     const el = ref.current;
@@ -134,8 +134,8 @@ const AreaTriangle = ({ labels, rtl = false, interactive = false, className = ""
               <path d={outline} fill="rgba(22,24,28,0.4)" />
               <path d={outline} fill="url(#tri-mid)" stroke="rgba(255,255,255,0.14)" />
               <g clipPath="url(#tri-clip-mid)" fill="rgba(237,234,228,0.16)">
-                {Array.from({ length: 11 }).map((_, i) => (
-                  <rect key={i} x={56} y={136 + i * 19} width={i % 3 === 2 ? 190 : 288} height="3.5" rx="1.75" />
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <rect key={i} x={84} y={160 + i * 17} width={i % 3 === 2 ? 150 : 232} height="3" rx="1.5" />
                 ))}
               </g>
             </svg>
@@ -168,7 +168,7 @@ const AreaTriangle = ({ labels, rtl = false, interactive = false, className = ""
                 ))}
               </g>
               <circle cx={CENTRE[0]} cy={CENTRE[1]} r={INRADIUS} stroke="rgba(237,234,228,0.3)" />
-              <circle cx={CENTRE[0]} cy={CENTRE[1]} r={INRADIUS - 24} stroke="rgba(237,234,228,0.18)" strokeDasharray="2 6" />
+              <circle cx={CENTRE[0]} cy={CENTRE[1]} r={INRADIUS - 20} stroke="rgba(237,234,228,0.18)" strokeDasharray="2 6" />
 
               {/* Core */}
               <circle className="tri-core" cx={CENTRE[0]} cy={CENTRE[1]} r="13" stroke="hsl(var(--signal))" strokeOpacity="0.5" />
@@ -198,10 +198,7 @@ const AreaTriangle = ({ labels, rtl = false, interactive = false, className = ""
           {/* Labels */}
           {chips.map((c, i) => (
             <span key={c.label} className={`tri-chip ${c.cls}`} style={{ ...c.pos, ["--n" as string]: i }}>
-              <span className="tri-chip-inner">
-                <b>{`0${i + 1}`}</b>
-                {c.label}
-              </span>
+              <span className="tri-chip-inner">{c.label}</span>
             </span>
           ))}
         </div>
