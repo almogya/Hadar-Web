@@ -88,7 +88,7 @@ const Index = () => {
         line2: "במקום אחד",
         sub: "",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
-        formTitle: "נתקלתם בבעיה משפטית? אתם צריכים עורך דין שאיתכם בזה יחד.",
+        formTitle: "נתקלתם בבעיה משפטית?",
         formSub: "מלאו פרטים ונחזור אליכם",
       }
     : {
@@ -97,7 +97,7 @@ const Index = () => {
         line2: "that start online.",
         sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
-        formTitle: "Facing a legal problem? You need a lawyer who's in it with you.",
+        formTitle: "Facing a legal problem?",
         formSub: "Fill in your details and we'll get back to you",
       };
 
@@ -504,7 +504,7 @@ const Index = () => {
                     <span className="font-mono text-[0.7rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <p className="text-[0.95rem] text-foreground">{m.title}</p>
-                      <p className="text-[0.82rem] text-muted-foreground mt-0.5">{m.desc}</p>
+                      {m.desc && <p className="text-[0.82rem] text-muted-foreground mt-0.5">{m.desc}</p>}
                     </div>
                   </li>
                 ))}
