@@ -87,7 +87,8 @@ const Index = () => {
         line2: "במקום אחד",
         sub: "",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
-        formTitle: "פנו ל-HY Law Offices והתחילו לנהל משפטית את הנכסים הדיגיטליים שלכם",
+        formTitle: "יש לכם בעיה משפטית? בואו נעבוד יחד.",
+        formSub: "מלאו פרטים ונחזור אליכם",
       }
     : {
         eyebrow: "HY Law Offices — Hadar Yatzkan, Adv.",
@@ -95,7 +96,8 @@ const Index = () => {
         line2: "that start online.",
         sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
-        formTitle: "Contact HY Law Offices and start managing the legal side of your digital assets",
+        formTitle: "Have a legal problem? Let's work together.",
+        formSub: "Fill in your details and we'll get back to you",
       };
 
   const L = isHe
@@ -226,7 +228,7 @@ const Index = () => {
       <section id="start" className="theme-night relative bg-background border-t border-border py-20 md:py-28 scroll-mt-16">
         <div className="container">
           <div className="mx-auto max-w-2xl" data-reveal="rise-lg">
-            <LeadForm variant="navy" source="home_top" headingHe={hero.formTitle} heading={hero.formTitle} />
+            <LeadForm variant="navy" source="home_top" headingHe={hero.formTitle} heading={hero.formTitle} subHe={hero.formSub} sub={hero.formSub} />
           </div>
         </div>
       </section>
