@@ -88,7 +88,7 @@ const Index = () => {
         eyebrow: "HY Law Offices — עו״ד הדר יצקן",
         line1: "כל הפתרונות המשפטיים שלכם",
         line2: "במקום אחד",
-        sub: "פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן.",
+        sub: "",
         primary: "מקרים נפוצים",
         secondary: "פנייה ישירה",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
@@ -219,9 +219,11 @@ const Index = () => {
                 </span>
               </h1>
 
-              <p className="lede mt-8 max-w-xl whitespace-pre-line enter" style={{ ["--d" as string]: 3 }}>
-                {hero.sub}
-              </p>
+              {hero.sub && (
+                <p className="lede mt-8 max-w-xl whitespace-pre-line enter" style={{ ["--d" as string]: 3 }}>
+                  {hero.sub}
+                </p>
+              )}
 
               <div className="mt-10 flex flex-wrap items-center gap-3 enter" style={{ ["--d" as string]: 4 }}>
                 <a

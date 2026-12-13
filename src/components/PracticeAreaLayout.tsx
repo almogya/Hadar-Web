@@ -284,7 +284,14 @@ const PracticeAreaLayout = ({
         <div className="container relative">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-8">
-              <h2 className="display-l text-foreground">{isHe ? ctaTitleHe || "בואו נדבר על האסטרטגיה שלכם" : ctaTitle || "Discuss Your Needs"}</h2>
+              <h2 className="display-l text-foreground">
+                {/* A title may hold several sentences separated by "\n"; each is balanced on its own. */}
+                {(isHe ? ctaTitleHe || "בואו נדבר על האסטרטגיה שלכם" : ctaTitle || "Discuss Your Needs").split("\n").map((line) => (
+                  <span key={line} className="block" style={{ textWrap: "balance" }}>
+                    {line}
+                  </span>
+                ))}
+              </h2>
               <p className="lede mt-6 max-w-2xl">
                 {isHe
                   ? ctaDescHe || "נשמח לעזור לכם להגן על הקניין הרוחני ולקדם את המטרות העסקיות שלכם."

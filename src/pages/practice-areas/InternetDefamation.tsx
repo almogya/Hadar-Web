@@ -50,7 +50,7 @@ const InternetDefamation = () => {
       seoDesc="Internet defamation in Israel: platform reports, warning letters, injunctions and civil claims under the Prohibition of Defamation Law."
       seoDescHe="פרסום פוגע או שקרי ברשת? דיווח לפלטפורמה, מכתב התראה, צו מניעה ותביעה לפי חוק איסור לשון הרע: מה בודקים, מה מכינים ומהם לוחות הזמנים."
       ctaTitle="Want us to review the publication?"
-      ctaTitleHe="רוצים שנבחן את הפרסום?"
+      ctaTitleHe={"פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן."}
       ctaDescHe="כתבו בקצרה מה פורסם, היכן ומתי נודע לכם עליו, והדביקו קישור לפרסום. צילומי מסך ומסמכים נבקש בהמשך, אם יהיה בהם צורך. נבדוק אילו מסלולים רלוונטיים ונחזור אליכם. הפנייה אינה יוצרת יחסי עורך דין–לקוח. אין לשלוח בשלב זה מידע חסוי."
       relatedLinks={[
         { path: "/practice-areas/user-blocking", labelEn: "Business Profile Harm", labelHe: "פגיעה בפרופיל עסקי ברשת" },
