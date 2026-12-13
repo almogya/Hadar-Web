@@ -9,6 +9,7 @@ import DirectionalIcon from "@/components/DirectionalIcon";
 import AreaOrbit from "@/components/hy/AreaOrbit";
 import AreaGlyph from "@/components/hy/AreaGlyph";
 import SectionHeader from "@/components/hy/SectionHeader";
+import MapMark from "@/components/hy/MapMark";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PROBLEMS, RINGS, MARGIN_AREAS, pick } from "@/lib/positioning";
 import { trackEvent } from "@/lib/analytics";
@@ -87,7 +88,7 @@ const Index = () => {
         line2: "במקום אחד",
         sub: "",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
-        formTitle: "יש לכם בעיה משפטית? בואו נעבוד יחד.",
+        formTitle: "נתקלתם בבעיה משפטית? אתם צריכים עורך דין שאיתכם בזה יחד.",
         formSub: "מלאו פרטים ונחזור אליכם",
       }
     : {
@@ -96,7 +97,7 @@ const Index = () => {
         line2: "that start online.",
         sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
-        formTitle: "Have a legal problem? Let's work together.",
+        formTitle: "Facing a legal problem? You need a lawyer who's in it with you.",
         formSub: "Fill in your details and we'll get back to you",
       };
 
@@ -121,6 +122,14 @@ const Index = () => {
         contact: "יצירת קשר",
         allInsights: "לכל המאמרים",
         aboutLink: "לפרופיל המלא",
+        firm: "המשרד",
+        mapTitle: "אנחנו על המפה",
+        mapLead: "האופי הצעיר והדינמי של המשרד מאפשר לנו להתפתח במהירות ולהתאים את עצמנו לעולם שמשתנה מהר — לא רק בפן המשפטי.",
+        mapItems: [
+          { t: "מתעדכנים בקצב של הרשת", d: "פלטפורמות, בינה מלאכותית ורגולציה משתנות כל הזמן. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
+          { t: "מבינים את העולם שלכם", d: "אנחנו מכירים מקרוב את האופן שבו עסקים, יוצרים ומותגים פועלים ברשת — ולא רק את הדין שחל עליהם." },
+          { t: "מהירים וישירים", d: "משרד צעיר, תהליכים קצרים ותקשורת ישירה — בקצב שבו דברים קורים ברשת." },
+        ],
         servicesTitle: t.partners.heading,
         step: "שלב",
         call: "טלפון",
@@ -149,6 +158,14 @@ const Index = () => {
         contact: "Contact",
         allInsights: "All insights",
         aboutLink: "Full profile",
+        firm: "The firm",
+        mapTitle: "We're on the map",
+        mapLead: "Our young, dynamic character lets us evolve quickly and keep pace with a fast-changing world — not only on the legal side.",
+        mapItems: [
+          { t: "Moving at the pace of the web", d: "Platforms, AI and regulation keep changing. We follow those changes so our advice fits the way things work today." },
+          { t: "We understand your world", d: "We know how businesses, creators and brands actually operate online — not just the law that applies to them." },
+          { t: "Fast and direct", d: "A young firm, short processes and direct communication — at the pace things happen online." },
+        ],
         servicesTitle: t.partners.heading,
         step: "Step",
         call: "Phone",
@@ -501,10 +518,34 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 06 · TESTIMONIALS ═══ */}
+      {/* ═══ 06 · ON THE MAP — the firm ═══ */}
+      <section className="relative py-28 md:py-40" aria-labelledby="map-heading">
+        <div className="container">
+          <SectionHeader
+            index="06"
+            eyebrow={L.firm}
+            id="map-heading"
+            size="l"
+            title={L.mapTitle}
+            sub={L.mapLead}
+            action={<MapMark className="hidden w-[13rem] md:block" />}
+          />
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius)] border border-border bg-border md:grid-cols-3">
+            {L.mapItems.map((m, i) => (
+              <div key={m.t} className="bg-background p-8 md:p-10" data-reveal="fade" style={{ ["--d" as string]: i }}>
+                <span className="font-mono text-[0.72rem] text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-8 font-display text-[1.5rem] leading-snug text-foreground">{m.t}</h3>
+                <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">{m.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ 07 · TESTIMONIALS ═══ */}
       <section id="testimonials" className="relative pb-28 md:pb-40 scroll-mt-24" aria-labelledby="testimonials-heading">
         <div className="container">
-          <SectionHeader index="06" eyebrow={L.reviews} id="testimonials-heading" title={t.testimonials.heading} />
+          <SectionHeader index="07" eyebrow={L.reviews} id="testimonials-heading" title={t.testimonials.heading} />
           <div className="mt-14 columns-1 md:columns-2 lg:columns-3 gap-5 [column-fill:_balance]">
             {t.testimonials.items.map((item, i) => (
               <figure key={i} className="panel mb-5 break-inside-avoid p-7" data-reveal style={{ ["--d" as string]: i % 3 }}>
@@ -531,14 +572,14 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 07 · FAQ ═══ */}
+      {/* ═══ 08 · FAQ ═══ */}
       <section className="relative pb-28 md:pb-40" aria-labelledby="faq-heading">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-32" data-reveal>
                 <p className="eyebrow mb-6">
-                  <span className="idx">07</span>
+                  <span className="idx">08</span>
                   {L.faq}
                 </p>
                 <h2 id="faq-heading" className="section-h2 text-foreground">
@@ -568,7 +609,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══ 08 · CONTACT ═══ */}
+      {/* ═══ 09 · CONTACT ═══ */}
       <section id="contact" className="theme-night relative overflow-hidden bg-background py-28 md:py-40 scroll-mt-16" aria-labelledby="contact-heading">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute inset-0" style={{ background: "radial-gradient(50% 60% at 20% 80%, hsl(var(--signal) / 0.08), transparent 70%)" }} />
@@ -578,7 +619,7 @@ const Index = () => {
           <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6" data-reveal>
               <p className="eyebrow mb-8">
-                <span className="idx">08</span>
+                <span className="idx">09</span>
                 {L.contact}
               </p>
               <h2 id="contact-heading" className="display-l text-foreground">
