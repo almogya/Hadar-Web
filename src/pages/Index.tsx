@@ -128,7 +128,6 @@ const Index = () => {
         office: "משרד",
         fee: "מחשבון שכר טרחה",
         feeSub: "הערכה ראשונית של עלויות לפני פגישה",
-        quickContact: "קישור מהיר לייעוץ",
       }
     : {
         problems: "What happened?",
@@ -157,7 +156,6 @@ const Index = () => {
         office: "Office",
         fee: "Fee Estimator",
         feeSub: "An initial cost estimate before you meet",
-        quickContact: "Quick consultation link",
       };
 
   const articleBySlug = (link: string) => {
@@ -648,14 +646,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* Mobile sticky CTA */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden p-3" role="complementary" aria-label={L.quickContact}>
-        <Link to={localePath("/contact")} className="btn btn-primary w-full shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]">
-          {t.hero.cta1}
-          <DirectionalIcon size={15} className="dir-icon" />
-        </Link>
-      </div>
     </Layout>
   );
 };

@@ -5,7 +5,6 @@ import { useReveal } from "@/hooks/use-reveal";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
-import FloatingContact from "./FloatingContact";
 import AccessibilityMenu from "./AccessibilityMenu";
 
 interface LayoutProps {
@@ -44,7 +43,6 @@ const Layout = ({ children, bleed = false }: LayoutProps) => {
       </main>
       <Footer />
       <ScrollToTop />
-      <FloatingContact />
       <AccessibilityMenu />
     </div>
   );

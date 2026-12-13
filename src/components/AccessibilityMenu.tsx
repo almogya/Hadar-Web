@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Accessibility, Plus, Minus, Sun, RotateCcw, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const FONT_STEP = 10;
@@ -16,8 +16,6 @@ const AccessibilityMenu = () => {
   const [highContrast, setHighContrast] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const isHe = lang === "he";
-  // Home pages have a mobile sticky CTA bar: sit above it.
-  const isHome = /^\/(he|en)\/?$/.test(useLocation().pathname);
 
   // Restore saved preferences on mount
   useEffect(() => {
@@ -75,7 +73,7 @@ const AccessibilityMenu = () => {
   const isModified = fontSize !== 100 || highContrast;
 
   return (
-    <div ref={menuRef} className={`fixed ${isHome ? "bottom-24" : "bottom-5"} start-5 md:bottom-6 md:start-6 z-[70]`}>
+    <div ref={menuRef} className="fixed bottom-5 start-5 md:bottom-6 md:start-6 z-[70]">
       {/* Accessibility Panel */}
       {open && (
         <div
