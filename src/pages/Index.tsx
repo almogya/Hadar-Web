@@ -126,7 +126,7 @@ const Index = () => {
         mapTitle: "אנחנו על המפה",
         mapLead: "האופי הצעיר והדינמי של המשרד מאפשר לנו להתפתח במהירות ולהתאים את עצמנו לעולם שמשתנה מהר — לא רק בפן המשפטי.",
         mapItems: [
-          { t: "מתעדכנים בקצב של הרשת", d: "פוסט שצריך להסיר, הגבלה על פרופיל עסקי, מודל חדש של בינה מלאכותית — הכל קורה מהר ודורש תגובה מהירה. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
+          { t: "מתעדכנים בקצב של הרשת", d: "מודל חדש של בינה מלאכותית, שינוי במדיניות של פלטפורמה מוכרת או שינויים ברגולציה של חוק הגנת הפרטיות — הכל קורה מהר ודורש תגובה מהירה. אנחנו עוקבים אחרי השינויים, כדי שהייעוץ יתאים למציאות של היום." },
           { t: "מבינים את העולם שלכם", d: "אנחנו מכירים מקרוב את האופן שבו עסקים, יוצרים ומותגים פועלים ברשת — ולא רק את הדין שחל עליהם." },
           { t: "מהירים וישירים", d: "בין אם זה פוסט שצריך להסיר או הסרת הגבלה על פרופיל עסקי, העולם הדיגיטלי מאופיין בתהליכים מהירים שדורשים תקשורת ישירה." },
         ],
@@ -162,7 +162,7 @@ const Index = () => {
         mapTitle: "We're on the map",
         mapLead: "Our young, dynamic character lets us evolve quickly and keep pace with a fast-changing world — not only on the legal side.",
         mapItems: [
-          { t: "Moving at the pace of the web", d: "A post that needs to come down, a restricted business profile, a new AI model — everything moves fast and calls for a quick response. We follow those changes so our advice fits the way things work today." },
+          { t: "Moving at the pace of the web", d: "A new AI model, a policy change at a major platform or regulatory changes under the Privacy Protection Law — everything moves fast and calls for a quick response. We follow those changes so our advice fits the way things work today." },
           { t: "We understand your world", d: "We know how businesses, creators and brands actually operate online — not just the law that applies to them." },
           { t: "Fast and direct", d: "Whether it's a post that needs to come down or a restriction to lift from a business profile, the digital world runs on fast processes that call for direct communication." },
         ],
