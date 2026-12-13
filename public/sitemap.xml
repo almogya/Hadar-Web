@@ -2,22 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Root redirect (x-default) -->
-  <url>
-    <loc>https://ai-lawyer.co.il/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-lawyer.co.il/"/>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ai-lawyer.co.il/he"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ai-lawyer.co.il/en"/>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
   <!-- Homepage — Hebrew -->
   <url>
     <loc>https://ai-lawyer.co.il/he</loc>
     <xhtml:link rel="alternate" hreflang="he" href="https://ai-lawyer.co.il/he"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ai-lawyer.co.il/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-lawyer.co.il/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-lawyer.co.il/he"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -27,7 +17,7 @@
     <loc>https://ai-lawyer.co.il/en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ai-lawyer.co.il/en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://ai-lawyer.co.il/he"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-lawyer.co.il/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-lawyer.co.il/he"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
