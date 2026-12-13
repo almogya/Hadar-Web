@@ -6,7 +6,7 @@ import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import LeadForm from "@/components/LeadForm";
 import DirectionalIcon from "@/components/DirectionalIcon";
-import Folio from "@/components/hy/Folio";
+import AreaTriangle from "@/components/hy/AreaTriangle";
 import AreaGlyph from "@/components/hy/AreaGlyph";
 import SectionHeader from "@/components/hy/SectionHeader";
 import TwoTrack from "@/components/hy/TwoTrack";
@@ -91,11 +91,7 @@ const Index = () => {
         sub: "פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן.",
         primary: "מקרים נפוצים",
         secondary: "פנייה ישירה",
-        tags: [
-          { idx: "01", label: "תיעוד" },
-          { idx: "02", label: "מול הפלטפורמה" },
-          { idx: "03", label: "בדרך המשפטית" },
-        ],
+        areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
         rail: [
           { k: "LL.M במשפט וטכנולוגיה", v: "אוניברסיטת חיפה" },
           { k: "הליכים ומשא ומתן מול", v: "Google · Meta · Amazon" },
@@ -109,11 +105,7 @@ const Index = () => {
         sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
         primary: "What happened?",
         secondary: "Contact directly",
-        tags: [
-          { idx: "01", label: "Record" },
-          { idx: "02", label: "With the platform" },
-          { idx: "03", label: "Through the law" },
-        ],
+        areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
         rail: [
           { k: "LL.M. in Law & Technology", v: "University of Haifa" },
           { k: "Proceedings & negotiations with", v: "Google · Meta · Amazon" },
@@ -249,7 +241,12 @@ const Index = () => {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <Folio interactive tags={hero.tags} className="mx-auto max-w-[24rem] sm:max-w-[30rem] lg:max-w-none" />
+              <AreaTriangle
+                interactive
+                rtl={isHe}
+                labels={hero.areas}
+                className="mx-auto max-w-[24rem] sm:max-w-[30rem] lg:max-w-none"
+              />
             </div>
           </div>
 
