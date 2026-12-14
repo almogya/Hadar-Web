@@ -27,11 +27,11 @@ const items = {
 };
 
 const guides = [
-  { path: "/insights/defamation-limitation", titleHe: "התיישנות בתביעת לשון הרע בישראל: כמה זמן יש לך להגיש תביעה?" },
-  { path: "/insights/received-defamation-warning", titleHe: "קיבלתם מכתב התראה על לשון הרע? איך מגיבים ומה לא לעשות" },
-  { path: "/insights/defamation-warning-letter", titleHe: "מכתב התראה לפני תביעת לשון הרע: איך כותבים ומה חייב להיכלל?" },
-  { path: "/insights/defamation-injunction", titleHe: "צו מניעה להסרת פרסום לשון הרע: מתי אפשר לקבל ואיך?" },
-  { path: "/insights/anonymous-defamation-disclosure", titleHe: "איך חושפים גולש אנונימי שפרסם לשון הרע? מדריך מעשי" },
+  { path: "/insights/defamation-limitation", titleHe: "התיישנות בתביעת לשון הרע בישראל: כמה זמן יש לך להגיש תביעה?", titleEn: "Limitation Period for a Defamation Claim in Israel: How Long Do You Have to File a Claim?" },
+  { path: "/insights/received-defamation-warning", titleHe: "קיבלתם מכתב התראה על לשון הרע? איך מגיבים ומה לא לעשות", titleEn: "Received a Defamation Warning Letter? How to Respond and What Not to Do" },
+  { path: "/insights/defamation-warning-letter", titleHe: "מכתב התראה לפני תביעת לשון הרע: איך כותבים ומה חייב להיכלל?", titleEn: "A Warning Letter Before a Defamation Claim: How to Write It and What Must Be Included?" },
+  { path: "/insights/defamation-injunction", titleHe: "צו מניעה להסרת פרסום לשון הרע: מתי אפשר לקבל ואיך?", titleEn: "An Injunction to Remove a Defamatory Publication: When Can It Be Obtained and How?" },
+  { path: "/insights/anonymous-defamation-disclosure", titleHe: "איך חושפים גולש אנונימי שפרסם לשון הרע? מדריך מעשי", titleEn: "How to Unmask an Anonymous User Who Published Defamation? A Practical Guide" },
 ];
 
 const InternetDefamation = () => {
@@ -41,15 +41,16 @@ const InternetDefamation = () => {
   return (
     <PracticeAreaLayout
       icon={MessageSquareX}
-      title="Internet Defamation Law"
+      title="Internet Defamation"
       titleHe="לשון הרע ברשת"
-      intro="A false review, a defamatory post or an anonymous attack online can harm your reputation and business. The firm advises on the available routes: platform reports, warning letters, injunctions and civil claims under the Prohibition of Defamation Law."
+      intro="Has something been published about you online that may humiliate you or harm your business or profession? The Prohibition of Defamation Law allows you to demand removal, correction and compensation. In some cases, compensation can be obtained even without proving damage, up to the amount set in the law."
       introHe="פורסם עליכם ברשת משהו שעלול להשפיל אתכם או לפגוע בעסק או במקצוע שלכם? חוק איסור לשון הרע מאפשר לדרוש הסרה, תיקון ופיצוי. במקרים מסוימים אפשר לקבל פיצוי גם בלי להוכיח נזק, עד הסכום הקבוע בחוק."
-      seoTitle="Internet Defamation Attorney Israel | Takedowns & Damages | HY Law"
+      seoTitle="Internet Defamation Lawyer | Content Removal & Claims | HY Law"
       seoTitleHe="עורך דין לשון הרע ברשת | הסרת תוכן ותביעות | HY Law"
-      seoDesc="Internet defamation in Israel: platform reports, warning letters, injunctions and civil claims under the Prohibition of Defamation Law."
+      seoDesc="A harmful or false publication online? A report to the platform, a warning letter, an injunction and a claim under the Prohibition of Defamation Law: what is checked, what is prepared and what the timelines are."
       seoDescHe="פרסום פוגע או שקרי ברשת? דיווח לפלטפורמה, מכתב התראה, צו מניעה ותביעה לפי חוק איסור לשון הרע: מה בודקים, מה מכינים ומהם לוחות הזמנים."
-      ctaTitle="Want us to review the publication?"
+      ctaTitle={"Has defamation been published about you?\nProtecting your name starts here."}
+      ctaDesc="Write briefly what was published, where, and when you learned about it, and paste a link to the publication. We will ask for screenshots and documents later, if they are needed. We will check which routes are relevant and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."
       ctaTitleHe={"פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן."}
       ctaDescHe="כתבו בקצרה מה פורסם, היכן ומתי נודע לכם עליו, והדביקו קישור לפרסום. צילומי מסך ומסמכים נבקש בהמשך, אם יהיה בהם צורך. נבדוק אילו מסלולים רלוונטיים ונחזור אליכם. הפנייה אינה יוצרת יחסי עורך דין–לקוח. אין לשלוח בשלב זה מידע חסוי."
       relatedLinks={[
@@ -58,7 +59,7 @@ const InternetDefamation = () => {
         { path: "/practice-areas/commercial-litigation", labelEn: "Commercial Litigation", labelHe: "ליטיגציה מסחרית" },
       ]}
     >
-      {isHe && (
+      {isHe ? (
         <>
           <p className="text-lg">ברוב המקרים מתחילים בתיעוד ובפנייה לפלטפורמה או למפרסם. רק אחר כך שוקלים הליך בבית משפט. תקופת ההתיישנות היא שבע שנים מיום הפרסום, אבל תוכן ברשת נמחק מהר, ולכן כדאי לתעד כבר עכשיו.</p>
 
@@ -223,6 +224,171 @@ const InternetDefamation = () => {
             </dl>
           </div>
         </>
+      ) : (
+        <>
+          <p className="text-lg">In most cases, you start with documentation and a request to the platform or to the publisher. Only after that do you consider court proceedings. The limitation period is seven years from the date of publication, but online content is deleted quickly, so it is worth documenting it now.</p>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">When an online publication is defamation</h2>
+            <div className="space-y-4">
+              <p>Defamation is a publication that may humiliate a person in the eyes of others, degrade them, or harm them in their position, business, occupation or profession. <strong className="text-foreground">A “person” also includes a corporation</strong>, so a business can also sue (Prohibition of Defamation Law, section 1).</p>
+              <div>
+                <p className="mb-2"><strong className="text-foreground">What counts as a publication</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>The publication can be in any medium: a post, a comment, a review, a message, an image or a video (section 2).</li>
+                  <li>For a civil cause of action to arise, it is enough that the publication reached <strong className="text-foreground">one person</strong> other than the injured party (section 7).</li>
+                  <li><strong className="text-foreground">Sharing</strong> a harmful post is a publication by the person who shared it. A <strong className="text-foreground">like</strong> is not a publication (Civil Leave to Appeal 1239/19 Shaul v. Nidali Communications Ltd., 8.1.2020).</li>
+                </ul>
+              </div>
+              <div>
+                <p className="mb-2"><strong className="text-foreground">Not every criticism is defamation.</strong> The law protects, among other things:</p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>A <strong className="text-foreground">true</strong> publication that is of <strong className="text-foreground">public interest</strong>. Both conditions are needed (section 14).</li>
+                  <li>A publication made <strong className="text-foreground">in good faith</strong> in the circumstances set out in the law. For example, expressing an opinion on conduct in a public matter, or a publication intended to protect a legitimate personal interest (section 15).</li>
+                </ul>
+              </div>
+              <p>Whether a negative review is protected or not depends on the facts and on the exact wording.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Three routes, from the lightest to the heaviest</h2>
+            <div className="space-y-4">
+              <div className="border border-border p-6">
+                <p className="mb-2"><strong className="text-foreground">1. Reporting to the platform</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>Facebook, Instagram, Google, TikTok and others remove content that violates their content rules.</li>
+                  <li>Reporting does not require a lawyer, and sometimes it is the fastest route.</li>
+                  <li>The decision remains with the platform, according to its policy.</li>
+                </ul>
+              </div>
+              <div className="border border-border p-6">
+                <p className="mb-2"><strong className="text-foreground">2. A warning letter</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>A letter to the publisher demanding that they remove the publication, publish a correction or an apology, and sometimes also pay compensation.</li>
+                  <li>Many disputes end at this stage.</li>
+                  <li>If the publisher apologises or corrects in the same way and to the same extent as the original publication, the court may take this into account when awarding compensation (section 19(4)).</li>
+                </ul>
+              </div>
+              <div className="border border-border p-6">
+                <p className="mb-2"><strong className="text-foreground">3. Court proceedings: a civil claim under the Prohibition of Defamation Law</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li><strong className="text-foreground">Compensation without proof of damage:</strong> up to ILS 50,000. The amount is linked to the index. If it is proven that the publication was made <strong className="text-foreground">with intent to harm</strong>, up to double that amount may be awarded (section 7A). Compensation without proof of damage is given only once for the same defamation (section 7A(d)).</li>
+                  <li><strong className="text-foreground">Compensation for proven damage:</strong> whoever can prove damage, for example lost income, may sue according to the damage.</li>
+                  <li><strong className="text-foreground">Orders:</strong> the court may order the publication of a correction, a denial or the judgment, and prohibit further distribution (section 9).</li>
+                  <li><strong className="text-foreground">Temporary injunction:</strong> in urgent cases, such an order can be requested even before the end of the proceedings. The court considers, among other things, whether the applicant delayed unduly (regulation 95(d)(3) of the Civil Procedure Regulations, 5779-2018).</li>
+                  <li><strong className="text-foreground">Small claims:</strong> an option for a private individual, but not for a corporation (Courts Law, section 60(a)). There, representation by a lawyer is allowed only with the court's permission (section 63(a)).</li>
+                  <li><strong className="text-foreground">Criminal level:</strong> defamation can also be an offence, and the injured party may file a private criminal <strong className="text-foreground">complaint (kovlana)</strong> (sections 6 and 8).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">And what if the writer is anonymous?</h2>
+            <div className="space-y-4">
+              <div>
+                <p className="mb-2"><strong className="text-foreground">In Israel there is currently no general civil route that obliges a platform to disclose the identity of an anonymous publisher.</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>The Supreme Court held that in the absence of a statutory arrangement, such an order cannot be given (Civil Leave to Appeal 4447/07 Mor v. Barak I.T.C., 25.3.2010), and the ruling is still in force.</li>
+                  <li>A statutory disclosure mechanism exists only for infringement of <strong className="text-foreground">copyright</strong> (Copyright Law, sections 60B–60E).</li>
+                </ul>
+              </div>
+              <div>
+                <p className="mb-2"><strong className="text-foreground">What can still be done:</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>Removal of the content;</li>
+                  <li>Documentation;</li>
+                  <li>In cases that amount to an offence, such as threats, harassment or extortion: a complaint to the police.</li>
+                </ul>
+              </div>
+              <p>Sometimes the publisher can be identified from the content itself.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Received a warning letter or a claim?</h2>
+            <div className="space-y-4">
+              <p>The other side of the dispute also needs advice.</p>
+              <ul className="list-disc ps-6 space-y-2">
+                <li><strong className="text-foreground">Warning letter:</strong> it is best not to ignore it, and also not to respond publicly before checking.</li>
+                <li><strong className="text-foreground">Statement of claim:</strong> a statement of defence in the Magistrates' Court is usually filed within <strong className="text-foreground">60 days</strong> from the day the statement of claim was served on you (regulation 9(b) of the Civil Procedure Regulations). In some proceedings the deadlines are different.</li>
+              </ul>
+              <p>After the review, you can decide whether to remove the publication, correct it, apologise, or defend on the basis of the defences in the law.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">What to prepare before contacting us</h2>
+            <div className="space-y-4">
+              <ul className="list-disc ps-6 space-y-2">
+                <li>A <strong className="text-foreground">link</strong> to the publication and a screenshot showing the date, the account name and the address (URL);</li>
+                <li><strong className="text-foreground">Who published it</strong>, if known, and <strong className="text-foreground">where</strong>: a group, a page, a website, how many members or views;</li>
+                <li><strong className="text-foreground">When it was published</strong> and <strong className="text-foreground">when you learned</strong> about it;</li>
+                <li><strong className="text-foreground">Previous correspondence</strong> with the publisher or with the platform;</li>
+                <li><strong className="text-foreground">Harm:</strong> cancellations, customer inquiries, a drop in income, if any.</li>
+              </ul>
+              <p><strong className="text-foreground">Practical recommendation:</strong> do not respond publicly or escalate. Such a response may increase the exposure of the publication.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Examples of situations the firm handles</h2>
+            <div className="space-y-4">
+              <p className="text-sm"><em>The examples are for illustration only. They are not client cases.</em></p>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                <li className="border border-border p-5"><strong className="text-foreground">A post in a neighbourhood group</strong> that attributes “fraud” to a business owner. We check whether this is a false fact or an expression of opinion, and consider a report to the platform and a warning letter.</li>
+                <li className="border border-border p-5"><strong className="text-foreground">A Google review</strong> about a transaction that never took place. We check a removal route with Google and, if the writer is known, also a warning letter.</li>
+                <li className="border border-border p-5"><strong className="text-foreground">A message in a WhatsApp group</strong> spreading a false claim about a private individual. The content is stored with the group members, so documentation is important. We consider a warning letter and, in appropriate cases, a claim.</li>
+                <li className="border border-border p-5"><strong className="text-foreground">A warning letter received</strong> following a review you wrote. We check the defences and consider whether to correct or to defend.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">How the firm works</h2>
+            <div className="space-y-4">
+              <ol className="list-decimal ps-6 space-y-2">
+                <li><strong className="text-foreground">Initial review</strong> of the publication, the deadlines and the evidence.</li>
+                <li><strong className="text-foreground">Recommendation of a route:</strong> the platform, a warning letter or proceedings, with an explanation of the risks.</li>
+                <li><strong className="text-foreground">Execution:</strong> drafting the requests and letters, and representation in proceedings, if decided on.</li>
+              </ol>
+              <p><strong className="text-foreground">Removal or an outcome cannot be guaranteed.</strong> The decision is in the hands of the platform or the court.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Frequently asked questions</h2>
+            <dl className="space-y-6">
+              <div>
+                <dt className="mb-2"><strong className="text-foreground">How long do I have to file a claim?</strong></dt>
+                <dd>Seven years from the date of publication (Prescription Law, 5718-1958, sections 5 and 6). In the case of late discovery, under the conditions of section 8, the period begins on the day you learned of the publication. Even so, it is worth documenting and acting early.</dd>
+              </div>
+              <div>
+                <dt className="mb-2"><strong className="text-foreground">Can Google or Facebook be required to reveal who wrote about me?</strong></dt>
+                <dd>Usually not. Under the Mor ruling (Civil Leave to Appeal 4447/07) there is no general civil route for this. The emphasis is on removal and documentation.</dd>
+              </div>
+              <div>
+                <dt className="mb-2"><strong className="text-foreground">Can a business sue for defamation?</strong></dt>
+                <dd>Yes. Under the law, a “person” is also a corporation (section 1). But in the Small Claims Court only a private individual may sue.</dd>
+              </div>
+              <div>
+                <dt className="mb-2"><strong className="text-foreground">How much compensation can be obtained?</strong></dt>
+                <dd className="space-y-3">
+                  <ul className="list-disc ps-6 space-y-2">
+                    <li><strong className="text-foreground">Without proof of damage:</strong> up to ILS 50,000, linked to the index, and up to double that amount when intent to harm is proven (section 7A).</li>
+                    <li><strong className="text-foreground">With proven damage:</strong> you can sue according to the damage.</li>
+                  </ul>
+                  <p>The amount is determined in each case according to its circumstances.</p>
+                </dd>
+              </div>
+              <div>
+                <dt className="mb-2"><strong className="text-foreground">Is a like or a share a publication?</strong></dt>
+                <dd>A share is a publication, and a like is not a publication (Civil Leave to Appeal 1239/19).</dd>
+              </div>
+            </dl>
+          </div>
+        </>
       )}
 
       <div>
@@ -239,14 +405,14 @@ const InternetDefamation = () => {
         </div>
       </div>
 
-      {isHe && (
+      {(
         <div>
-          <h2 className="text-2xl font-display font-semibold text-foreground mb-3">מדריכים בנושא</h2>
+          <h2 className="text-2xl font-display font-semibold text-foreground mb-3">{isHe ? "מדריכים בנושא" : "Guides on this topic"}</h2>
           <ul className="list-disc ps-6 space-y-2">
             {guides.map((guide) => (
               <li key={guide.path}>
                 <Link to={localePath(guide.path)} className="text-accent hover:underline">
-                  {guide.titleHe}
+                  {isHe ? guide.titleHe : guide.titleEn}
                 </Link>
               </li>
             ))}

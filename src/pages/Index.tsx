@@ -93,9 +93,9 @@ const Index = () => {
       }
     : {
         eyebrow: "HY Law Offices — Hadar Yatzkan, Adv.",
-        line1: "Legal problems",
-        line2: "that start online.",
-        sub: "A harmful post, a blocked account, copied content, a look-alike trademark. There are usually two ways to act: with the platform itself, and through the law. We work on both.",
+        line1: "All your legal solutions",
+        line2: "in one place",
+        sub: "",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
         formTitle: "Facing a legal problem?",
         formSub: "Fill in your details and we'll get back to you",
@@ -139,9 +139,9 @@ const Index = () => {
         feeSub: "הערכה ראשונית של עלויות לפני פגישה",
       }
     : {
-        problems: "What happened?",
-        problemsTitle: "Pick what's closest to what happened",
-        problemsSub: "Each one leads to a page that explains what can be done with the platform, what can be done legally, and what to prepare before you get in touch.",
+        problems: "Frequently Asked Questions",
+        problemsTitle: "What is your case?",
+        problemsSub: "Let's pinpoint the problem.",
         toService: "Service page",
         toGuide: "Read the guide",
         notListed: "Not on the list? Describe it in a few words",
@@ -188,8 +188,8 @@ const Index = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceSchema) }} />
 
       <SEOHead
-        title="Hadar Yatzkan | IP & Tech Attorney, Israel | Google, Meta & Amazon"
-        description="IP and technology attorney in Israel with experience against Google, Meta & Amazon. Advising startups, businesses and creators on trademarks, copyright and AI."
+        title="Adv. Hadar Yatzkan | Intellectual Property, Internet & Defamation"
+        description="Intellectual property and technology lawyer in Israel. Direct experience with Google, Meta and Amazon. Supporting startups, businesses and creators in trademarks, copyright and AI law."
         titleHe="עו״ד הדר יצקן | קניין רוחני, אינטרנט ולשון הרע"
         descriptionHe="עורך דין לקניין רוחני וטכנולוגיה בישראל. ניסיון ישיר מול גוגל, מטא ואמזון. ליווי סטארטאפים, עסקים ויוצרים בסימני מסחר, זכויות יוצרים ודיני AI."
       />

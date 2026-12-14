@@ -72,7 +72,7 @@ const Navbar = () => {
             data-scrolled={scrolled ? "true" : "false"}
             aria-label={isHe ? "ניווט ראשי" : "Main navigation"}
           >
-            <Link to={localePath("/")} className="shrink-0 rounded-full" aria-label={isHe ? "הדר יצקן משרד עורכי דין — דף הבית" : "HY Law Offices — Home"}>
+            <Link to={localePath("/")} className="shrink-0 rounded-full" aria-label={isHe ? "הדר יצקן משרד עורכי דין — דף הבית" : "Hadar Yatzkan Law Office — Home"}>
               <Wordmark />
             </Link>
 
