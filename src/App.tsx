@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
 import type { RouteObject } from "react-router-dom";
 import LanguageLayout from "@/components/LanguageLayout";
-import LanguageSelector from "./pages/LanguageSelector";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import PracticeAreas from "./pages/PracticeAreas";
@@ -84,10 +83,9 @@ const makeChildren = (): RouteObject[] => [
 ];
 
 export const routes: RouteObject[] = [
-  {
-    path: "/",
-    element: <AppShell><LanguageSelector /></AppShell>,
-  },
+  // The root redirects to /he (vercel.json). This route only covers client-side
+  // navigation; its prerendered page is the empty SPA fallback (dist/index.html).
+  { path: "/", element: <Navigate to="/he" replace /> },
   {
     path: "/he",
     // key="he" forces React to fully remount LanguageLayout (and its LanguageProvider)
