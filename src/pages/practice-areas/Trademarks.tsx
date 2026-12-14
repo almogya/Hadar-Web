@@ -41,7 +41,7 @@ const Trademarks = () => {
       </div>
       <div className="bg-section-alt border border-border p-8">
         <h2 className="text-xl font-display font-semibold text-foreground mb-3">{isHe ? "הגישה שלנו" : "Our Approach"}</h2>
-        <p>{isHe ? "אנו מספקים ייעוץ מקיף בסימני מסחר הכולל חיפוש, הגשה, ניהול ואכיפה. הגישה שלנו מותאמת ליעדים העסקיים של כל לקוח." : "We provide comprehensive trademark counsel spanning search, filing, management, and enforcement. Our approach is tailored to each client's business goals and growth trajectory."}</p>
+        <p>{isHe ? "אנו מספקים ייעוץ מקיף בסימני מסחר הכולל חיפוש, הגשה, ניהול ואכיפה. הגישה שלנו מותאמת ליעדים העסקיים של כל לקוח." : "We provide comprehensive trademark counsel spanning search, filing, management, and enforcement. Our approach is tailored to each client's business goals."}</p>
       </div>
 
       <div className="py-8 border-y border-border flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-start">

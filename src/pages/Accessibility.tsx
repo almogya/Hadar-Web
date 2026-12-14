@@ -74,7 +74,7 @@ const Accessibility = () => {
               <p className="text-sm">
                 {isHe
                   ? "אתר זה שואף לעמוד בדרישות תקן WCAG 2.2 ברמה AA, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות (ישראל) ותקנות הנגישות לשירות."
-                  : "This website aims to conform to the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, in accordance with applicable accessibility requirements."}
+                  : "This website aims to meet the requirements of the WCAG 2.2 standard at Level AA, in accordance with the Equal Rights for Persons with Disabilities Law (Israel) and the Accessibility Regulations for Service."}
               </p>
             </div>
 

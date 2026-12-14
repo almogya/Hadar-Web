@@ -27,7 +27,7 @@ const IntellectualProperty = () => {
       seoTitleHe="עורך דין קניין רוחני | אסטרטגיית IP ותיק קניין | HY Law Offices"
       seoDesc="IP strategy, portfolio management, licensing, and enforcement for startups and tech companies in Israel. Boutique intellectual property counsel in Givatayim."
       seoDescHe="אסטרטגיית IP, ניהול תיקים, רישוי ואכיפה לסטארטאפים וחברות טכנולוגיה בישראל. ייעוץ קניין רוחני בוטיק בגבעתיים."
-      ctaTitle="Discuss Your IP Strategy"
+      ctaTitle="Let's Talk About Your IP Strategy"
       ctaTitleHe="בואו נדבר על אסטרטגיית ה‑IP שלכם"
       relatedLinks={[
         { path: "/practice-areas/trademarks", labelEn: "Trademarks", labelHe: "סימני מסחר" },
@@ -37,7 +37,7 @@ const IntellectualProperty = () => {
     >
       <div>
         <h2 className="text-2xl font-display font-semibold text-foreground mb-3">{isHe ? "מה אנחנו עושים" : "What We Do"}</h2>
-        <p>{isHe ? "הפרקטיקה שלנו בקניין רוחני מכסה את כל מחזור החיים של IP — מזיהוי והגנה דרך מסחור ואכיפה. אנו עובדים עם לקוחות לבניית תיקי IP שמתאימים ליעדים העסקיים שלהם." : "Our IP practice covers the full lifecycle of intellectual property — from identification and protection through commercialization and enforcement. We work with clients to build IP portfolios that align with their business objectives and growth plans."}</p>
+        <p>{isHe ? "הפרקטיקה שלנו בקניין רוחני מכסה את כל מחזור החיים של IP — מזיהוי והגנה דרך מסחור ואכיפה. אנו עובדים עם לקוחות לבניית תיקי IP שמתאימים ליעדים העסקיים שלהם." : "Our IP practice covers the full lifecycle of intellectual property — from identification and protection through commercialization and enforcement. We work with clients to build IP portfolios that align with their business objectives."}</p>
       </div>
       <div>
         <h2 className="text-2xl font-display font-semibold text-foreground mb-3">{isHe ? "למי זה מיועד" : "Who This Is For"}</h2>

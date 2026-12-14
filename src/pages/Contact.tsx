@@ -164,7 +164,7 @@ const Contact = () => {
                 {/* Trust strip */}
                 <div className="flex flex-wrap gap-4 mb-8 pb-8 border-b border-border">
                   {[
-                    lang === "he" ? "✓ מענה מיידי" : "✓ Reply within 24 hours",
+                    lang === "he" ? "✓ מענה מיידי" : "✓ Immediate reply",
                   ].map((item) => (
                     <span key={item} className="chip chip-dot">{item.replace(/^✓\s*/, "")}</span>
                   ))}
@@ -293,7 +293,7 @@ const Contact = () => {
 
                   {/* Section 11 inline privacy notice */}
                   <div className="text-xs text-muted-foreground leading-relaxed p-4 rounded-xl border border-border bg-background/60 space-y-1.5">
-                    <p className="font-semibold text-foreground">{lang === "he" ? "הודעת פרטיות (סעיף 11)" : "Privacy Notice"}</p>
+                    <p className="font-semibold text-foreground">{lang === "he" ? "הודעת פרטיות (סעיף 11)" : "Privacy Notice (Section 11)"}</p>
                     <p>{lang === "he"
                       ? "בעל מאגר המידע: עו\"ד הדר יצקן, ויצמן 46, גבעתיים. מסירת השם והדוא\"ל נדרשת למענה לפנייה; שאר השדות רצוניים. המידע ישמש אך ורק לטיפול בפנייתכם ולמתן שירותים משפטיים. המידע מועבר לשירות EmailJS לצורך משלוח מאובטח. יש לכם זכות לעיין, לתקן ולמחוק את המידע — פנו ל: Hadar@ai-lawyer.co.il."
                       : "Data controller: Hadar Yatzkan, 46 Weizmann St., Givatayim, Israel. Name and email are required to respond; all other fields are optional. Information is used solely to handle your inquiry and provide legal services. Submissions are routed via EmailJS for secure delivery. You have the right to access, correct, and delete your data — contact Hadar@ai-lawyer.co.il."

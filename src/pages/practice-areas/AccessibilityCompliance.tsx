@@ -40,7 +40,7 @@ const AccessibilityCompliance = () => {
       seoTitleHe="עורך דין נגישות דיגיטלית ישראל | תקן 5568 ו-WCAG | HY Law"
       seoDesc="Website accessibility compliance in Israel: accessibility statements, SI 5568, WCAG 2.1, and representation before the Equal Rights Commissioner."
       seoDescHe="ייעוץ משפטי לציות נגישות אתרים בישראל. הצהרות נגישות, תקן 5568, WCAG 2.1 וייצוג מול נציב שוויון זכויות."
-      ctaTitle="Ensure Your Platform Is Accessible"
+      ctaTitle="Check your platform's compliance with accessibility obligations"
       ctaTitleHe="לבדיקת עמידת הפלטפורמה שלכם בחובות הנגישות"
       relatedLinks={[
         { path: "/practice-areas/technology-internet-law", labelEn: "Technology & Internet Law", labelHe: "דיני טכנולוגיה ואינטרנט" },

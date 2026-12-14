@@ -34,6 +34,14 @@ const routesHe = [
   { what: "החשבון נחסם או הושעה", first: "ערעור בתוך הפלטפורמה", basis: "תנאי השימוש, שהם חוזה" },
 ];
 
+const routesEn = [
+  { what: "A false review on Google or a social network", first: "Documentation, and a report to the platform", basis: "Prohibition of Defamation Law" },
+  { what: "A competitor publishes untrue information about you", first: "Documentation, and a warning letter", basis: "Commercial Torts Law, and also the Prohibition of Defamation Law" },
+  { what: "A page or account impersonating the business", first: "An impersonation report to the platform", basis: "Passing off under the Commercial Torts Law; trademark, if registered" },
+  { what: "A demand for payment in exchange for removing a review", first: "Documentation, and not responding before checking", basis: "The offence of extortion by threats under the Penal Law" },
+  { what: "The account was blocked or suspended", first: "An appeal within the platform", basis: "The terms of use, which are a contract" },
+];
+
 const UserBlocking = () => {
   const { lang, localePath } = useLanguage();
   const isHe = lang === "he";
@@ -43,13 +51,14 @@ const UserBlocking = () => {
       icon={UserX}
       title="Online Harm to a Business Profile"
       titleHe="פגיעה בפרופיל עסקי ברשת"
-      intro="False reviews, a competitor's false statements, impersonation, or a suspended or blocked business account each call for a different route. The firm reviews what happened, the platform's terms and the available legal options. Removal of content or reinstatement of an account cannot be guaranteed."
+      intro="False reviews, a competitor who publishes untrue things about you, a page impersonating your business, or a business account that was blocked: each of these situations has a different route."
       introHe="ביקורות שקריות, מתחרה שמפרסם עליכם דברים לא נכונים, דף שמתחזה לעסק שלכם, או חשבון עסקי שנחסם: לכל אחד מהמצבים האלה מסלול אחר."
-      seoTitle="Business Profile Harm & Account Blocking Lawyer | HY Law"
+      seoTitle="Lawyer for Harm to a Business Profile | Reviews & Blocking | HY Law"
       seoTitleHe="עורך דין לפגיעה בפרופיל עסקי | ביקורות וחסימות | HY Law"
-      seoDesc="False reviews, competitor statements, impersonation and suspended or blocked business accounts: what to do first and what to prepare."
+      seoDesc="False reviews, a competitor's publication, an impersonating page or a blocked business account: what can be demanded, what to do first and what to prepare before contacting a lawyer."
       seoDescHe="ביקורות כוזבות, פרסום של מתחרה, דף מתחזה או חשבון עסקי שנחסם: מה אפשר לדרוש, מה עושים קודם ומה מכינים לפני פנייה לעורך דין."
       ctaTitle="Want us to review the harm to your profile?"
+      ctaDesc="Write briefly what happened and when, and paste a link to the profile or the publication. We will ask for screenshots and messages from the platform later, if they are needed. We will check which routes are relevant and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."
       ctaTitleHe="רוצים שנבחן את הפגיעה בפרופיל?"
       ctaDescHe="כתבו בקצרה מה קרה ומתי, והדביקו קישור לפרופיל או לפרסום. צילומי מסך והודעות מהפלטפורמה נבקש בהמשך, אם יהיה בהם צורך. נבדוק אילו מסלולים רלוונטיים ונחזור אליכם. הפנייה אינה יוצרת יחסי עורך דין–לקוח. אין לשלוח בשלב זה מידע חסוי."
       relatedLinks={[
@@ -59,7 +68,7 @@ const UserBlocking = () => {
         { path: "/practice-areas/technology-internet-law", labelEn: "Technology & Internet Law", labelHe: "דיני טכנולוגיה ואינטרנט" },
       ]}
     >
-      {isHe && (
+      {isHe ? (
         <>
           <div className="space-y-4 text-lg">
             <ul className="list-disc ps-6 space-y-2">
@@ -283,6 +292,230 @@ const UserBlocking = () => {
             </div>
           </div>
         </>
+      ) : (
+        <>
+          <div className="space-y-4 text-lg">
+            <ul className="list-disc ps-6 space-y-2">
+              <li><strong>A false review, or a competitor's false publication:</strong> may be defamation, and in the case of a competitor also a commercial tort. You can demand removal and compensation for them.</li>
+              <li><strong>Blocking of an account:</strong> this is the platform's decision under its terms of use. You start with an appeal within the platform, and only if it does not succeed do you consider legal steps.</li>
+            </ul>
+            <p>It cannot be guaranteed that a review will be removed or that an account will be reinstated.</p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Which harm, which route</h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {routesEn.map((r) => (
+                <div key={r.what} className="bg-section-alt border border-border p-6">
+                  <dl className="space-y-3 text-sm">
+                    <div>
+                      <dt className="text-xs font-semibold text-accent mb-1">What happened</dt>
+                      <dd className="font-semibold text-foreground">{r.what}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-accent mb-1">The first step</dt>
+                      <dd>{r.first}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-semibold text-accent mb-1">The possible legal basis</dt>
+                      <dd>{r.basis}</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">False reviews and competitors' publications</h2>
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>Defamation against a business</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>A publication that may harm a person “in their business, occupation or profession” is defamation.</li>
+                  <li>“Person” for this purpose also includes a corporation (Prohibition of Defamation Law, section 1). So a company can also sue over a false review.</li>
+                </ul>
+                <p><strong>Not every negative review is defamation.</strong> A customer's true review, even a harsh one, may be protected, for example:</p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>when it is true and there is a public interest in its publication (section 14);</li>
+                  <li>when it was written in good faith in one of the circumstances in section 15.</li>
+                </ul>
+                <p>A central question is whether the writer stated an untrue fact, for example a transaction that never took place, or expressed an opinion.</p>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>When the writer is a competitor: the Commercial Torts Law</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li><strong>The prohibition:</strong> a trader shall not publish information that they know, or should have known, is untrue, about the business, profession, asset or service of another trader (section 2).</li>
+                  <li><strong>Application:</strong> the law applies only between traders. That is, when the publisher acted in the course of their business or in connection with it, and the harm is to your business (section 4).</li>
+                  <li><strong>Compensation without proof of damage:</strong> up to ILS 100,000 per tort. Torts committed in a single series of acts are regarded as one tort (section 13).</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>A demand for payment in exchange for a review</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>A threat to publish something, or to refrain from publishing it, in order to induce a person to do something, may be extortion by threats. This is an offence under section 428 of the Penal Law.</li>
+                  <li>If someone demands payment, a discount or a benefit to remove a review or not to publish it: document the approach, do not respond to it before checking, and consider a complaint to the police.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">A page or account impersonating your business</h2>
+            <ul className="list-disc ps-6 space-y-2">
+              <li><strong>Reporting to the platform:</strong> the first step is an impersonation report, according to the platform's reporting procedure.</li>
+              <li><strong>Passing off:</strong> if the page's operator is a trader, and the products or services they sell appear to be yours, this may be passing off under the Commercial Torts Law (section 1).</li>
+              <li><strong>Trademark:</strong> if the business name or logo is registered as a trademark, their use by someone not entitled to it may be an infringement under the Trade Marks Ordinance (sections 1 and 46).</li>
+              <li><strong>Copied images:</strong> if the page uses your photos or texts, your copyright may also have been infringed (see the <Link to={localePath("/practice-areas/copyright-digital-content")} className="text-accent hover:underline">Copyright & Digital Content page</Link>).</li>
+              <li><strong>Customers who were harmed:</strong> if the impersonator collects money from customers in the business's name, consider a complaint to the police. Warn customers through the business's official channels.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">The business account was blocked or suspended</h2>
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>1. An appeal within the platform</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>Blocking or suspension is the platform's decision under its terms of use and policy rules.</li>
+                  <li>The first step is almost always the appeal or request for review that the platform offers. Google, for example, has an appeal route for the suspension of a business profile (<a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google's help page</a>).</li>
+                  <li>Keep the blocking notice, and check whether it sets a deadline for an appeal.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>2. A legal review, if the appeal is rejected</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li><strong>The terms of use are a contract.</strong> Where it is a standard contract, a court may cancel or change an unfair term (Standard Contracts Law, 5743-1982, sections 3 and 19).</li>
+                  <li><strong>You do not always need to sue abroad.</strong> The Supreme Court cancelled, as an unfair term, the clause in Facebook's terms of use that required suing only in California (LCA 5860/16 Facebook Inc v. Ben Hamo, 31.5.2018).</li>
+                  <li><strong>What is examined:</strong> whether the blocking was justified is examined mainly according to the terms of use and community rules, and according to what actually happened in the account.</li>
+                  <li><strong>The applicable law:</strong> which law will apply, Israeli or foreign, depends on the wording of the terms in the relevant period and on the type of user.</li>
+                  <li><strong>A private account:</strong> the same principles also apply to a private account that was blocked.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>3. What can be achieved</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>There is no way to guarantee that an account will be reinstated.</li>
+                  <li>Sometimes the blocking is in line with the terms. Then it is better to invest in preserving the assets, such as content and advertising accounts, and in building an alternative presence.</li>
+                </ul>
+              </div>
+              <p><strong>Content removed on a claim of copyright infringement.</strong> If content was removed from the account following such a complaint, check in the removal notice whether you can respond to the complaint (counter-notice). Before that, it is worth making sure that the rights in the content are indeed yours.</p>
+              <div className="space-y-3">
+                <p><strong>To limit damage even before anything happens:</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>At least two admins for the business account, and two-step verification for each of them;</li>
+                  <li>Periodic backup of the content;</li>
+                  <li>The business documents at hand: the business registration, and the trademark certificate, if there is one. In an appeal they can show that the account is yours.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">What to prepare before contacting us</h2>
+            <div className="space-y-4">
+              <ul className="list-disc ps-6 space-y-2">
+                <li><strong>A link</strong> to the profile, the review, the publication or the impersonating page;</li>
+                <li><strong>Screenshots</strong> that show the date and the name of the account that published;</li>
+                <li><strong>The blocking or suspension notice</strong>, as received, and all correspondence with the platform, including appeals already filed and answers received;</li>
+                <li><strong>Business documents</strong> showing that the name or the account is yours;</li>
+                <li><strong>For a false review:</strong> if you checked your records and found no transaction with the writer, say so. There is no need to send customer lists;</li>
+                <li><strong>The harm:</strong> a drop in inquiries, cancellations or lost income, if they can be shown.</li>
+              </ul>
+              <p><strong>Practical recommendation:</strong> if you reply to a review, a short and factual reply is better, without accusations and without personal details about the writer or about other customers.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Examples of situations the firm handles</h2>
+            <div className="space-y-4">
+              <p className="text-sm"><em>The examples are for illustration only. They are not client cases.</em></p>
+              <ul className="list-disc ps-6 space-y-3">
+                <li><strong>A restaurant that received dozens of one-star reviews within two days</strong> from new accounts, with no documented transaction. We consider a report to Google. If there are signs that a competitor is behind the reviews, we also consider a warning letter.</li>
+                <li><strong>A service provider about whom a competitor wrote in a professional group</strong> that they are “not qualified”, contrary to the facts. We check for a cause of action under the Commercial Torts Law and the Prohibition of Defamation Law, and consider a warning letter.</li>
+                <li><strong>An Instagram account using a shop's name and photos</strong> and offering deals in its name. We consider an impersonation report and copyright infringement in the photos. If customers were harmed, we also consider a complaint to the police.</li>
+                <li><strong>A Google business profile that was suspended</strong>, and the first appeal was rejected without explanation. We check whether a further review can be requested and which documents show the business is active, and only then consider a legal step.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="bg-section-alt border border-border p-8">
+            <h2 className="text-xl font-display font-semibold text-foreground mb-3">How the firm works</h2>
+            <div className="space-y-4">
+              <ol className="list-decimal ps-6 space-y-2">
+                <li><strong>Assessment:</strong> what kind of harm, what has been documented and what else can be documented, and what the deadlines are.</li>
+                <li><strong>Recommendation of a route:</strong> a report or appeal on the platform, a warning letter or proceedings, with an explanation of the risks.</li>
+                <li><strong>Execution:</strong> drafting the requests and letters, and representation in proceedings, if decided on.</li>
+              </ol>
+              <p><strong>Removal of a review or reinstatement of an account cannot be guaranteed.</strong> The decision is in the hands of the platform or the court.</p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">Frequently asked questions</h2>
+            <div className="space-y-6">
+              <div className="border-b border-border pb-6">
+                <h3 className="text-foreground mb-2"><strong>Can Google be made to remove a false review?</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>A report to Google is examined according to Google's policy, and the decision is Google's.</li>
+                  <li>If the writer is known, you can approach them with a warning letter. In suitable cases you can sue them and ask for an injunction.</li>
+                </ul>
+              </div>
+              <div className="border-b border-border pb-6">
+                <h3 className="text-foreground mb-2"><strong>Can a business sue over a false review?</strong></h3>
+                <p>Yes. “Person” in the Prohibition of Defamation Law also includes a corporation (section 1). But in the Small Claims Court only an individual may sue, not a company (Courts Law, section 60(a)).</p>
+              </div>
+              <div className="border-b border-border pb-6">
+                <h3 className="text-foreground mb-2"><strong>What is the difference between defamation and a commercial tort?</strong></h3>
+                <div className="space-y-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="bg-section-alt border border-border p-6">
+                      <p className="font-semibold text-foreground mb-3">Defamation</p>
+                      <dl className="space-y-3 text-sm">
+                        <div>
+                          <dt className="text-xs text-accent mb-1"><strong>Who it applies to</strong></dt>
+                          <dd>Any publisher: a customer, a competitor or another person</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-accent mb-1"><strong>Compensation without proof of damage</strong></dt>
+                          <dd>Up to ILS 50,000, linked to the index (section 7A)</dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <div className="bg-section-alt border border-border p-6">
+                      <p className="font-semibold text-foreground mb-3">Commercial tort</p>
+                      <dl className="space-y-3 text-sm">
+                        <div>
+                          <dt className="text-xs text-accent mb-1"><strong>Who it applies to</strong></dt>
+                          <dd>Only a trader who acted in the course of their business, against another trader</dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs text-accent mb-1"><strong>Compensation without proof of damage</strong></dt>
+                          <dd>Up to ILS 100,000 per tort (Commercial Torts Law, section 13)</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <p>Both causes of action may exist in the same case. How to frame the claim is decided according to the circumstances.</p>
+                </div>
+              </div>
+              <div className="border-b border-border pb-6">
+                <h3 className="text-foreground mb-2"><strong>Do you need to sue an international platform abroad?</strong></h3>
+                <p>Not necessarily. The Supreme Court cancelled, as an unfair term, the California jurisdiction clause in Facebook's terms of use (LCA 5860/16). Whether it is worth suing, and what the chances are, is examined according to the wording of the terms, the law that will apply and the circumstances.</p>
+              </div>
+              <div className="border-b border-border pb-6">
+                <h3 className="text-foreground mb-2"><strong>The appeal was rejected. Is that the end of the road?</strong></h3>
+                <div className="space-y-2">
+                  <p>Not necessarily.</p>
+                  <ul className="list-disc ps-6 space-y-2">
+                    <li>Some platforms allow a further review. At Google, for example, you can request a further review after an appeal against the suspension of a business profile was rejected.</li>
+                    <li>After the routes on the platform have been exhausted, a legal step can be considered. There is no certainty that a court will order an account to be reinstated.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
       )}
 
       <div>
@@ -299,18 +532,16 @@ const UserBlocking = () => {
         </div>
       </div>
 
-      {isHe && (
-        <div>
-          <h2 className="text-2xl font-display font-semibold text-foreground mb-3">מדריכים בנושא</h2>
-          <ul className="space-y-3">
-            <li><Link to={localePath("/insights/review-blackmail")} className="text-accent hover:underline">לקוח מאיים בביקורת שלילית אם לא יקבל החזר: סחיטה או זכות לגיטימית?</Link></li>
-            <li><Link to={localePath("/insights/competitor-defamation")} className="text-accent hover:underline">לשון הרע בין מתחרים עסקיים בישראל: פרסום השוואתי, פוסטים ושמועות שקר</Link></li>
-            <li><Link to={localePath("/insights/corporate-defamation")} className="text-accent hover:underline">האם חברה יכולה לתבוע לשון הרע בישראל? ההבדלים מתביעה של אדם פרטי</Link></li>
-            <li><Link to={localePath("/insights/reputation-protection")} className="text-accent hover:underline">איך מגינים על המוניטין של העסק ברשת? הכלים המשפטיים בישראל</Link></li>
-            <li><Link to={localePath("/insights/business-defamation")} className="text-accent hover:underline">לשון הרע נגד עסק בישראל: איך תובעים על ביקורת שקרית שפוגעת בהכנסות?</Link></li>
-          </ul>
-        </div>
-      )}
+      <div>
+        <h2 className="text-2xl font-display font-semibold text-foreground mb-3">{isHe ? "מדריכים בנושא" : "Guides on this topic"}</h2>
+        <ul className="space-y-3">
+          <li><Link to={localePath("/insights/review-blackmail")} className="text-accent hover:underline">{isHe ? "לקוח מאיים בביקורת שלילית אם לא יקבל החזר: סחיטה או זכות לגיטימית?" : "A Customer Threatens a Negative Review Unless Refunded: Extortion or a Legitimate Right?"}</Link></li>
+          <li><Link to={localePath("/insights/competitor-defamation")} className="text-accent hover:underline">{isHe ? "לשון הרע בין מתחרים עסקיים בישראל: פרסום השוואתי, פוסטים ושמועות שקר" : "Defamation Between Business Competitors in Israel: Comparative Advertising, Posts and False Rumours"}</Link></li>
+          <li><Link to={localePath("/insights/corporate-defamation")} className="text-accent hover:underline">{isHe ? "האם חברה יכולה לתבוע לשון הרע בישראל? ההבדלים מתביעה של אדם פרטי" : "Can a Company Sue for Defamation in Israel? The Differences from a Private Person's Claim"}</Link></li>
+          <li><Link to={localePath("/insights/reputation-protection")} className="text-accent hover:underline">{isHe ? "איך מגינים על המוניטין של העסק ברשת? הכלים המשפטיים בישראל" : "How Do You Protect a Business's Reputation Online? The Legal Tools in Israel"}</Link></li>
+          <li><Link to={localePath("/insights/business-defamation")} className="text-accent hover:underline">{isHe ? "לשון הרע נגד עסק בישראל: איך תובעים על ביקורת שקרית שפוגעת בהכנסות?" : "Defamation Against a Business in Israel: How Do You Sue Over a False Review That Hurts Revenue?"}</Link></li>
+        </ul>
+      </div>
     </PracticeAreaLayout>
   );
 };

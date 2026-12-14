@@ -179,14 +179,14 @@ export const METHOD = {
 export const RINGS = [
   {
     key: "online",
-    title: { he: "בעיות נפוצות ברשת", en: "Problems that start online" },
+    title: { he: "בעיות נפוצות ברשת", en: "Common online problems" },
     sub: { he: "פרסום פוגעני, ביקורות כוזבות, חשבון שנחסם, תוכן שהועתק.", en: "Harmful posts, fake reviews, blocked accounts, copied content." },
     paths: ["/practice-areas/internet-defamation", "/practice-areas/user-blocking", "/practice-areas/copyright-digital-content"],
   },
   {
     key: "business",
     title: { he: "הגנה על העסק הדיגיטלי", en: "Protecting the digital business" },
-    sub: { he: "", en: "Brand, content, product and AI — before something happens." },
+    sub: { he: "", en: "" },
     paths: [
       "/practice-areas/trademarks",
       "/practice-areas/terms-of-use",
