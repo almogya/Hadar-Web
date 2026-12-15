@@ -293,6 +293,7 @@ export const en = {
       { title: "LL.B — College of Management Academic Studies", desc: "Bachelor of Laws" },
       { title: "LL.M — University of Haifa", desc: "Master of Laws — specialisation in Law & Technology" },
       { title: "Licensed to practise law by the Israel Bar Association", desc: "" },
+      { title: "Commercial litigation", desc: "In the litigation department at Benei Azriel Stern" },
       { title: "Representation in defamation, copyright infringement, internet, and privacy proceedings", desc: "At Guy Ophir Law Office" },
       { title: "Advice on intellectual property, contracts, and digital media", desc: "At Tony Greenman & Co." },
       { title: "Internship in patent, trademark, and copyright litigation", desc: "At Gilat Bareket & Co." },
