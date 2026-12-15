@@ -152,6 +152,24 @@ const About = () => {
               </li>
             ))}
           </ol>
+          {t.about.experience.length > 0 && (
+            <div className="mt-16">
+              <p className="eyebrow mb-6">{t.about.experienceHeading}</p>
+              <ul className="border-t border-border">
+                {t.about.experience.map((item, i) => (
+                  <li
+                    key={item}
+                    className="flex items-baseline gap-x-5 border-b border-border py-7"
+                    data-reveal="fade"
+                    style={{ ["--d" as string]: i % 4 }}
+                  >
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 -translate-y-1 rounded-full bg-accent" />
+                    <h3 className="font-display text-[1.35rem] leading-snug text-foreground">{item}</h3>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
