@@ -1153,7 +1153,7 @@ export const en = {
     aiGeneratedCopyright: {
       title: "Who Owns the Copyright in AI-Generated Content in Israel?",
       metaTitle: "AI Content and Copyright in Israel | Ownership of AI Works | HY Law",
-      metaDesc: "Who owns content created by ChatGPT, Midjourney or Claude? A guide to Israeli law, ownership of AI works, and up-to-date protection strategies for businesses and creators.",
+      metaDesc: "Who owns content created by ChatGPT, Midjourney or Claude? Israeli law on ownership of AI works, and protection strategies for businesses and creators.",
       intro: "Generative artificial intelligence tools — ChatGPT, Midjourney, Claude, DALL-E and others — have in recent years become an integral part of commercial creative processes. Marketing articles, social media posts, product images, software code and even graphic designs — all of them may be the work of an AI system. But when a business publishes content it created with the help of AI, who actually owns it? And what happens when someone else copies and uses that content without permission? These questions are not theoretical — they directly affect the management of content assets, marketing agreements, customer policies and brand strategy. The following guide explains the state of the law in Israel, the approach of the various platforms, and the practical steps every creator and business should take to preserve their rights in a world where AI creates content on an unprecedented scale.",
       sections: [
         {
@@ -1259,7 +1259,7 @@ export const en = {
     ipStrategyStartups: {
       title: "Intellectual Property Strategy for Startups in Israel: How to Build Value from Day One",
       metaTitle: "IP Strategy for Startups | Intellectual Property Israel | HY Law",
-      metaDesc: "How do you build an effective intellectual property strategy for an Israeli startup? A practical guide to patents, trademarks, copyright and trade secrets that investors want to see.",
+      metaDesc: "How do you build an IP strategy for an Israeli startup? A practical guide to the patents, trademarks, copyright and trade secrets that investors want to see.",
       intro: "Intellectual property is often a startup's most valuable asset — and sometimes the only asset left when the original idea changes completely. At the due diligence stage before a Seed or Series A round, IP questions are not a bureaucratic procedure — they may be the factor that decides whether the deal closes and at what valuation. A properly planned IP strategy not only protects innovation, but significantly increases the company's value, enables raising capital, keeps competitors away and creates a sustainable competitive advantage. The following guide explains how to build an IP infrastructure from the earliest stages, what investors actually check, and how to avoid the traps we have found again and again in Israeli companies.",
       sections: [
         {
@@ -1310,7 +1310,7 @@ export const en = {
     digitalContentProtection: {
       title: "How Do You Enforce Copyright on Social Networks in Israel? A Practical Guide",
       metaTitle: "Digital Content Protection | Online Copyright | HY Law",
-      metaDesc: "How do you protect digital content on social networks? A practical guide for creators and businesses on removing stolen content, DMCA, copyright notices and enforcement in Israel.",
+      metaDesc: "How do you protect digital content on social networks? A guide for creators and businesses: removing stolen content, DMCA, notices and enforcement in Israel.",
       intro: "Content creators, photographers, designers, writers and businesses that produce original content deal every day with content theft on social networks. A photo you uploaded to Instagram appears in a competitor's post, a text you wrote is copied to another website, a video you created is re-uploaded to YouTube by someone else. Sharing, copying and distributing content without permission — these are copyright infringements with real legal consequences. The Copyright Act, 5768-2007, protects creators and businesses, but enforcement requires knowing the right tools, careful documentation and sometimes legal assistance. The following guide explains what is protected, how to get stolen content off the internet, and what can be received as compensation.",
       sections: [
         {
@@ -1363,7 +1363,7 @@ export const en = {
     copyrightTechTeams: {
       title: "Who Owns the Code? Copyright Ownership of Employees and Contractors in Israel",
       metaTitle: "Copyright Ownership for Tech Teams | Employee IP Israel | HY Law",
-      metaDesc: "Who owns the code your developers wrote? A guide to Israeli law on copyright ownership of employees and contractors, assignment agreements and how to protect the company's IP.",
+      metaDesc: "Who owns the code your developers wrote? Israeli law on copyright of employees and contractors, assignment agreements and protecting the company's IP.",
       intro: "In technology companies, the code is the heart of the business — and who owns the code is a critical question asked in every fundraising round, every M&A deal and every due diligence stage. Israeli law sets default rules that do not always match the expectations of employers and company owners. Gaps in agreements can be costly: a lower valuation in a round, delays in closing deals, and in extreme cases — a challenge to the ownership of the company's core asset. The following guide explains how the legal default works in Israel, why contractors present a different risk from employees, and how to build proper IP management processes that protect the company at every stage.",
       sections: [
         {
@@ -1414,7 +1414,7 @@ export const en = {
     acumCopyright: {
       title: "ACUM and Copyright Infringement in Israel: What Every Business Must Know",
       metaTitle: "ACUM and Copyright | Music Rights Infringement in Israel | HY Law",
-      metaDesc: "Using music without an ACUM license can lead to claims and payment demands. A guide for businesses: when a license is required, how much it costs, and what happens if you don't pay.",
+      metaDesc: "Using music without an ACUM license can lead to claims and payment demands. A business guide: when a license is needed, what it costs and what if you don't pay.",
       intro: "ACUM — the Society of Authors, Composers and Music Publishers in Israel — is the organization that manages performance and broadcasting rights in music in Israel. Every business that plays music in public — in a shop, restaurant, café, events hall, entertainment venue, or even in the background of marketing videos — may need a license from ACUM. Many people are surprised to discover that a personal Spotify, YouTube or personal Apple Music plan is not enough. Breaching the license obligation may lead to significant monetary claims and retroactive payment for long periods. The following guide explains what ACUM is, the scope of the license obligations, and how to avoid surprising demand letters.",
       sections: [
         {
@@ -1467,7 +1467,7 @@ export const en = {
     googleContentRemoval: {
       title: "Removing Content from Google: When Is It Possible and How Can a Lawyer Help?",
       metaTitle: "Removing Content from Google | Google Removal Lawyer Israel | HY Law",
-      metaDesc: "How do you remove harmful content, personal information or defamation from Google results? A guide to removal mechanisms, Google's policy, and when legal intervention is required.",
+      metaDesc: "How do you remove harmful content, personal information or defamation from Google? Removal mechanisms, Google's policy and when legal action is required.",
       intro: "Google search results are often the first impression people get of a person or business. When a result is harmful, false, invades privacy, or contains information we want removed from the internet, the natural urge is to turn to Google. But Google does not grant every request — there are clear categories in which it will act, and many in which it will not. Understanding the policy, using the right forms, and in cases that require it — obtaining a court order — are the difference between successful removal and frustration. The guide explains what our lawyers actually do to remove harmful content from Google for Israeli clients.",
       sections: [
         {
@@ -1519,7 +1519,7 @@ export const en = {
     fakeGoogleReviews: {
       title: "False Reviews on Google: What Is Allowed and What Can Be Removed?",
       metaTitle: "False Google Reviews | Defamation Claim over a Review | HY Law",
-      metaDesc: "Is a false review on Google hurting your business? A guide to Israeli law: removal from Google, a defamation claim, identifying an anonymous writer and compensation. Adv. Hadar Yatzkan.",
+      metaDesc: "Is a false Google review hurting your business? Israeli law on removal from Google, a defamation claim, identifying an anonymous writer and compensation.",
       intro: "One false review on Google can lower a rating, drive customers away and seriously harm a business's income. Anonymous reviews written by malicious competitors, disappointed employees, or people who were never customers — all can cause real damage. A private person who is presented wrongly online may lose customers, business partners, and even jobs. Israeli law provides several tools for dealing with false reviews — from reporting to Google to a defamation claim and monetary compensation. The guide explains how to navigate the different routes and what to expect from each.",
       sections: [
         {
@@ -1623,7 +1623,7 @@ export const en = {
     websiteTermsOfUse: {
       title: "Terms of Use for a Website and App in Israel: What Must They Say?",
       metaTitle: "Terms of Use for a Website and App | T&C Drafting Lawyer | HY Law",
-      metaDesc: "What must be included in the terms of use of a website and app under Israeli law? A guide to critical clauses, protection from user claims and compliance for the AI era.",
+      metaDesc: "What must a website or app's terms of use include under Israeli law? Critical clauses, protection from user claims and compliance for the AI era.",
       intro: "Terms of use are not just legal text that no one reads — they are a binding contract between the platform and its users. Israeli courts have enforced terms of use against users, and on the other hand have imposed liability on companies that did not properly protect themselves. Well-drafted terms of use can prevent claims, determine the applicable law, limit liability and protect your intellectual property. Generic terms of use you copied from the internet, by contrast, may not protect you at all — and in certain cases may even expose you to additional liability. The guide explains what must be in your terms of use under Israeli law and under the unique requirements of the AI era.",
       sections: [
         {
@@ -1673,8 +1673,8 @@ export const en = {
 
     ndaAgreement: {
       title: "A Non-Disclosure Agreement (NDA): What Must It Contain and When Is It Enforceable?",
-      metaTitle: "NDA Non-Disclosure Agreement Israel | Drafting an Enforceable NDA | HY Law",
-      metaDesc: "How do you draft an enforceable NDA in Israel? A guide to the components of a non-disclosure agreement, defining confidential information, the restriction period, breach sanctions and what makes an NDA worthless.",
+      metaTitle: "Israel NDA Agreement | Drafting an Enforceable NDA | HY Law",
+      metaDesc: "How do you draft an enforceable NDA in Israel? Key components, defining confidential information, the restriction period, breach sanctions and common pitfalls.",
       intro: "An NDA (Non-Disclosure Agreement) — a confidentiality agreement — is one of the most common legal documents in the business world. Companies sign them before fundraising meetings, presentations to strategic partners, product development with external parties, and also in ordinary employment contracts. A good NDA is a clear boundary that deters breaches and enables rapid enforcement. A bad NDA — vague, lacking sanctions, or with imprecise definitions — may be worth less than the paper it is written on and provide no real protection. The following guide explains what must be in every NDA, what makes it enforceable before an Israeli court, and how to avoid the common traps.",
       sections: [
         {
@@ -1776,7 +1776,7 @@ export const en = {
     trademarkRegistrationIsrael: {
       title: "Registering a Trademark in Israel: The Process, the Costs and How Long It Takes",
       metaTitle: "Trademark Registration Israel | Process and Costs | HY Law",
-      metaDesc: "How do you register a trademark at the Israel Patent Office? A practical guide to the registration process, realistic costs, timelines, preliminary searches and how to avoid refusal.",
+      metaDesc: "How do you register a trademark at the Israel Patent Office? The process, realistic costs, timelines, preliminary searches and how to avoid refusal.",
       intro: "Registering a trademark is one of the most worthwhile investments a business can make. It grants its owner the exclusive right to use the mark in Israel for a period of ten years (renewable), and provides a solid legal basis for enforcement against competitors who try to use your mark. Without registration, you are exposed to others registering a similar mark before you and to complicated legal battles. The guide explains all the stages of registration, what it costs, and how to avoid the common traps that delay or defeat applications.",
       sections: [
         {
@@ -1827,7 +1827,7 @@ export const en = {
     defamationLawsuitCosts: {
       title: "How Much Does a Defamation Claim Cost in Israel? Costs, Chances and What Can Be Received",
       metaTitle: "Defamation Claim Israel | Costs, Chances and Compensation | HY Law",
-      metaDesc: "How much does a defamation claim cost in Israel? A realistic guide to compensation (up to ILS 50,000 without proof of damage), representation costs, timelines and chances of success.",
+      metaDesc: "How much does a defamation claim cost in Israel? Compensation (up to ILS 50,000 without proof of damage), legal costs, timelines and chances of success.",
       intro: "A defamation claim can be an effective tool for protecting your name and receiving compensation for damage caused. But it is also a process that takes time, costs money and is not guaranteed. Before deciding to sue, it is important to understand the reality: what can be received, what it costs, how long it takes, and when alternative routes — a demand letter, mediation, removal of content — are preferable. The following guide presents a realistic picture and enables an informed decision.",
       sections: [
         {
@@ -1877,8 +1877,8 @@ export const en = {
 
     aiLegalLiability: {
       title: "Who Is Liable When Artificial Intelligence Causes Harm? Legal Liability for AI in Israel",
-      metaTitle: "AI Legal Liability | Artificial Intelligence and Tort Liability | HY Law",
-      metaDesc: "Who is liable when an AI product causes harm — the developer, the distributor or the user? A review of AI liability frameworks in Israel and around the world and what they mean for technology companies.",
+      metaTitle: "AI Legal Liability | Artificial Intelligence and Torts | HY Law",
+      metaDesc: "Who is liable when an AI product causes harm: the developer, the distributor or the user? AI liability in Israel and abroad, and what it means for tech firms.",
       intro: "When an autonomous vehicle hits a pedestrian, when an AI system for medical diagnosis misdiagnoses and a patient does not receive treatment in time, when a legal chatbot provides wrong advice that causes losses, when an AI credit system mistakenly decides to reject a loan — who bears liability? In recent years these questions have moved from academic articles to legal headlines. Israeli companies that develop and distribute AI products are already dealing with liability questions in their businesses. The guide reviews the state of the existing law in Israel, the chain of liability, and the proactive steps for managing AI liability risk.",
       sections: [
         {
@@ -1929,7 +1929,7 @@ export const en = {
     reputationProtection: {
       title: "How Do You Protect a Business's Reputation Online? The Legal Tools in Israel",
       metaTitle: "Business Reputation Protection | Legal Tools in Israel | HY Law",
-      metaDesc: "A good name is a business's most important asset. Legal tools for reputation management: injunctions, defamation claims, content removal, and a reputation lawyer in Israel.",
+      metaDesc: "A good name is a business's most important asset. Legal tools to protect it: injunctions, defamation claims, content removal and a reputation lawyer in Israel.",
       intro: "A business's reputation is built over years of hard work, satisfied customers and word-of-mouth marketing — and can be destroyed within hours by one post, a false review, a one-sided article, or a competitor's coordinated smear campaign. The internet allows harm that spreads faster than any other means of injury in history. But Israeli law today offers a range of effective tools for protecting a good name — from a demand letter that is enough to remove a post, to an urgent injunction that a court will grant within days. The effectiveness of the action depends on speed, on the type of threat and on the legal strategy chosen. The guide explains how to act correctly.",
       sections: [
         {

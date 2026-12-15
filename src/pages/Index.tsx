@@ -189,7 +189,7 @@ const Index = () => {
 
       <SEOHead
         title="Adv. Hadar Yatzkan | Intellectual Property, Internet & Defamation"
-        description="Intellectual property and technology lawyer in Israel. Direct experience with Google, Meta and Amazon. Supporting startups, businesses and creators in trademarks, copyright and AI law."
+        description="IP and technology lawyer in Israel with direct experience with Google, Meta and Amazon. Trademarks, copyright and AI law for startups, businesses and creators."
         titleHe="עו״ד הדר יצקן | קניין רוחני, אינטרנט ולשון הרע"
         descriptionHe="עורך דין לקניין רוחני וטכנולוגיה בישראל. ניסיון ישיר מול גוגל, מטא ואמזון. ליווי סטארטאפים, עסקים ויוצרים בסימני מסחר, זכויות יוצרים ודיני AI."
       />

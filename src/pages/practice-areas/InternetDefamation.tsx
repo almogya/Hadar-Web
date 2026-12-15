@@ -47,7 +47,7 @@ const InternetDefamation = () => {
       introHe="פורסם עליכם ברשת משהו שעלול להשפיל אתכם או לפגוע בעסק או במקצוע שלכם? חוק איסור לשון הרע מאפשר לדרוש הסרה, תיקון ופיצוי. במקרים מסוימים אפשר לקבל פיצוי גם בלי להוכיח נזק, עד הסכום הקבוע בחוק."
       seoTitle="Internet Defamation Lawyer | Content Removal & Claims | HY Law"
       seoTitleHe="עורך דין לשון הרע ברשת | הסרת תוכן ותביעות | HY Law"
-      seoDesc="A harmful or false publication online? A report to the platform, a warning letter, an injunction and a claim under the Prohibition of Defamation Law: what is checked, what is prepared and what the timelines are."
+      seoDesc="A harmful or false publication online? A platform report, warning letter, injunction or defamation claim: what is checked, what is prepared and the timelines."
       seoDescHe="פרסום פוגע או שקרי ברשת? דיווח לפלטפורמה, מכתב התראה, צו מניעה ותביעה לפי חוק איסור לשון הרע: מה בודקים, מה מכינים ומהם לוחות הזמנים."
       ctaTitle={"Has defamation been published about you?\nProtecting your name starts here."}
       ctaDesc="Write briefly what was published, where, and when you learned about it, and paste a link to the publication. We will ask for screenshots and documents later, if they are needed. We will check which routes are relevant and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."
