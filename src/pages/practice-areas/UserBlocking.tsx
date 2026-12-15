@@ -55,7 +55,7 @@ const UserBlocking = () => {
       introHe="ביקורות שקריות, מתחרה שמפרסם עליכם דברים לא נכונים, דף שמתחזה לעסק שלכם, או חשבון עסקי שנחסם: לכל אחד מהמצבים האלה מסלול אחר."
       seoTitle="Lawyer for Harm to a Business Profile | Reviews & Blocking | HY Law"
       seoTitleHe="עורך דין לפגיעה בפרופיל עסקי | ביקורות וחסימות | HY Law"
-      seoDesc="False reviews, a competitor's publication, an impersonating page or a blocked business account: what can be demanded, what to do first and what to prepare before contacting a lawyer."
+      seoDesc="False reviews, a competitor's publication, an impersonating page or a blocked business account: what you can demand, what to do first and what to prepare."
       seoDescHe="ביקורות כוזבות, פרסום של מתחרה, דף מתחזה או חשבון עסקי שנחסם: מה אפשר לדרוש, מה עושים קודם ומה מכינים לפני פנייה לעורך דין."
       ctaTitle="Want us to review the harm to your profile?"
       ctaDesc="Write briefly what happened and when, and paste a link to the profile or the publication. We will ask for screenshots and messages from the platform later, if they are needed. We will check which routes are relevant and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."

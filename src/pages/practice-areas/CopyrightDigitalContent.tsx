@@ -39,7 +39,7 @@ const CopyrightDigitalContent = () => {
       introHe="תמונה, טקסט, סרטון, עיצוב גרפי או קוד הם בדרך כלל יצירה מוגנת בזכויות יוצרים, בלי צורך ברישום. מי שמעתיק אותם, מעלה אותם לרשת או עושה מהם יצירה נגזרת בלי רשות, עלול להפר את הזכויות. זה לא חל כשהחוק מתיר את השימוש, למשל כשימוש הוגן."
       seoTitle="Copyright Lawyer | Copied Content & Demand Letters | HY Law"
       seoTitleHe="עורך דין זכויות יוצרים | העתקת תוכן ומכתבי דרישה | HY Law"
-      seoDesc="Were your photos, texts or videos copied, or did you receive a demand letter over the use of an image? Who the owner is, what is permitted, what compensation the law provides and what to do first."
+      seoDesc="Were your photos, texts or videos copied, or did you get a demand letter over an image? Who owns it, what is permitted, the compensation and what to do first."
       seoDescHe="העתיקו לכם תמונות, טקסטים או סרטונים, או שקיבלתם מכתב דרישה על שימוש בתמונה? מי הבעלים, מה מותר, מה הפיצוי שבחוק ומה עושים קודם."
       ctaTitle="Want us to review your case?"
       ctaDesc="Write briefly what happened and when: was your content copied, or did you receive a demand letter? Paste a link to the publication. We will ask for the letter and the documents later, if they are needed. We will review it and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."
