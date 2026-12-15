@@ -29,7 +29,7 @@ const About = () => {
     },
     alumniOf: [
       { "@type": "EducationalOrganization", name: "University of Haifa", description: "LL.M. Law & Technology" },
-      { "@type": "EducationalOrganization", name: "Academic Center of Law and Business", description: "LL.B." },
+      { "@type": "EducationalOrganization", name: "College of Management Academic Studies", description: "LL.B." },
     ],
     knowsAbout: [
       "Intellectual Property Law",

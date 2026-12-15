@@ -284,13 +284,13 @@ export const en = {
     bio: [
       "Before founding the firm, Hadar gained practical experience at a number of leading firms: representation in defamation, copyright infringement, and privacy claims at Guy Ophir Law Office; advice on intellectual property, contracts, and digital media at Tony Greenman & Co.; and an internship in patent, trademark, and copyright litigation at Gilat Bareket.",
       "In the course of his work, Hadar has conducted proceedings and negotiations with Google, Meta, and Amazon — direct experience that today translates into results for the firm's clients dealing with the same platforms.",
-      "Hadar holds an LL.B from the Academic Center of Law and Business and an LL.M in Law & Technology from the University of Haifa, which focused on the development of law in the age of artificial intelligence.",
+      "Hadar holds an LL.B from the College of Management Academic Studies and an LL.M in Law & Technology from the University of Haifa, which focused on the development of law in the age of artificial intelligence.",
     ],
     personalNote: "\"My work focuses on the intersection between the world of technology and the law, fields that combine worlds of East and West, yet interface today more than ever in light of the artificial intelligence revolution. I believe that artificial intelligence touches every area of a lawyer's work, but it must be balanced with the lawyer's professional and responsible judgment - and for that there is no substitute.\"",
     qualBadge: "Education & Experience",
     qualHeading: "Professional Background",
     milestones: [
-      { title: "LL.B — Academic Center of Law and Business", desc: "Bachelor of Laws" },
+      { title: "LL.B — College of Management Academic Studies", desc: "Bachelor of Laws" },
       { title: "LL.M — University of Haifa", desc: "Master of Laws — specialisation in Law & Technology" },
       { title: "Licensed to practise law by the Israel Bar Association", desc: "" },
       { title: "Guy Ophir Law Office", desc: "Representation in defamation, copyright infringement, internet, and privacy proceedings" },
