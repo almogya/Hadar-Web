@@ -293,9 +293,9 @@ export const en = {
       { title: "LL.B — College of Management Academic Studies", desc: "Bachelor of Laws" },
       { title: "LL.M — University of Haifa", desc: "Master of Laws — specialisation in Law & Technology" },
       { title: "Licensed to practise law by the Israel Bar Association", desc: "" },
-      { title: "Guy Ophir Law Office", desc: "Representation in defamation, copyright infringement, internet, and privacy proceedings" },
-      { title: "Tony Greenman & Co.", desc: "Advice on intellectual property, contracts, and digital media" },
-      { title: "Gilat Bareket & Co.", desc: "Internship in patent, trademark, and copyright litigation" },
+      { title: "Representation in defamation, copyright infringement, internet, and privacy proceedings", desc: "At Guy Ophir Law Office" },
+      { title: "Advice on intellectual property, contracts, and digital media", desc: "At Tony Greenman & Co." },
+      { title: "Internship in patent, trademark, and copyright litigation", desc: "At Gilat Bareket & Co." },
     ],
   },
 
