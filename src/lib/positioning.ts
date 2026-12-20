@@ -353,7 +353,7 @@ const HUB_SLUGS: Record<ProblemKey, string[]> = {
   "blocked-account": ["meta-account-blocking", "google-business-profile-suspended"],
   "copied-work": ["digital-content-protection", "acum-copyright-infringement", "social-media-copyright", "copyright-demand-letter-photo", "copied-content-removal"],
   "similar-trademark": ["trademark-clearance-checklist", "trademark-digital-protection", "trademark-registration-israel", "ai-trademark-registration"],
-  "personal-data": ["privacy-amendment-13"],
+  "personal-data": ["privacy-amendment-13", "smart-glasses-privacy"],
   "digital-product": ["ip-ownership-startups", "ip-strategy-startups", "copyright-tech-teams", "website-terms-of-use", "nda-agreement"],
   "ai-content": ["ai-copyright-israel", "ai-generated-copyright", "ai-ip-ownership-2026", "ai-legal-liability", "ai-defamation", "deepfake-defamation"],
 };

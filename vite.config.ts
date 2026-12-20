@@ -60,6 +60,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
         "/insights",
         "/insights/ai-ip-ownership-2026",
         "/insights/privacy-amendment-13",
+        "/insights/smart-glasses-privacy",
         "/insights/ai-copyright-israel",
         "/insights/trademark-clearance-checklist",
         "/insights/ip-ownership-startups",
