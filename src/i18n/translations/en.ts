@@ -396,6 +396,14 @@ export const en = {
     readGuide: "Read Guide",
     articles: [
       {
+        title: "Smart Glasses and Privacy: What Israel's Privacy Protection Authority Tells Users and Businesses",
+        excerpt: "Israel's Privacy Protection Authority published a draft position on smart glasses: when recording may be an offence, why an indicator light is not enough, and what businesses and employers should check.",
+        date: "December 2026",
+        category: "techLaw",
+        pillar: true,
+        slug: "smart-glasses-privacy",
+      },
+      {
         title: "AI Copyright in Israel 2026: Risk Map for Startups & Generative AI",
         excerpt: "A practical overview of how Israeli copyright law applies to AI-generated content, with specific guidance for startups developing or deploying generative AI tools.",
         date: "March 2026",

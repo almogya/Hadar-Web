@@ -23,6 +23,7 @@ import Insights from "./pages/Insights";
 import PillarArticle from "./pages/insights/PillarArticle";
 import AiIpArticle from "./pages/insights/AiIpArticle";
 import PrivacyAmendment13Article from "./pages/insights/PrivacyAmendment13Article";
+import SmartGlassesPrivacyArticle from "./pages/insights/SmartGlassesPrivacyArticle";
 import FeeCalculator from "./pages/FeeCalculator";
 import Contact from "./pages/Contact";
 import ThankYou from "./pages/ThankYou";
@@ -72,6 +73,7 @@ const makeChildren = (): RouteObject[] => [
   { path: "insights", element: <Insights /> },
   { path: "insights/ai-ip-ownership-2026", element: <AiIpArticle /> },
   { path: "insights/privacy-amendment-13", element: <PrivacyAmendment13Article /> },
+  { path: "insights/smart-glasses-privacy", element: <SmartGlassesPrivacyArticle /> },
   { path: "insights/:slug", element: <PillarArticle /> },
   { path: "fee-calculator", element: <FeeCalculator /> },
   { path: "contact", element: <Contact /> },
