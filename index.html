@@ -86,7 +86,12 @@
         wait_for_update: 500
       });
       gtag('js', new Date());
-      gtag('config', 'G-9CN7ZJ2RST');
+      // Only the live domain reports to GA4. Local previews and Vercel preview
+      // deployments load the tag but send nothing (they showed up in GA as
+      // "(not set)" pages from localhost).
+      if (/(^|\.)ai-lawyer\.co\.il$/.test(location.hostname)) {
+        gtag('config', 'G-9CN7ZJ2RST');
+      }
     </script>
 
     <!-- Theme + motion initialisation: runs synchronously before first paint.
