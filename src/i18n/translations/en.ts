@@ -396,6 +396,14 @@ export const en = {
     readGuide: "Read Guide",
     articles: [
       {
+        title: "What the Privacy Protection Authority's 2025 Report Teaches Website and Business Owners",
+        excerpt: "Israel's Privacy Protection Authority published its 2025 activity report. What the Authority enforced, which sectors it is supervising, and what a business should check now.",
+        date: "December 2026",
+        category: "techLaw",
+        pillar: true,
+        slug: "privacy-authority-annual-report-2025",
+      },
+      {
         title: "Smart Glasses and Privacy: What Israel's Privacy Protection Authority Tells Users and Businesses",
         excerpt: "Israel's Privacy Protection Authority published a draft position on smart glasses: when recording may be an offence, why an indicator light is not enough, and what businesses and employers should check.",
         date: "December 2026",
