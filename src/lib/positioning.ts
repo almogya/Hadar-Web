@@ -361,4 +361,14 @@ const HUB_SLUGS: Record<ProblemKey, string[]> = {
 export const problemForArticle = (slug: string | undefined): ProblemKey | undefined =>
   slug ? (Object.keys(HUB_SLUGS) as ProblemKey[]).find((k) => HUB_SLUGS[k].includes(slug)) : undefined;
 
+/** Service page each article links to: its problem's page, with a few closer matches. */
+const ARTICLE_SERVICE: Record<string, string | null> = {
+  "ip-ownership-startups": "/practice-areas/intellectual-property",
+  "ip-strategy-startups": "/practice-areas/intellectual-property",
+  "copyright-tech-teams": "/practice-areas/intellectual-property",
+  "nda-agreement": null,
+};
+export const serviceForArticle = (slug: string): string | null =>
+  slug in ARTICLE_SERVICE ? ARTICLE_SERVICE[slug] : problemByKey(problemForArticle(slug))?.path ?? null;
+
 export const pick = <T extends Bi | BiList>(v: T, lang: Lang): T["he"] => (lang === "he" ? v.he : v.en);

@@ -225,9 +225,9 @@ export const he = {
     badge: "מרכז הידע",
     heading: "מאמרים נבחרים",
     articles: [
-      { title: "אקו״ם והפרת זכויות יוצרים בישראל: מה כל עסק חייב לדעת", category: "זכויות יוצרים", link: "/insights/acum-copyright-infringement" },
-      { title: "זכויות יוצרים על תוכן AI בישראל 2026: מפת סיכונים לסטארטאפים", category: "AI וזכויות יוצרים", link: "/insights/ai-copyright-israel" },
-      { title: "בדיקת סימן מסחר בישראל: מה חובה לבדוק לפני שמשקיעים במותג", category: "סימני מסחר", link: "/insights/trademark-clearance-checklist" },
+      { title: "החשבון בפייסבוק או באינסטגרם נחסם? הזכויות שלכם ואיך מערערים", category: "חשבון שנחסם", link: "/insights/meta-account-blocking" },
+      { title: "הסרת תוכן מגוגל: מתי זה אפשרי ואיך עורך דין יכול לעזור?", category: "הסרת תוכן", link: "/insights/google-content-removal" },
+      { title: "ביקורות שקריות בגוגל: מה מותר לעשות ומה אפשר להסיר?", category: "ביקורות", link: "/insights/fake-google-reviews" },
     ],
     readMore: "למאמר המלא",
   },

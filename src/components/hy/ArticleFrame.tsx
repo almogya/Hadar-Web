@@ -26,6 +26,9 @@ export interface ArticleFrameProps {
   backLabel: string;
 }
 
+/** Articles closest to page one in Google get a short call to action after their second section. */
+const INLINE_CTA_SLUGS = ["meta-account-blocking", "google-content-removal", "fake-google-reviews"];
+
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 /**
@@ -149,6 +152,7 @@ const ArticleFrame = ({
                     {section.heading}
                   </h2>
                   <RichText text={section.body} />
+                  {i === 1 && INLINE_CTA_SLUGS.includes(slug) && <ArticleCTA slug={slug} inline />}
                 </section>
               ))}
             </div>
@@ -253,7 +257,7 @@ const ArticleFrame = ({
               </Link>
             </div>
 
-            <ArticleCTA />
+            <ArticleCTA slug={slug} />
           </div>
 
           {/* Rail */}

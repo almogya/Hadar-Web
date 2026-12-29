@@ -222,9 +222,9 @@ export const en = {
     badge: "Knowledge Center",
     heading: "Featured Insights",
     articles: [
-      { title: "ACUM and Copyright Infringement in Israel: What Every Business Must Know", category: "Copyright", link: "/insights/acum-copyright-infringement" },
-      { title: "Copyright in AI Content in Israel 2026: A Risk Map for Startups", category: "AI & Copyright", link: "/insights/ai-copyright-israel" },
-      { title: "Trademark Clearance in Israel: What You Must Check Before Investing in a Brand", category: "Trademarks", link: "/insights/trademark-clearance-checklist" },
+      { title: "Your Facebook or Instagram Account Was Blocked? Your Rights and How to Appeal", category: "Blocked accounts", link: "/insights/meta-account-blocking" },
+      { title: "Removing Content from Google: When Is It Possible and How Can a Lawyer Help?", category: "Content removal", link: "/insights/google-content-removal" },
+      { title: "False Reviews on Google: What Is Allowed and What Can Be Removed?", category: "Reviews", link: "/insights/fake-google-reviews" },
     ],
     readMore: "Read Article",
   },
