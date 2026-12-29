@@ -103,6 +103,12 @@ export const en = {
     tickerPlay: "Resume scrolling",
     items: [
       {
+        quote: "Hadar helped me recover my Google Business account after it was suspended without cause. He was incredibly professional, kind, and effective throughout the entire process. If you’re looking for a top-tier lawyer who offers expert service at a very fair price, I highly recommend him",
+        name: "A. Zonenfeld",
+        role: "Google Review ⭐⭐⭐⭐⭐",
+        verified: true,
+      },
+      {
         quote: "A great lawyer, a true professional, excellent service, responds quickly and stays with you through the whole process, which is very important! Thank you so much!",
         name: "T. Ra",
         role: "Google Review ⭐⭐⭐⭐⭐ · Translated from Hebrew",
@@ -112,12 +118,6 @@ export const en = {
         quote: "Highly recommended. Super professional, kind and service-minded attorney. He was accommodating about payments. He made me feel that he truly cared and wanted to win the case just as much as I did. Number one. Highly recommended!!",
         name: "G. Cohen",
         role: "Google Review ⭐⭐⭐⭐⭐ · Translated from Hebrew",
-        verified: true,
-      },
-      {
-        quote: "Hadar helped me recover my Google Business account after it was suspended without cause. He was incredibly professional, kind, and effective throughout the entire process. If you’re looking for a top-tier lawyer who offers expert service at a very fair price, I highly recommend him",
-        name: "A. Zonenfeld",
-        role: "Google Review ⭐⭐⭐⭐⭐",
         verified: true,
       },
       {

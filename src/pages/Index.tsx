@@ -327,7 +327,7 @@ const Index = () => {
                 <Link
                   to={localePath(p.path ?? `/insights/${p.guide}`)}
                   onClick={() => trackEvent("problem_select", { problem_type: p.key, location: "home" })}
-                  className="panel panel-float group flex h-full flex-col p-6"
+                  className="panel panel-float group flex h-full flex-col p-5 sm:p-6"
                   data-reveal
                   style={{ ["--d" as string]: i % 4 }}
                 >
@@ -335,8 +335,8 @@ const Index = () => {
                     <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-accent">{pick(p.short, lang)}</span>
                   </span>
-                  <span className="mt-8 block font-display text-[1.3rem] leading-snug text-foreground">{pick(p.text, lang)}</span>
-                  <span className="mt-auto pt-8 inline-flex items-center gap-2 text-[0.82rem] text-foreground">
+                  <span className="mt-3 sm:mt-8 block font-display text-[1.15rem] sm:text-[1.3rem] leading-snug text-foreground">{pick(p.text, lang)}</span>
+                  <span className="mt-auto pt-3 sm:pt-8 inline-flex items-center gap-2 text-[0.82rem] text-foreground">
                     {p.path ? L.toService : L.toGuide}
                     <DirectionalIcon size={13} className="text-accent transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </span>
