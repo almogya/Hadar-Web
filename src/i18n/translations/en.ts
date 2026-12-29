@@ -3705,7 +3705,7 @@ export const en = {
         { q: "Can a lawyer get the profile back?", a: "There is no way to guarantee it. The decision is Google's, and if proceedings are filed, the court's. A legal review can help you understand the reason, prepare the request for an additional review, and assess whether there is a basis for action against Google or a competitor." },
       ],
       links: [
-        { label: "Online Harm to a Business Profile", url: "/practice-areas/user-blocking" },
+        { label: "Blocked Business Accounts", url: "/practice-areas/user-blocking" },
         { label: "Customer Threatens Negative Review for Refund: Extortion or Legal Right in Israel?", url: "/insights/review-blackmail" },
         { label: "How to Protect Your Business Reputation Online in Israel: Legal Tools", url: "/insights/reputation-protection" },
         { label: "Competitor Defamation in Israel: Comparative Ads, Posts & False Rumors", url: "/insights/competitor-defamation" },
