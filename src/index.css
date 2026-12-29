@@ -1124,6 +1124,10 @@ html[dir="rtl"] .reading-progress { --rule-origin: right; }
 .nav-capsule[data-scrolled="true"] {
   background: hsl(var(--background) / 0.8);
 }
+/* Paper theme: the capsule also floats over dark sections, so its links need a near-solid ground. */
+html:not(.dark) .nav-capsule {
+  background: hsl(var(--background) / 0.94);
+}
 
 @layer utilities {
   /* Legacy colour utilities, remapped onto the new palette */
