@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE } from "@/lib/emailConfig";
-import { trackLead } from "@/lib/analytics";
+import { trackEvent, trackLead } from "@/lib/analytics";
 import { problemByKey, pick, type Problem } from "@/lib/positioning";
 
 const MATTER_KEYS = ["defamation", "profiles", "ip", "trademarks", "copyright", "privacy", "ai", "tech", "litigation", "general"] as const;
@@ -127,6 +127,7 @@ const Contact = () => {
                     </h3>
                     <a
                       href={`mailto:${t.contact.emailAddress}`}
+                      onClick={() => trackEvent("click_email", { location: "contact_page" })}
                       className="text-sm text-muted-foreground hover:text-accent transition-colors"
                     >
                       {t.contact.emailAddress}
@@ -143,6 +144,7 @@ const Contact = () => {
                     </h3>
                     <a
                       href={`tel:${t.contact.phoneTel}`}
+                      onClick={() => trackEvent("click_phone", { location: "contact_page" })}
                       className="text-sm text-muted-foreground hover:text-accent transition-colors"
                     >
                       {t.contact.phoneDisplay}

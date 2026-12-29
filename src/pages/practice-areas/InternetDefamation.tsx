@@ -54,7 +54,7 @@ const InternetDefamation = () => {
       ctaTitleHe={"פרסמו עליכם לשון הרע?\nההגנה על השם שלכם מתחילה כאן."}
       ctaDescHe="כתבו בקצרה מה פורסם, היכן ומתי נודע לכם עליו, והדביקו קישור לפרסום. צילומי מסך ומסמכים נבקש בהמשך, אם יהיה בהם צורך. נבדוק אילו מסלולים רלוונטיים ונחזור אליכם. הפנייה אינה יוצרת יחסי עורך דין–לקוח. אין לשלוח בשלב זה מידע חסוי."
       relatedLinks={[
-        { path: "/practice-areas/user-blocking", labelEn: "Business Profile Harm", labelHe: "פגיעה בפרופיל עסקי ברשת" },
+        { path: "/practice-areas/user-blocking", labelEn: "Blocked Business Accounts", labelHe: "חסימת חשבון עסקי" },
         { path: "/practice-areas/copyright-digital-content", labelEn: "Copyright & Digital Content", labelHe: "זכויות יוצרים ותוכן דיגיטלי" },
         { path: "/practice-areas/commercial-litigation", labelEn: "Commercial Litigation", labelHe: "ליטיגציה מסחרית" },
       ]}

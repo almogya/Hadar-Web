@@ -27,19 +27,19 @@ const items = {
 };
 
 const routesHe = [
+  { what: "החשבון נחסם או הושעה", first: "ערעור בתוך הפלטפורמה", basis: "תנאי השימוש, שהם חוזה" },
   { what: "ביקורת כוזבת בגוגל או ברשת חברתית", first: "תיעוד, ודיווח לפלטפורמה", basis: "חוק איסור לשון הרע" },
   { what: "מתחרה מפרסם עליכם מידע לא נכון", first: "תיעוד, ומכתב התראה", basis: "חוק עוולות מסחריות, וגם חוק איסור לשון הרע" },
   { what: "דף או חשבון שמתחזה לעסק", first: "דיווח התחזות לפלטפורמה", basis: "גניבת עין לפי חוק עוולות מסחריות; סימן מסחר, אם רשום" },
   { what: "דרישת תשלום תמורת הסרת ביקורת", first: "תיעוד, ולא להיענות לפני בדיקה", basis: "עבירת סחיטה באיומים לפי חוק העונשין" },
-  { what: "החשבון נחסם או הושעה", first: "ערעור בתוך הפלטפורמה", basis: "תנאי השימוש, שהם חוזה" },
 ];
 
 const routesEn = [
+  { what: "The account was blocked or suspended", first: "An appeal within the platform", basis: "The terms of use, which are a contract" },
   { what: "A false review on Google or a social network", first: "Documentation, and a report to the platform", basis: "Prohibition of Defamation Law" },
   { what: "A competitor publishes untrue information about you", first: "Documentation, and a warning letter", basis: "Commercial Torts Law, and also the Prohibition of Defamation Law" },
   { what: "A page or account impersonating the business", first: "An impersonation report to the platform", basis: "Passing off under the Commercial Torts Law; trademark, if registered" },
   { what: "A demand for payment in exchange for removing a review", first: "Documentation, and not responding before checking", basis: "The offence of extortion by threats under the Penal Law" },
-  { what: "The account was blocked or suspended", first: "An appeal within the platform", basis: "The terms of use, which are a contract" },
 ];
 
 const UserBlocking = () => {
@@ -49,14 +49,14 @@ const UserBlocking = () => {
   return (
     <PracticeAreaLayout
       icon={UserX}
-      title="Online Harm to a Business Profile"
-      titleHe="פגיעה בפרופיל עסקי ברשת"
-      intro="False reviews, a competitor who publishes untrue things about you, a page impersonating your business, or a business account that was blocked: each of these situations has a different route."
-      introHe="ביקורות שקריות, מתחרה שמפרסם עליכם דברים לא נכונים, דף שמתחזה לעסק שלכם, או חשבון עסקי שנחסם: לכל אחד מהמצבים האלה מסלול אחר."
+      title="Blocked Business Account"
+      titleHe="עורך דין לחסימת חשבון עסקי"
+      intro="Has a platform blocked your account, page or business profile? Start with an appeal inside the platform; if it fails, legal steps are considered. This page also covers fake reviews and pages that impersonate a business."
+      introHe="פלטפורמה חסמה לכם חשבון, דף או פרופיל עסקי? מתחילים בערעור בתוך הפלטפורמה, ואם הוא לא מצליח בוחנים צעדים משפטיים. העמוד עוסק גם בביקורות כוזבות ובדפים שמתחזים לעסק."
       seoTitle="Lawyer for Harm to a Business Profile | Reviews & Blocking | HY Law"
-      seoTitleHe="עורך דין לפגיעה בפרופיל עסקי | ביקורות וחסימות | HY Law"
+      seoTitleHe="עורך דין לחסימת חשבון עסקי: גוגל, פייסבוק ואינסטגרם"
       seoDesc="False reviews, a competitor's publication, an impersonating page or a blocked business account: what you can demand, what to do first and what to prepare."
-      seoDescHe="ביקורות כוזבות, פרסום של מתחרה, דף מתחזה או חשבון עסקי שנחסם: מה אפשר לדרוש, מה עושים קודם ומה מכינים לפני פנייה לעורך דין."
+      seoDescHe="החשבון העסקי נחסם או הושעה? מה מכינים לערעור, מתי יש טעם בצעד משפטי ומה עושים מול ביקורות כוזבות ודפים מתחזים."
       ctaTitle="Want us to review the harm to your profile?"
       ctaDesc="Write briefly what happened and when, and paste a link to the profile or the publication. We will ask for screenshots and messages from the platform later, if they are needed. We will check which routes are relevant and get back to you. Contacting us does not create an attorney–client relationship. Do not send confidential information at this stage."
       ctaTitleHe="רוצים שנבחן את הפגיעה בפרופיל?"
@@ -103,6 +103,46 @@ const UserBlocking = () => {
           </div>
 
           <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">מה עושים כשהחשבון העסקי נחסם</h2>
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>1. ערעור בתוך הפלטפורמה</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>חסימה או השעיה היא החלטה של הפלטפורמה לפי תנאי השימוש וכללי המדיניות שלה.</li>
+                  <li>הצעד הראשון הוא כמעט תמיד הערעור או הבקשה לבדיקה מחדש שהפלטפורמה מציעה. בגוגל, למשל, יש מסלול ערעור על השעיה של פרופיל עסק (<a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">דף העזרה של Google</a>).</li>
+                  <li>שמרו את הודעת החסימה, ובדקו אם נקבע בה מועד לערעור.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>2. בדיקה משפטית, אם הערעור נדחה</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li><strong>תנאי השימוש הם חוזה.</strong> כשמדובר בחוזה אחיד, בית משפט רשאי לבטל או לשנות תנאי מקפח (חוק החוזים האחידים, התשמ"ג-1982, סעיפים 3 ו-19).</li>
+                  <li><strong>לא תמיד צריך לתבוע בחו"ל.</strong> בית המשפט העליון ביטל כתניה מקפחת את התניה בתנאי השימוש של פייסבוק שחייבה לתבוע רק בקליפורניה (רע"א 5860/16 Facebook Inc נ' בן חמו, 31.5.2018).</li>
+                  <li><strong>מה נבחן:</strong> אם החסימה הייתה מוצדקת נבחן בעיקר לפי תנאי השימוש וכללי הקהילה, ולפי מה שקרה בפועל בחשבון.</li>
+                  <li><strong>הדין החל:</strong> איזה דין יחול, ישראלי או זר, תלוי בנוסח התנאים בתקופה הרלוונטית ובסוג המשתמש.</li>
+                  <li><strong>חשבון פרטי:</strong> אותם עקרונות חלים גם על חשבון פרטי שנחסם.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>3. מה אפשר להשיג</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>אין דרך להבטיח שחשבון יוחזר.</li>
+                  <li>לפעמים החסימה תואמת את התנאים. אז נכון יותר להשקיע בשמירת הנכסים, כמו תוכן וחשבונות פרסום, ובבניית נוכחות חלופית.</li>
+                </ul>
+              </div>
+              <p><strong>תוכן שהוסר בטענת הפרת זכויות יוצרים.</strong> אם תוכן הוסר מהחשבון בעקבות תלונה כזו, בדקו בהודעת ההסרה אם אפשר להשיב לתלונה (counter-notice). לפני כן כדאי לוודא שהזכויות בתוכן אכן שלכם.</p>
+              <div className="space-y-3">
+                <p><strong>כדי לצמצם נזק עוד לפני שקורה משהו:</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>לפחות שני מנהלים לחשבון העסקי, ואימות דו-שלבי לכל אחד מהם;</li>
+                  <li>גיבוי תקופתי של התוכן;</li>
+                  <li>מסמכי העסק זמינים: רישום העסק, ואישור סימן מסחר, אם יש. בערעור הם יכולים להראות שהחשבון שלכם.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
             <h2 className="text-2xl font-display font-semibold text-foreground mb-3">ביקורות כוזבות ופרסומים של מתחרים</h2>
             <div className="space-y-6">
               <div className="space-y-3">
@@ -145,46 +185,6 @@ const UserBlocking = () => {
               <li><strong>תמונות שהועתקו:</strong> אם הדף משתמש בצילומים או בטקסטים שלכם, ייתכן שגם זכויות היוצרים שלכם הופרו (ר' <Link to={localePath("/practice-areas/copyright-digital-content")} className="text-accent hover:underline">עמוד זכויות יוצרים ותוכן דיגיטלי</Link>).</li>
               <li><strong>לקוחות שנפגעו:</strong> אם המתחזה גובה כסף מלקוחות בשם העסק, שקלו תלונה במשטרה. הזהירו את הלקוחות בערוצים הרשמיים של העסק.</li>
             </ul>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">החשבון העסקי נחסם או הושעה</h2>
-            <div className="space-y-6">
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>1. ערעור בתוך הפלטפורמה</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>חסימה או השעיה היא החלטה של הפלטפורמה לפי תנאי השימוש וכללי המדיניות שלה.</li>
-                  <li>הצעד הראשון הוא כמעט תמיד הערעור או הבקשה לבדיקה מחדש שהפלטפורמה מציעה. בגוגל, למשל, יש מסלול ערעור על השעיה של פרופיל עסק (<a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">דף העזרה של Google</a>).</li>
-                  <li>שמרו את הודעת החסימה, ובדקו אם נקבע בה מועד לערעור.</li>
-                </ul>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>2. בדיקה משפטית, אם הערעור נדחה</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li><strong>תנאי השימוש הם חוזה.</strong> כשמדובר בחוזה אחיד, בית משפט רשאי לבטל או לשנות תנאי מקפח (חוק החוזים האחידים, התשמ"ג-1982, סעיפים 3 ו-19).</li>
-                  <li><strong>לא תמיד צריך לתבוע בחו"ל.</strong> בית המשפט העליון ביטל כתניה מקפחת את התניה בתנאי השימוש של פייסבוק שחייבה לתבוע רק בקליפורניה (רע"א 5860/16 Facebook Inc נ' בן חמו, 31.5.2018).</li>
-                  <li><strong>מה נבחן:</strong> אם החסימה הייתה מוצדקת נבחן בעיקר לפי תנאי השימוש וכללי הקהילה, ולפי מה שקרה בפועל בחשבון.</li>
-                  <li><strong>הדין החל:</strong> איזה דין יחול, ישראלי או זר, תלוי בנוסח התנאים בתקופה הרלוונטית ובסוג המשתמש.</li>
-                  <li><strong>חשבון פרטי:</strong> אותם עקרונות חלים גם על חשבון פרטי שנחסם.</li>
-                </ul>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>3. מה אפשר להשיג</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>אין דרך להבטיח שחשבון יוחזר.</li>
-                  <li>לפעמים החסימה תואמת את התנאים. אז נכון יותר להשקיע בשמירת הנכסים, כמו תוכן וחשבונות פרסום, ובבניית נוכחות חלופית.</li>
-                </ul>
-              </div>
-              <p><strong>תוכן שהוסר בטענת הפרת זכויות יוצרים.</strong> אם תוכן הוסר מהחשבון בעקבות תלונה כזו, בדקו בהודעת ההסרה אם אפשר להשיב לתלונה (counter-notice). לפני כן כדאי לוודא שהזכויות בתוכן אכן שלכם.</p>
-              <div className="space-y-3">
-                <p><strong>כדי לצמצם נזק עוד לפני שקורה משהו:</strong></p>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>לפחות שני מנהלים לחשבון העסקי, ואימות דו-שלבי לכל אחד מהם;</li>
-                  <li>גיבוי תקופתי של התוכן;</li>
-                  <li>מסמכי העסק זמינים: רישום העסק, ואישור סימן מסחר, אם יש. בערעור הם יכולים להראות שהחשבון שלכם.</li>
-                </ul>
-              </div>
-            </div>
           </div>
 
           <div>
@@ -327,6 +327,46 @@ const UserBlocking = () => {
           </div>
 
           <div>
+            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">What to do when a business account is blocked</h2>
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>1. An appeal within the platform</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>Blocking or suspension is the platform's decision under its terms of use and policy rules.</li>
+                  <li>The first step is almost always the appeal or request for review that the platform offers. Google, for example, has an appeal route for the suspension of a business profile (<a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google's help page</a>).</li>
+                  <li>Keep the blocking notice, and check whether it sets a deadline for an appeal.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>2. A legal review, if the appeal is rejected</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li><strong>The terms of use are a contract.</strong> Where it is a standard contract, a court may cancel or change an unfair term (Standard Contracts Law, 5743-1982, sections 3 and 19).</li>
+                  <li><strong>You do not always need to sue abroad.</strong> The Supreme Court cancelled, as an unfair term, the clause in Facebook's terms of use that required suing only in California (LCA 5860/16 Facebook Inc v. Ben Hamo, 31.5.2018).</li>
+                  <li><strong>What is examined:</strong> whether the blocking was justified is examined mainly according to the terms of use and community rules, and according to what actually happened in the account.</li>
+                  <li><strong>The applicable law:</strong> which law will apply, Israeli or foreign, depends on the wording of the terms in the relevant period and on the type of user.</li>
+                  <li><strong>A private account:</strong> the same principles also apply to a private account that was blocked.</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h3 className="text-foreground"><strong>3. What can be achieved</strong></h3>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>There is no way to guarantee that an account will be reinstated.</li>
+                  <li>Sometimes the blocking is in line with the terms. Then it is better to invest in preserving the assets, such as content and advertising accounts, and in building an alternative presence.</li>
+                </ul>
+              </div>
+              <p><strong>Content removed on a claim of copyright infringement.</strong> If content was removed from the account following such a complaint, check in the removal notice whether you can respond to the complaint (counter-notice). Before that, it is worth making sure that the rights in the content are indeed yours.</p>
+              <div className="space-y-3">
+                <p><strong>To limit damage even before anything happens:</strong></p>
+                <ul className="list-disc ps-6 space-y-2">
+                  <li>At least two admins for the business account, and two-step verification for each of them;</li>
+                  <li>Periodic backup of the content;</li>
+                  <li>The business documents at hand: the business registration, and the trademark certificate, if there is one. In an appeal they can show that the account is yours.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
             <h2 className="text-2xl font-display font-semibold text-foreground mb-3">False reviews and competitors' publications</h2>
             <div className="space-y-6">
               <div className="space-y-3">
@@ -369,46 +409,6 @@ const UserBlocking = () => {
               <li><strong>Copied images:</strong> if the page uses your photos or texts, your copyright may also have been infringed (see the <Link to={localePath("/practice-areas/copyright-digital-content")} className="text-accent hover:underline">Copyright & Digital Content page</Link>).</li>
               <li><strong>Customers who were harmed:</strong> if the impersonator collects money from customers in the business's name, consider a complaint to the police. Warn customers through the business's official channels.</li>
             </ul>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-display font-semibold text-foreground mb-3">The business account was blocked or suspended</h2>
-            <div className="space-y-6">
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>1. An appeal within the platform</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>Blocking or suspension is the platform's decision under its terms of use and policy rules.</li>
-                  <li>The first step is almost always the appeal or request for review that the platform offers. Google, for example, has an appeal route for the suspension of a business profile (<a href="https://support.google.com/business/answer/4569145" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google's help page</a>).</li>
-                  <li>Keep the blocking notice, and check whether it sets a deadline for an appeal.</li>
-                </ul>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>2. A legal review, if the appeal is rejected</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li><strong>The terms of use are a contract.</strong> Where it is a standard contract, a court may cancel or change an unfair term (Standard Contracts Law, 5743-1982, sections 3 and 19).</li>
-                  <li><strong>You do not always need to sue abroad.</strong> The Supreme Court cancelled, as an unfair term, the clause in Facebook's terms of use that required suing only in California (LCA 5860/16 Facebook Inc v. Ben Hamo, 31.5.2018).</li>
-                  <li><strong>What is examined:</strong> whether the blocking was justified is examined mainly according to the terms of use and community rules, and according to what actually happened in the account.</li>
-                  <li><strong>The applicable law:</strong> which law will apply, Israeli or foreign, depends on the wording of the terms in the relevant period and on the type of user.</li>
-                  <li><strong>A private account:</strong> the same principles also apply to a private account that was blocked.</li>
-                </ul>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-foreground"><strong>3. What can be achieved</strong></h3>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>There is no way to guarantee that an account will be reinstated.</li>
-                  <li>Sometimes the blocking is in line with the terms. Then it is better to invest in preserving the assets, such as content and advertising accounts, and in building an alternative presence.</li>
-                </ul>
-              </div>
-              <p><strong>Content removed on a claim of copyright infringement.</strong> If content was removed from the account following such a complaint, check in the removal notice whether you can respond to the complaint (counter-notice). Before that, it is worth making sure that the rights in the content are indeed yours.</p>
-              <div className="space-y-3">
-                <p><strong>To limit damage even before anything happens:</strong></p>
-                <ul className="list-disc ps-6 space-y-2">
-                  <li>At least two admins for the business account, and two-step verification for each of them;</li>
-                  <li>Periodic backup of the content;</li>
-                  <li>The business documents at hand: the business registration, and the trademark certificate, if there is one. In an appeal they can show that the account is yours.</li>
-                </ul>
-              </div>
-            </div>
           </div>
 
           <div>

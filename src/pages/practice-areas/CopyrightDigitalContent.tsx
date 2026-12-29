@@ -48,7 +48,7 @@ const CopyrightDigitalContent = () => {
       relatedLinks={[
         { path: "/practice-areas/intellectual-property", labelEn: "Intellectual Property", labelHe: "קניין רוחני" },
         { path: "/practice-areas/trademarks", labelEn: "Trademarks", labelHe: "סימני מסחר" },
-        { path: "/practice-areas/user-blocking", labelEn: "Business Profile Harm", labelHe: "פגיעה בפרופיל עסקי ברשת" },
+        { path: "/practice-areas/user-blocking", labelEn: "Blocked Business Accounts", labelHe: "חסימת חשבון עסקי" },
         { path: "/practice-areas/ai-and-law", labelEn: "AI & Law", labelHe: "בינה מלאכותית ומשפט" },
       ]}
     >

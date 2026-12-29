@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import Wordmark from "./hy/Wordmark";
 import DirectionalIcon from "./DirectionalIcon";
+import { trackEvent } from "@/lib/analytics";
 
 const Footer = () => {
   const { t, localePath, lang } = useLanguage();
@@ -90,11 +91,11 @@ const Footer = () => {
                 <MapPin size={15} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
                 <span>{t.footer.officeAddress}</span>
               </span>
-              <a href={`tel:${t.footer.phoneTel}`} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors">
+              <a href={`tel:${t.footer.phoneTel}`} onClick={() => trackEvent("click_phone", { location: "footer" })} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors">
                 <Phone size={15} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden="true" />
                 <span dir="ltr">{t.footer.phoneDisplay}</span>
               </a>
-              <a href={`mailto:${t.footer.emailAddress}`} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors break-all">
+              <a href={`mailto:${t.footer.emailAddress}`} onClick={() => trackEvent("click_email", { location: "footer" })} className="flex items-center gap-3 text-foreground/75 hover:text-accent transition-colors break-all">
                 <Mail size={15} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden="true" />
                 <span>{t.footer.emailAddress}</span>
               </a>

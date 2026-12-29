@@ -103,6 +103,12 @@ export const en = {
     tickerPlay: "Resume scrolling",
     items: [
       {
+        quote: "Hadar helped me recover my Google Business account after it was suspended without cause. He was incredibly professional, kind, and effective throughout the entire process. If you’re looking for a top-tier lawyer who offers expert service at a very fair price, I highly recommend him",
+        name: "A. Zonenfeld",
+        role: "Google Review ⭐⭐⭐⭐⭐",
+        verified: true,
+      },
+      {
         quote: "A great lawyer, a true professional, excellent service, responds quickly and stays with you through the whole process, which is very important! Thank you so much!",
         name: "T. Ra",
         role: "Google Review ⭐⭐⭐⭐⭐ · Translated from Hebrew",
@@ -112,12 +118,6 @@ export const en = {
         quote: "Highly recommended. Super professional, kind and service-minded attorney. He was accommodating about payments. He made me feel that he truly cared and wanted to win the case just as much as I did. Number one. Highly recommended!!",
         name: "G. Cohen",
         role: "Google Review ⭐⭐⭐⭐⭐ · Translated from Hebrew",
-        verified: true,
-      },
-      {
-        quote: "Hadar helped me recover my Google Business account after it was suspended without cause. He was incredibly professional, kind, and effective throughout the entire process. If you’re looking for a top-tier lawyer who offers expert service at a very fair price, I highly recommend him",
-        name: "A. Zonenfeld",
-        role: "Google Review ⭐⭐⭐⭐⭐",
         verified: true,
       },
       {
@@ -222,9 +222,9 @@ export const en = {
     badge: "Knowledge Center",
     heading: "Featured Insights",
     articles: [
-      { title: "ACUM and Copyright Infringement in Israel: What Every Business Must Know", category: "Copyright", link: "/insights/acum-copyright-infringement" },
-      { title: "Copyright in AI Content in Israel 2026: A Risk Map for Startups", category: "AI & Copyright", link: "/insights/ai-copyright-israel" },
-      { title: "Trademark Clearance in Israel: What You Must Check Before Investing in a Brand", category: "Trademarks", link: "/insights/trademark-clearance-checklist" },
+      { title: "Your Facebook or Instagram Account Was Blocked? Your Rights and How to Appeal", category: "Blocked accounts", link: "/insights/meta-account-blocking" },
+      { title: "Removing Content from Google: When Is It Possible and How Can a Lawyer Help?", category: "Content removal", link: "/insights/google-content-removal" },
+      { title: "False Reviews on Google: What Is Allowed and What Can Be Removed?", category: "Reviews", link: "/insights/fake-google-reviews" },
     ],
     readMore: "Read Article",
   },
@@ -255,7 +255,7 @@ export const en = {
       },
       {
         q: "Is the inquiry confidential?",
-        a: "Yes. Every inquiry is handled with complete discretion. It is recommended not to send sensitive information before a formal engagement has been established.",
+        a: "Inquiries are handled with discretion. However, an initial inquiry does not create an attorney–client relationship, so do not send sensitive or confidential information before an engagement agreement is signed.",
       },
       {
         q: "Can content created with AI be protected by copyright?",
@@ -1496,11 +1496,11 @@ export const en = {
         },
         {
           heading: "2. The Removal Forms: Choosing the Right Route",
-          body: "Google offers several removal routes, each for a different type of content. It is important to choose the right form — filing on an unsuitable form leads to automatic rejection. Personal information: Remove Personal Information from Google — for content that includes sensitive information published without consent. DMCA Takedown: to remove content that infringes copyright you own — photos, texts, videos. Legal Removal Request: for content prohibited by law — defamation according to a ruling, invasion of privacy, court orders. Cache removal: for content removed from the source website but still appearing on Google. In practice, a considerable percentage of requests are rejected at the first level. Appeal: when a request is rejected, you can appeal — but a well-drafted appeal that refers to specific legal grounds succeeds much more than an ordinary request.",
+          body: "Google offers several removal routes, each for a different type of content. It is important to choose the right form — filing on an unsuitable form leads to automatic rejection. Personal information: Remove Personal Information from Google — for content that includes sensitive information published without consent. DMCA Takedown: to remove content that infringes copyright you own — photos, texts, videos. Legal Removal Request: for content prohibited by law — defamation according to a ruling, invasion of privacy, court orders. Cache removal: for content removed from the source website but still appearing on Google. In practice, a considerable percentage of requests are rejected at the first level. Appeal: when a request is rejected, you can appeal — but a well-drafted appeal that refers to specific legal grounds is better grounded than an ordinary request.",
         },
         {
           heading: "3. What a Lawyer Does That You Cannot Do Alone",
-          body: "Approaching Google directly without legal experience is fine, but lawyers specializing in the field achieve better results for several reasons. First, legal drafting: a request that refers to a specific cause of action under Israeli law (the Protection of Privacy Law, the Defamation Law, the Copyright Act) — and not just general discomfort — succeeds much more. Second, a direct legal channel: Google has an internal channel for authorized legal requests that receives different handling from ordinary public requests. Third, an Israeli court order: when Google refuses to remove content administratively, an Israeli court can issue an order requiring Google to remove it. Google complies with court orders from countries in which it operates, including Israel. A court order is the strongest tool, although it requires filing a legal case.",
+          body: "You can approach Google without a lawyer. Legal support has several advantages. First, legal drafting: a request that refers to a specific cause of action under Israeli law (the Protection of Privacy Law, the Defamation Law, the Copyright Act) — and not just general discomfort — is better grounded. Second, a direct legal channel: Google has an internal channel for authorized legal requests that receives different handling from ordinary public requests. Third, an Israeli court order: when Google refuses to remove content administratively, an Israeli court can issue an order requiring Google to remove it. Google complies with court orders from countries in which it operates, including Israel. A court order is the strongest tool, although it requires filing a legal case.",
         },
         {
           heading: "4. Removal from the Source: Two Necessary Layers",
@@ -1593,7 +1593,7 @@ export const en = {
       title: "Your Facebook or Instagram Account Was Blocked? Your Rights and How to Appeal",
       metaTitle: "Facebook and Instagram Account Blocking | Legal Rights | HY Law",
       metaDesc: "Was your Facebook or Instagram account blocked? A guide to your legal rights, the appeal procedure with Meta, and when a lawyer can help restore access.",
-      intro: "The blocking of a Facebook, Instagram or WhatsApp account can be a business disaster — especially for businesses that run all their marketing channels through these platforms. Millions of followers, long-standing customers, content accumulated over years of work — may disappear in a moment because of an algorithmic decision or human error. Businesses that have been harmed come to us every week with the same question: what do we do? The guide explains the official appeal procedure with Meta, what a lawyer can do that you cannot do alone, and the legal rights that harmed businesses have.",
+      intro: "The blocking of a Facebook, Instagram or WhatsApp account can be a business disaster — especially for businesses that run all their marketing channels through these platforms. Millions of followers, long-standing customers, content accumulated over years of work — may disappear in a moment because of an algorithmic decision or human error. The first question for a business whose account was blocked is usually what to do now. The guide explains the official appeal procedure with Meta, what a lawyer can do that you cannot do alone, and the legal rights that harmed businesses have.",
       sections: [
         {
           heading: "1. Types of Restriction and What Causes Them",
@@ -1605,7 +1605,7 @@ export const en = {
         },
         {
           heading: "3. What a Lawyer Does That You Cannot Do Alone",
-          body: "A lawyer specializing in the field can act through more direct channels than those available to an ordinary user. First, drafting a legal appeal: an appeal that refers to specific legal rights, to the figures of the economic damage, and to a demand to condemn the procedure — receives a different response from an ordinary appeal. Second, a direct approach to Meta's legal team: Meta's legal department has dedicated addresses that are not published to the public — professional legal approaches receive different handling. Third, a formal demand letter: sending a letter giving notice of an intention to sue immediately can speed up handling. Recently, we see that Israeli companies that approached through lawyers achieved faster results than cases handled directly.",
+          body: "A lawyer can also approach the platform through a legal channel, alongside the ordinary appeal. First, drafting a legal appeal: an appeal that refers to specific legal rights, to the figures of the economic damage, and to a demand to condemn the procedure — receives a different response from an ordinary appeal. Second, a direct approach to Meta's legal team: Meta's legal department has dedicated addresses that are not published to the public — professional legal approaches receive different handling. Third, a formal demand letter: sending a letter giving notice of an intention to sue immediately can speed up handling.",
         },
         {
           heading: "4. Legal Rights in Israel: Can Meta Be Sued?",
@@ -1633,7 +1633,7 @@ export const en = {
       ],
       faq: [
         { q: "Can Meta be sued over the blocking of a business account?", a: "It is legally challenging. Meta has terms of service that give it broad discretion to block accounts. In exceptional circumstances of significant economic damage and unjustified blocking, a claim can be considered. The more practical route is direct legal representation before Meta to reach a solution without a claim." },
-        { q: "How long does unblocking through a lawyer take?", a: "There is no fixed timeline. Cases handled by lawyers with a direct approach to Meta's legal team were resolved within days to weeks. It depends on the severity of the alleged violation and the quality of the appeal." },
+        { q: "How long does unblocking through a lawyer take?", a: "There is no fixed timeline, and no outcome can be promised. It depends on the type of violation alleged and the quality of the appeal." },
         { q: "What is the Oversight Board and how does it help?", a: "The Oversight Board is an independent oversight body of Meta that reviews content decisions. It accepts a limited number of cases and focuses on issues of principle. It is less suitable for specific business cases and more for broad content policy issues." },
         { q: "How do you prevent future blocking?", a: "Review the terms of service, avoid using prohibited automation tools, keep a careful content policy, update contact details regularly, and keep ongoing backups of customer lists outside the platform." },
         { q: "Is creating a new account after blocking a solution?", a: "No. Creating a new account after blocking violates Meta's terms of service and may cause permanent blocking of every account linked to the same entity. This is one of the most common and costly mistakes." },
@@ -3705,7 +3705,7 @@ export const en = {
         { q: "Can a lawyer get the profile back?", a: "There is no way to guarantee it. The decision is Google's, and if proceedings are filed, the court's. A legal review can help you understand the reason, prepare the request for an additional review, and assess whether there is a basis for action against Google or a competitor." },
       ],
       links: [
-        { label: "Online Harm to a Business Profile", url: "/practice-areas/user-blocking" },
+        { label: "Blocked Business Accounts", url: "/practice-areas/user-blocking" },
         { label: "Customer Threatens Negative Review for Refund: Extortion or Legal Right in Israel?", url: "/insights/review-blackmail" },
         { label: "How to Protect Your Business Reputation Online in Israel: Legal Tools", url: "/insights/reputation-protection" },
         { label: "Competitor Defamation in Israel: Comparative Ads, Posts & False Rumors", url: "/insights/competitor-defamation" },
