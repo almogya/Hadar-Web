@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, MessageCircle, Mail, MapPin, Pause, Play, Plus } from "lucide-react";
 import headshotImg from "@/assets/attorney-headshot.jpg";
+import headshotSmall from "@/assets/attorney-headshot-96.webp";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import LeadForm from "@/components/LeadForm";
@@ -78,24 +79,28 @@ const Index = () => {
     availableLanguage: ["Hebrew", "English"],
   };
 
-  /* Hero copy — positioning B ("legal problems that start online"), approved
-     Dec 2026. Wording avoids "expert"/"leading" claims and promised outcomes
+  /* Hero copy — opens with blocked accounts and harmful posts (Dec 2026).
+     Wording avoids "expert"/"leading" claims and promised outcomes
      (Israel Bar advertising rules). */
   const hero = isHe
     ? {
-        eyebrow: "HY Law Offices — עו״ד הדר יצקן",
-        line1: "כל הפתרונות המשפטיים שלכם",
-        line2: "במקום אחד",
-        sub: "",
+        name: "עו״ד הדר יצקן",
+        line1: "חסמו לכם את החשבון?",
+        line2: "מפרסמים עליכם תוכן פוגעני?",
+        sub: "ייצוג עסקים, יוצרים ואנשים פרטיים מול גוגל, מטא ואמזון: ערעור על חסימות, הסרת תוכן וטיפול בביקורות כוזבות.",
+        cta: "ספרו לי מה קרה",
+        phone: "054-223-4726",
         areas: ["קניין רוחני", "לשון הרע", "אינטרנט"] as [string, string, string],
         formTitle: "נתקלתם בבעיה משפטית?",
         formSub: "מלאו פרטים ונחזור אליכם",
       }
     : {
-        eyebrow: "HY Law Offices — Hadar Yatzkan, Adv.",
-        line1: "All your legal solutions",
-        line2: "in one place",
-        sub: "",
+        name: "Hadar Yatzkan, Adv.",
+        line1: "Account suspended?",
+        line2: "Defamed online?",
+        sub: "Representing businesses, creators and individuals before Google, Meta and Amazon: suspension appeals, content removal and fake reviews.",
+        cta: "Tell me what happened",
+        phone: "+972-54-223-4726",
         areas: ["Intellectual Property", "Defamation", "Internet"] as [string, string, string],
         formTitle: "Facing a legal problem?",
         formSub: "Fill in your details and we'll get back to you",
@@ -201,32 +206,48 @@ const Index = () => {
           <div className="grid-floor" />
         </div>
 
-        <div className="container relative min-h-[100svh] flex flex-col pt-32 md:pt-36 pb-10">
+        <div className="container relative lg:min-h-[100svh] flex flex-col pt-32 md:pt-36 pb-16 lg:pb-10">
           <div className="grid flex-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 relative z-10">
-              <h1 id="hero-title">
-                <span className="eyebrow enter flex mb-8" style={{ ["--d" as string]: 0 }}>
-                  {hero.eyebrow}
-                </span>
-                <span className="display-xl block text-foreground enter" style={{ ["--d" as string]: 1 }}>
-                  {hero.line1}
-                </span>
-                <span
-                  className={`display-xl block text-silver enter ${isHe ? "font-ui font-bold" : "italic"}`}
-                  style={{ ["--d" as string]: 2 }}
-                >
-                  {hero.line2}
-                </span>
+              <Link
+                to={localePath("/about")}
+                className="mb-8 inline-flex items-center gap-3 rounded-full text-[0.95rem] text-foreground hover:text-accent transition-colors enter"
+                style={{ ["--d" as string]: 0 }}
+              >
+                <img src={headshotSmall} alt="" width={48} height={48} className="h-12 w-12 rounded-full border border-foreground/15 object-cover" />
+                {hero.name}
+              </Link>
+              <h1 id="hero-title" className="page-h1 enter" style={{ ["--d" as string]: 1 }}>
+                <span className="block text-foreground">{hero.line1}</span>
+                <span className="block text-silver">{hero.line2}</span>
               </h1>
-
-              {hero.sub && (
-                <p className="lede mt-8 max-w-xl whitespace-pre-line enter" style={{ ["--d" as string]: 3 }}>
-                  {hero.sub}
-                </p>
-              )}
+              <p className="lede mt-6 max-w-xl enter" style={{ ["--d" as string]: 2 }}>
+                {hero.sub}
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3 enter" style={{ ["--d" as string]: 3 }}>
+                <a
+                  href="#start"
+                  data-cta="hero-cta"
+                  onClick={() => trackEvent("service_cta_click", { location: "home_hero" })}
+                  className="btn btn-primary"
+                >
+                  {hero.cta}
+                  <DirectionalIcon size={16} className="dir-icon" />
+                </a>
+                <a
+                  href={`tel:${PHONE_TEL}`}
+                  data-cta="phone-click"
+                  onClick={() => trackEvent("click_phone", { location: "home_hero" })}
+                  className="btn btn-ghost"
+                >
+                  <Phone size={15} strokeWidth={1.6} aria-hidden="true" />
+                  <span dir="ltr">{hero.phone}</span>
+                </a>
+              </div>
             </div>
 
-            <div className="lg:col-span-5 relative">
+            {/* Below lg the radar is hidden, so the form follows the buttons. */}
+            <div className="hidden lg:block lg:col-span-5 relative">
               <AreaOrbit
                 interactive
                 rtl={isHe}
@@ -240,7 +261,7 @@ const Index = () => {
       </section>
 
       {/* ═══ START — the lead form, first thing below the fold ═══ */}
-      <section id="start" className="theme-night relative bg-background border-t border-border py-20 md:py-28 scroll-mt-16">
+      <section id="start" className="theme-night relative bg-background border-t border-border py-20 md:py-28 -scroll-mt-10">
         <div className="container">
           <div className="mx-auto max-w-2xl" data-reveal="rise-lg">
             <LeadForm variant="navy" source="home_top" headingHe={hero.formTitle} heading={hero.formTitle} subHe={hero.formSub} sub={hero.formSub} />
